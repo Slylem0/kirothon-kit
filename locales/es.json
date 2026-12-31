@@ -35,7 +35,8 @@
     "team": "Nombre del equipo", "code": "Código del equipo", "repo": "Repo público de GitHub", "repo_help": "Guardamos el último commit de la rama principal.",
     "demo": "Enlace de la demo (opcional)", "notes": "Algo que el jurado deba saber (opcional)",
     "send": "Entregar proyecto", "sending": "Revisando tu repo…",
-    "done": "Proyecto entregado", "done_help": "Guardamos el commit {commit} de {repo}. Si subes más cambios, entrega otra vez."
+    "done": "Proyecto entregado", "done_help": "Guardamos el commit {commit} de {repo}. Si subes más cambios, entrega otra vez.",
+    "by_hand": "La IA no revisará sola esta versión, porque se alcanzó el límite de revisiones automáticas. Pide a la organización que la revise."
   },
   "staff": {
     "title": "Organización", "sign_in": "Entrar", "email": "Correo", "password": "Contraseña", "new_password": "Elige una contraseña nueva",
@@ -45,7 +46,7 @@
     "tabs": { "teams": "Equipos", "ranking": "Clasificación", "judging": "Calificar", "manage": "Gestionar" },
     "refresh": "Actualizar", "search": "Buscar equipos", "team": "Equipo", "members": "Integrantes", "project": "Proyecto", "ai_score": "Nota de la IA", "state": "Estado",
     "states": { "none": "Sin entrega", "waiting": "Espera revisión", "queued": "En cola de revisión", "done": "Revisado", "failed": "Falló la revisión", "off": "Entregado" },
-    "alerts": "{n} alertas", "open": "Abrir", "close": "Cerrar", "place": "Puesto", "total": "Total", "judges": "Jurados",
+    "alerts": "Alertas: {n}", "open": "Abrir", "close": "Cerrar", "place": "Puesto", "total": "Total", "judges": "Jurados",
     "empty_teams": "Todavía no hay equipos. Aparecen aquí cuando se inscriben.", "empty_ranking": "Todavía no hay proyectos revisados.", "empty_judging": "Todavía no hay finalistas. Aparecen cuando se revisan los proyectos.",
     "ai_ranking": "Clasificación de la IA", "final": "Final", "final_empty": "La clasificación final aparece cuando el jurado guarda su primera nota.", "finalist": "Finalista",
     "judging_closed": "Se puede calificar cuando cierren las entregas.", "your_scores": "Tus notas", "comment": "Comentario (opcional)", "save": "Guardar notas", "saved": "Guardado", "scored": "Calificado", "pending": "Pendiente",

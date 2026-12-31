@@ -26,10 +26,10 @@ Los datos salen de los registros de la plataforma y de la asistencia de la llama
 
 ## Qué construyeron
 
-- **Almuerzos donados.** Estudiantes donan almuerzos del campus y otros los reclaman con un código QR.
-- **Cloud Royale.** Un battle royale en 3D, en el navegador, para aprender conceptos de la nube.
-- **Tachón.** Oculta los datos sensibles de un documento antes de compartirlo.
-- **Guardian.** Un agente en Amazon Bedrock AgentCore que vigila la seguridad y los costos de una cuenta de AWS. Ganó las dos menciones especiales: Mejor Uso de Kiro y Mejor Pitch.
+- Estudiantes donan almuerzos del campus y otros los reclaman con un código QR.
+- Un battle royale en 3D, en el navegador, para aprender conceptos de la nube.
+- Una herramienta que oculta los datos sensibles de un documento antes de compartirlo.
+- Un agente en Amazon Bedrock AgentCore que vigila la seguridad y los costos de una cuenta de AWS. Ganó las dos menciones especiales: Mejor Uso de Kiro y Mejor Pitch.
 
 ## Cómo se comportó la plataforma
 

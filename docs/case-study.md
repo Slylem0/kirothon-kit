@@ -26,10 +26,10 @@ The numbers come from the platform's records and the call's attendance log, and 
 
 ## What people built
 
-- **Donated lunches.** Students donate campus lunches, and others claim them with a QR code.
-- **Cloud Royale.** A 3D battle royale in the browser that teaches cloud concepts.
-- **Tachón.** It hides sensitive data in documents before you share them.
-- **Guardian.** An agent on Amazon Bedrock AgentCore that watches the security and cost of an AWS account. It won both special mentions, Best Use of Kiro and Best Pitch.
+- Students donate campus lunches, and others claim them with a QR code.
+- A 3D battle royale in the browser that teaches cloud concepts.
+- A tool that hides sensitive data in documents before you share them.
+- An agent on Amazon Bedrock AgentCore that watches the security and cost of an AWS account. It won both special mentions, Best Use of Kiro and Best Pitch.
 
 ## How the platform behaved
 

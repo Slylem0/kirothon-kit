@@ -13,7 +13,7 @@
 
 - A team that lost its code asks an admin, who opens the team and presses **New team code**. The old code stops working.
 - Teams can submit as many times as they want until the deadline. The last commit of the default branch at the moment of submitting is the one that counts.
-- Each team gets a limited number of automatic reviews (`evaluator.max_per_team`). Admins can always ask for another.
+- Each team gets a limited number of automatic reviews (`evaluator.max_per_team`). So does the whole event (`evaluator.max_total`). Past either limit the submission is saved, the page tells the team, and the team leaves the AI ranking until an admin reviews it.
 - To extend a deadline, change it in `event.yaml` and run `./kirothon deploy`.
 
 ## The final

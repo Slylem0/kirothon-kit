@@ -13,7 +13,7 @@ Kirothon Kit nace de la plataforma de la **[Kirothon Univalle 2026](https://awsu
 
 <a href="docs/case-study.es.md"><img src="docs/images/teams-es.png" alt="27 equipos inscritos, 13 entregaron proyecto, 5 llegaron a la final y 3 subieron al podio" width="100%"></a>
 
-Un equipo pasó de 26 a 67 puntos entre su primera y su última entrega. [El caso de uso](docs/case-study.es.md) tiene los números, los proyectos, lo que falló y lo que cambiamos por eso.
+Un equipo pasó de 26 a 67 puntos, de los 85 que califica la IA, entre su primera y su última entrega. [El caso de uso](docs/case-study.es.md) tiene los números, los proyectos, lo que falló y lo que cambiamos por eso.
 
 <a id="get"></a>
 <h2><img src="docs/images/titles/get-es.png" alt="Qué incluye" height="36"></h2>

@@ -43,3 +43,9 @@ def test_long_lists_need_several_pages(store):
     for n in range(12):
         store.put("REPORT", f"{n:02}", {"text": "x" * 150_000})
     assert len(store.list("REPORT")) == 12
+
+
+def test_a_counter_never_passes_its_limit(store):
+    # One after another: moto does not copy how DynamoDB orders requests that arrive together.
+    assert [store.count("x", 5) for _ in range(8)] == [True] * 5 + [False] * 3
+    assert store.count("y", 1)

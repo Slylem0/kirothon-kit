@@ -226,10 +226,13 @@ def checkout(root, url, sha, start, rubric, protocol="https"):
 
     sources = [p for p in names if Path(p).suffix[1:] in LANG and not p.endswith(".min.js")]
     findings, withheld, samples = [], [], {}
+    tree, log = {}, []  # what the model sees instead of the real names and messages
     for path in names:
-        scan(path[:120], path, findings)
+        text, injected = scan(path[:120], path, findings)
+        tree[path] = "[hidden name]" if injected else text
     for row in history:
-        scan("commit: " + row[2][:60], row[2], findings, prose=True)
+        text, injected = scan("commit: " + row[2][:60], row[2], findings, prose=True)
+        log.append(row[0] + " " + ("[hidden message]" if injected else text[:160]))
     notes = [p for p in names if p not in readmes and Path(p).suffix.lower() in (".md", ".mdx", ".rst")]
     order = readmes[:1] + wanted + sources[:1] + tests[:2] + notes[:3] + sources
     for path in list(dict.fromkeys(order))[:50]:
@@ -240,16 +243,16 @@ def checkout(root, url, sha, start, rubric, protocol="https"):
             continue
         prose = path in readmes or Path(path).suffix.lower() in (".md", ".txt", ".mdx", ".rst")
         content, injected = scan(path[:120], raw.decode(errors="replace"), findings, prose)
-        if injected:
-            withheld.append(path[:250])  # people see the finding; the model never sees the file
+        if injected or tree[path] == "[hidden name]":
+            withheld.append(tree[path][:250])  # people see the finding; the model never sees the file
             continue
         samples[path[:250]] = content[: 6000 if path in readmes else 3000]
         if len(samples) >= MAX_SAMPLES:
             break
     unique = list({str(f): f for f in findings}.values())[:12]
     context = {
-        "facts": facts, "tree": "\n".join(names)[:8000], "samples": samples, "withheld": withheld,
-        "log": [row[0] + " " + HIDDEN.sub("", row[2])[:160] for row in history[:30]],
+        "facts": facts, "tree": "\n".join(tree.values())[:8000], "samples": samples, "withheld": withheld,
+        "log": log[:30],
     }
     return {"facts": facts, "alerts": alerts, "caps": caps, "findings": unique,
             "context": context, "paths": frozenset(names)}

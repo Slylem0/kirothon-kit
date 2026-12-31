@@ -253,6 +253,11 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 50
+        },
+        "max_total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
         }
       },
       "required": [
@@ -262,7 +267,8 @@
         "model",
         "base_url",
         "runs",
-        "max_per_team"
+        "max_per_team",
+        "max_total"
       ]
     },
     "emails": {

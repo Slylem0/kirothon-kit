@@ -192,3 +192,13 @@ summary { font-weight: 650; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* On a phone each row becomes a card, so no column hides off the screen. */
+@media (max-width: 40rem) {
+  .scroll thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .scroll tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll td { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; border: 0; padding: 0.3rem 0.9rem; overflow-wrap: anywhere; }
+  .scroll td > * { justify-self: start; }
+  .scroll td::before { content: attr(data-label); color: var(--muted); }
+}

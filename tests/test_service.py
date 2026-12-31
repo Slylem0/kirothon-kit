@@ -95,6 +95,16 @@ def test_resending_keeps_the_time_and_does_not_evaluate_again(world):
     assert world.store.get("SUBMISSION", team)["at"] > first
 
 
+def test_fake_teams_cannot_spend_more_than_the_event_limit(world):
+    world.event.data["evaluator"]["max_total"] = 3
+    codes = {f"Fake {n}": world.register(f"Fake {n}") for n in range(5)}
+    world.at("hacking_starts")
+    by_hand = [world.submit(name, code)["by_hand"] for name, code in codes.items()]
+    assert (len(world.started), by_hand) == (3, [False] * 3 + [True] * 2)
+    assert len(world.store.list("SUBMISSION")) == 5
+    assert world.service.evaluate_team(ADMIN, {})["started"] == 5
+
+
 def test_a_submission_survives_an_evaluator_error(world):
     def broken(team):
         raise RuntimeError("CodeBuild is down")

@@ -119,19 +119,23 @@ class Service:
             raise ApiError("repo_not_found") from None
         old = self.store.get("SUBMISSION", team) or {}
         same = (old.get("repo"), old.get("commit")) == (repo, commit)
-        limit = self.event.data["evaluator"]["max_per_team"]
-        automatic = bool(self.evaluate) and not same and old.get("evaluations", 0) < limit
+        limits = self.event.data["evaluator"]
+        automatic = (
+            bool(self.evaluate) and not same
+            and self.store.count(f"team#{team}", limits["max_per_team"])
+            and self.store.count("event", limits["max_total"])
+        )
         self.store.put("SUBMISSION", team, {
             "repo": repo, "commit": commit, "demo": demo, "notes": clean(data.get("notes"), 1000),
             "at": old["at"] if same else received,  # resending the same work keeps its place
             "count": old.get("count", 0) + 1,
-            "evaluations": old.get("evaluations", 0) + automatic,
         })
         if automatic:
             self._start(team, commit)
         elif not same:
             self.store.put("SUMMARY", team, {"status": "waiting", "commit": commit})
-        return {"team": entry["name"], "repo": repo, "commit": commit}
+        by_hand = bool(self.evaluate) and not same and not automatic  # an admin has to start the review
+        return {"team": entry["name"], "repo": repo, "commit": commit, "by_hand": by_hand}
 
     def results(self):
         return (self.store.get("STATE", "results") or {"published": False})

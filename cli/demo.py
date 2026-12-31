@@ -165,6 +165,6 @@ def serve(port):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler_for(build(event_file.load())))
     print(f"\nDemo: http://localhost:{port}")
     print(f"Staff panel: http://localhost:{port}/staff/")
-    print("The teams are fictional and nothing is saved. Press Ctrl+C to stop.")
+    print("The teams are fictional and nothing is saved. Press Ctrl+C to stop.", flush=True)
     with server:
         server.serve_forever()

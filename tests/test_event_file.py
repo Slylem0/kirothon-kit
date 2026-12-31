@@ -88,3 +88,9 @@ def test_the_demo_works_with_any_event(name):
     event = Event(event_file.read(ROOT / name))
     seen = build(event).dashboard({"id": "a", "roles": {"admin"}})
     assert len(seen["finalists"]) == event.data["finalists"] and len(seen["final"]) == 3
+
+
+def test_past_dates_and_the_ghost_are_a_warning(data):
+    data["schedule"] = {key: value.replace("2027", "2020") for key, value in data["schedule"].items()}
+    errors, warnings = event_file.problems(data)
+    assert not errors and "in the past" in " ".join(warnings) and "Kiro ghost" in " ".join(warnings)

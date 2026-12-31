@@ -13,7 +13,7 @@ Kirothon Kit comes from the platform behind **[Kirothon Univalle 2026](https://a
 
 <a href="docs/case-study.md"><img src="docs/images/teams-en.png" alt="27 teams signed up, 13 submitted a project, 5 went to the final and 3 won a place on the podium" width="100%"></a>
 
-One team went from 26 to 67 points between its first and its last submission. [The case study](docs/case-study.md) has the numbers, the projects, what went wrong and what we changed because of it.
+One team went from 26 to 67 points, out of the 85 that the AI scores, between its first and its last submission. [The case study](docs/case-study.md) has the numbers, the projects, what went wrong and what we changed because of it.
 
 <a id="get"></a>
 <h2><img src="docs/images/titles/get-en.png" alt="What you get" height="36"></h2>

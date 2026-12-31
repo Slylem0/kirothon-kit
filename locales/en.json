@@ -35,7 +35,8 @@
     "team": "Team name", "code": "Team code", "repo": "Public GitHub repo", "repo_help": "We save the latest commit of the main branch.",
     "demo": "Demo link (optional)", "notes": "Anything the jury should know (optional)",
     "send": "Submit project", "sending": "Checking your repo…",
-    "done": "Project submitted", "done_help": "We saved commit {commit} of {repo}. If you push more changes, submit again."
+    "done": "Project submitted", "done_help": "We saved commit {commit} of {repo}. If you push more changes, submit again.",
+    "by_hand": "The AI will not review this version by itself, because the limit of automatic reviews was reached. Ask the organizers to review it."
   },
   "staff": {
     "title": "Staff", "sign_in": "Sign in", "email": "Email", "password": "Password", "new_password": "Choose a new password",
@@ -45,7 +46,7 @@
     "tabs": { "teams": "Teams", "ranking": "Ranking", "judging": "Judging", "manage": "Manage" },
     "refresh": "Refresh", "search": "Search teams", "team": "Team", "members": "Members", "project": "Project", "ai_score": "AI score", "state": "State",
     "states": { "none": "No submission", "waiting": "Waiting for review", "queued": "In the review queue", "done": "Reviewed", "failed": "Review failed", "off": "Submitted" },
-    "alerts": "{n} alerts", "open": "Open", "close": "Close", "place": "Place", "total": "Total", "judges": "Judges",
+    "alerts": "Alerts: {n}", "open": "Open", "close": "Close", "place": "Place", "total": "Total", "judges": "Judges",
     "empty_teams": "No teams yet. They appear here when they register.", "empty_ranking": "No reviewed projects yet.", "empty_judging": "There are no finalists yet. They appear when projects are reviewed.",
     "ai_ranking": "AI ranking", "final": "Final", "final_empty": "The final ranking appears when the jury saves its first score.", "finalist": "Finalist",
     "judging_closed": "Judging opens when submissions close.", "your_scores": "Your scores", "comment": "Comment (optional)", "save": "Save scores", "saved": "Saved", "scored": "Scored", "pending": "Pending",

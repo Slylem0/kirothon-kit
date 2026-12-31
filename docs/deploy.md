@@ -43,7 +43,7 @@ Do not change `deploy.name` or `deploy.region` after the first deploy: Terraform
 | `jury` | Read the finalists' reports and score them |
 | `staff` | See teams, with the names and emails of members, and the AI ranking. Cannot change anything |
 
-Cognito emails a temporary password that lasts 7 days. Its built-in sender allows about 50 emails a day. If the email does not arrive, run `./kirothon password EMAIL` and send the password yourself. Running `invite` again replaces the roles.
+Cognito emails a temporary password that lasts 7 days. Its built-in sender allows about 50 emails a day. If the email does not arrive, run `./kirothon password EMAIL` and send the password yourself. Running `invite` again replaces the roles. Someone who is already signed in keeps the old ones for up to 12 hours.
 
 ## Your own domain
 

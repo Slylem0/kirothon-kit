@@ -14,10 +14,12 @@ This is for the default: Bedrock, on AWS. Each review asks the model twice. In o
 | 50 teams, 2 reviews each | 100 | $10 |
 | 200 teams, 3 reviews each | 600 | $60 |
 
+**The ceiling is `evaluator.max_total`.** Registration is open to anyone and does not verify emails, so a person could sign up fake teams to use up reviews. When the event reaches this number, no more reviews start by themselves: with the default of 300, about $30. Submissions are still saved, and an admin can review them from the Manage tab.
+
 To spend less, in `event.yaml`:
 
 - `evaluator.runs: 1` costs half, and you lose the comparison that detects unstable scores.
-- `evaluator.max_per_team` limits automatic reviews.
+- `evaluator.max_per_team` and `evaluator.max_total` limit automatic reviews.
 - `evaluator.model` accepts a cheaper model.
 - `evaluator.runs_on: computer` with Ollama or Kiro CLI adds nothing to your AWS bill for AI. Kiro uses the credits of your plan. [Compare the options](evaluator.md#choose-where-it-runs).
 - `evaluator.enabled: false` turns the AI off. The jury then scores every team.

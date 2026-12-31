@@ -1,7 +1,8 @@
 """Storage. One DynamoDB table with a simple key: pk = kind of item, sk = its id.
 
 Kinds: TEAM, EMAIL (keeps emails unique), SUBMISSION, SUMMARY (short AI result),
-REPORT (full AI result), SCORE (one per judge and team), STATE and SENT (emails sent).
+REPORT (full AI result), SCORE (one per judge and team), STATE, SENT (emails sent)
+and COUNT (automatic reviews, one counter per team and one for the event).
 """
 
 import copy
@@ -35,6 +36,13 @@ class MemoryStore:
                 raise Conflict
             for kind, key, item in entries:
                 self.items[kind, key] = copy.deepcopy(item)
+
+    def count(self, key, limit):
+        with self.lock:
+            n = self.items.get(("COUNT", key), {"n": 0})["n"]
+            if n < limit:
+                self.items["COUNT", key] = {"n": n + 1}
+            return n < limit
 
     def list(self, kind):
         with self.lock:
@@ -83,6 +91,18 @@ class DynamoStore:
             ])
         except self.client.exceptions.TransactionCanceledException as error:
             raise Conflict from error
+
+    def count(self, key, limit):
+        """Adds one and returns True, unless the limit was reached. Safe with requests at the same time."""
+        try:
+            self.table.update_item(
+                Key={"pk": "COUNT", "sk": key}, UpdateExpression="ADD n :one",
+                ConditionExpression="attribute_not_exists(n) OR n < :limit",
+                ExpressionAttributeValues={":one": 1, ":limit": limit},
+            )
+        except self.client.exceptions.ConditionalCheckFailedException:
+            return False
+        return True
 
     def list(self, kind):
         found, extra = {}, {}

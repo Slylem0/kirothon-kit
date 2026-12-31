@@ -1,5 +1,6 @@
 """Loads event.yaml and explains, in plain words, what is wrong with it."""
 
+import datetime
 import json
 import re
 import zoneinfo
@@ -105,6 +106,8 @@ def problems(data):
         for before, after, a, b in zip(PHASES, PHASES[1:], dates, dates[1:], strict=False):
             if a > b:
                 errors.append(f"schedule: {before} is later than {after}")
+        if dates[3] < datetime.datetime.now(datetime.UTC):
+            warnings.append("schedule.submissions_close is in the past, so no team can submit")
     try:
         zoneinfo.ZoneInfo(info["timezone"])
     except (zoneinfo.ZoneInfoNotFoundError, ValueError):
@@ -142,6 +145,8 @@ def problems(data):
         errors.append("theme.primary is too light for white text on top. Choose a darker color")
     if contrast(data["theme"]["accent"], "#000000") < 4.5:
         errors.append("theme.accent is too dark for dark text on top. Choose a lighter color")
+    if data["theme"]["mascot"] == "kiro.svg":
+        warnings.append('theme.mascot is the Kiro ghost. Ask the Kiro team for permission, or set mascot: ""')
     if info["contact_email"].endswith("@example.com"):
         warnings.append("event.contact_email is still the example")
     if data["evaluator"]["enabled"]:
