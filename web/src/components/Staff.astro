@@ -1,0 +1,13 @@
+---
+import Data from "./Data.astro";
+import { file, rubric, words } from "../lib/event";
+const { language } = Astro.props;
+const all = words(language);
+const { evaluator, emails, finalists, event } = file;
+---
+<div id="staff"></div>
+<Data value={{
+  language, timezone: event.timezone, t: all.staff, errors: all.errors, rubric: rubric(language),
+  ai: evaluator.enabled, cut: evaluator.enabled && finalists > 0, emails: emails.enabled,
+}} />
+<script src="../scripts/staff.ts"></script>

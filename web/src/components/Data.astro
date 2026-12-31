@@ -1,0 +1,5 @@
+---
+// Hands values to the script of the page as JSON. It is data, so the browser never runs it.
+const { value } = Astro.props;
+---
+<script is:inline type="application/json" id="data" set:html={JSON.stringify(value).replaceAll("<", "\\u003c")} />

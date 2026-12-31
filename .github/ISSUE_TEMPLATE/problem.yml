@@ -1,0 +1,19 @@
+name: Problem
+description: Something does not work / Algo no funciona
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: In English or Spanish. Do not include AWS keys or participants' data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How can we see it?
+      description: The command or page, the steps, and the exact error.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Where
+      placeholder: Local demo or AWS, system, browser

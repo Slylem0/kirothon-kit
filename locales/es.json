@@ -1,0 +1,69 @@
+{
+  "language_name": "Español",
+  "email": {
+    "subject": "{event}: retroalimentación para {team}",
+    "intro": "Hola, {team}. Gracias por construir con nosotros en {event}. Esta es la retroalimentación de su proyecto.",
+    "did_well": "Lo que funcionó",
+    "missing": "Lo que falta",
+    "note": "Un revisor de IA escribió estas sugerencias después de leer su repo. El jurado decidió los resultados."
+  },
+  "nav": { "home": "Inicio", "register": "Inscribirse", "submit": "Entregar proyecto", "staff": "Organización", "skip": "Ir al contenido", "language": "Idioma" },
+  "home": {
+    "phases": { "registration_opens": "Abren inscripciones", "registration_closes": "Cierran inscripciones", "hacking_starts": "Empieza la hackathon", "submissions_close": "Cierran entregas", "finals": "Final" },
+    "now": "Ahora", "next": "Sigue", "done": "Listo",
+    "about": "De qué se trata", "where": "Dónde", "team": "Tamaño del equipo", "people": "De {min} a {max} personas", "people_same": "{max} personas", "when": "Cuándo",
+    "rubric": "Cómo se califican los proyectos",
+    "rubric_intro": "Cada criterio recibe de 1 a 5, multiplicado por su peso. El máximo es 100 puntos.",
+    "rubric_ai": "Un revisor de IA lee cada repo y sugiere notas. Los {n} mejores pasan a la final, donde decide el jurado.",
+    "rubric_ai_all": "Un revisor de IA lee cada repo y sugiere notas. El jurado decide.",
+    "rubric_jury": "El jurado califica todos los proyectos.",
+    "points": "{n} puntos", "only_jury": "Lo califica el jurado en vivo",
+    "prizes": "Premios", "results": "Resultados", "see_repo": "Ver el proyecto",
+    "contact": "¿Preguntas? Escribe a", "made_with": "Hecho con"
+  },
+  "register": {
+    "title": "Inscribe a tu equipo", "intro": "Una persona inscribe a todo el equipo. El primer integrante es el líder.",
+    "team": "Nombre del equipo", "leader": "Líder del equipo", "member": "Integrante {n}", "name": "Nombre completo", "email": "Correo",
+    "add": "Agregar integrante", "remove": "Quitar",
+    "consent": "Todo el equipo acepta que {community} use estos nombres y correos para organizar el evento.",
+    "send": "Inscribir equipo", "sending": "Inscribiendo…",
+    "done": "{team} quedó inscrito", "code_help": "Este es el código de tu equipo. Lo necesitas para entregar el proyecto y solo se muestra una vez. Cópialo o toma una captura ahora.",
+    "copy": "Copiar código", "copied": "Copiado", "go_submit": "Ir a entregar"
+  },
+  "submit": {
+    "title": "Entrega tu proyecto", "intro": "Puedes entregar otra vez hasta el cierre. Solo cuenta la última versión.",
+    "team": "Nombre del equipo", "code": "Código del equipo", "repo": "Repo público de GitHub", "repo_help": "Guardamos el último commit de la rama principal.",
+    "demo": "Enlace de la demo (opcional)", "notes": "Algo que el jurado deba saber (opcional)",
+    "send": "Entregar proyecto", "sending": "Revisando tu repo…",
+    "done": "Proyecto entregado", "done_help": "Guardamos el commit {commit} de {repo}. Si subes más cambios, entrega otra vez."
+  },
+  "staff": {
+    "title": "Organización", "sign_in": "Entrar", "email": "Correo", "password": "Contraseña", "new_password": "Elige una contraseña nueva",
+    "new_password_help": "Mínimo 12 caracteres, con mayúscula, minúscula y número.", "save_password": "Guardar contraseña", "sign_out": "Salir",
+    "demo_help": "Esta es la demo local. Elige un rol para explorar.", "demo_as": "Entrar como {role}",
+    "roles": { "admin": "Admin", "staff": "Staff", "jury": "Jurado" },
+    "tabs": { "teams": "Equipos", "ranking": "Clasificación", "judging": "Calificar", "manage": "Gestionar" },
+    "refresh": "Actualizar", "search": "Buscar equipos", "team": "Equipo", "members": "Integrantes", "project": "Proyecto", "ai_score": "Nota de la IA", "state": "Estado",
+    "states": { "none": "Sin entrega", "waiting": "Espera revisión", "queued": "En revisión", "done": "Revisado", "failed": "Falló la revisión", "off": "Entregado" },
+    "alerts": "{n} alertas", "open": "Abrir", "close": "Cerrar", "place": "Puesto", "total": "Total", "judges": "Jurados",
+    "empty_teams": "Todavía no hay equipos. Aparecen aquí cuando se inscriben.", "empty_ranking": "Todavía no hay proyectos revisados.", "empty_judging": "Todavía no hay finalistas. Aparecen cuando se revisan los proyectos.",
+    "ai_ranking": "Clasificación de la IA", "final": "Final", "final_empty": "La clasificación final aparece cuando el jurado guarda su primera nota.", "finalist": "Finalista",
+    "judging_closed": "Se puede calificar cuando cierren las entregas.", "your_scores": "Tus notas", "comment": "Comentario (opcional)", "save": "Guardar notas", "saved": "Guardado", "scored": "Calificado", "pending": "Pendiente",
+    "suggested": "La IA sugiere {n}", "summary": "Resumen", "strengths": "Fortalezas", "risks": "Riesgos", "questions": "Preguntas para la demo", "alerts_title": "Alertas", "facts": "Datos", "notes": "Notas del equipo", "demo": "Demo", "repo": "Repo", "no_report": "Este proyecto no tiene informe de la IA.",
+    "old_report": "Este informe es de un commit anterior.", "unstable": "Las dos revisiones no coincidieron", "capped": "Limitado: falta {file}", "confidence": { "high": "Confianza alta", "medium": "Confianza media", "low": "Confianza baja" },
+    "fact": { "files": "Archivos", "languages": "Lenguajes", "commits": "Commits", "authors": "Autores", "has_tests": "Pruebas", "first_commit": "Primer commit", "last_commit": "Último commit" }, "yes": "Sí", "no": "No",
+    "alert": { "commits_before_start": "Hay commits anteriores al inicio", "almost_empty": "El repo está casi vacío", "big_files_skipped": "No se revisaron los archivos de más de 1 MB", "hidden_characters": "Caracteres invisibles en {where}", "instructions_to_evaluator": "Texto dirigido al evaluador en {where}: «{quote}»", "high_scores_with_injection": "Notas altas en un repo que intenta manipular la revisión. Revísalo a mano.", "model": "{text}" },
+    "review_again": "Revisar otra vez", "review_started": "Revisión iniciada", "new_code": "Crear otro código de equipo", "new_code_done": "Código nuevo de {team}: {code}. El anterior ya no sirve.",
+    "review_pending": "Revisar proyectos pendientes", "review_pending_help": "Inicia la revisión con IA de cada proyecto sin informe al día.", "started": "{n} revisiones iniciadas",
+    "swap": "Cambiar un finalista", "swap_help": "Úsalo si la IA se equivocó. El cambio queda guardado con tu nombre.", "swap_out": "Sale", "swap_in": "Entra", "swap_do": "Cambiar", "swap_reset": "Deshacer todos los cambios", "swap_done": "Finalistas actualizados",
+    "publish": "Resultados", "publish_help": "Muestra la clasificación final en la página de inicio, tal como está ahora.", "publish_do": "Publicar resultados", "publish_again": "Publicar otra vez", "unpublish": "Ocultar resultados", "published": "Resultados publicados", "unpublished": "Resultados ocultos",
+    "feedback": "Correos de retroalimentación", "feedback_help": "Cada líder recibe la retroalimentación de la IA una vez por entrega. Primero envíate una prueba.", "feedback_test": "Enviarme una prueba", "feedback_do": "Enviar a todos los líderes", "feedback_done": "{sent} enviados, {failed} fallidos", "feedback_count": "{n} enviados hasta ahora",
+    "export": "Exportar", "export_help": "Descarga equipos, proyectos y notas en un archivo CSV.", "export_do": "Descargar CSV"
+  },
+  "errors": {
+    "unknown": "Eso no funcionó. Revisa tu conexión e inténtalo otra vez.", "bad_request": "Hay datos que no son válidos. Revisa el formulario.",
+    "registration_not_open": "Las inscripciones todavía no abren.", "registration_closed": "Las inscripciones ya cerraron.", "team_name_length": "El nombre del equipo debe tener de 2 a 60 caracteres.", "team_size": "Esa cantidad de integrantes no está permitida.", "consent_required": "Acepta el uso de datos para continuar.", "member_name": "Escribe el nombre de cada integrante.", "member_email": "Uno de los correos no es válido.", "repeated_email": "Cada integrante necesita un correo distinto.", "team_taken": "Otro equipo ya tiene ese nombre. Elige uno distinto.", "email_taken": "Uno de esos correos ya está en otro equipo.",
+    "submissions_not_open": "Las entregas todavía no abren.", "submissions_closed": "Las entregas ya cerraron.", "wrong_team_or_code": "El nombre del equipo o el código no es correcto. Si perdiste el código, pide uno nuevo a la organización.", "repo_url": "Usa un enlace como https://github.com/usuario/repo", "demo_url": "El enlace de la demo debe empezar con https://", "repo_not_found": "No pudimos leer ese repo. Revisa que sea público, que tenga al menos un commit y que no haya cambiado de nombre.",
+    "sign_in": "Tu sesión terminó. Entra otra vez.", "not_allowed": "Tu rol no puede hacer esto.", "wrong_password": "El correo o la contraseña no es correcto.", "weak_password": "Esa contraseña es muy débil.", "judging_not_open": "Se puede calificar cuando cierren las entregas.", "not_finalist": "Ese equipo ya no es finalista. Actualiza la página.", "scores": "Dale a cada criterio una nota de 1 a 5.", "not_found": "No encontramos eso.", "swap": "Ese cambio no es posible. Actualiza la página.", "nothing_to_publish": "Todavía no hay notas del jurado para publicar.", "evaluator_disabled": "El evaluador de IA está apagado en event.yaml.", "emails_disabled": "Los correos están apagados en event.yaml."
+  }
+}

@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import { file, link, words } from "../lib/event";
+const language = file.event.default_language;
+const t = words(language);
+---
+<Base language={language} title={t.errors.not_found}>
+  <section class="sheet"><h1>{t.errors.not_found}</h1><p><a class="button" href={link("home", language)}>{t.nav.home}</a></p></section>
+</Base>

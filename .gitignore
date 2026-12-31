@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+web/.astro/
+web/test-results/
+infra/.terraform/
+infra/build/
+infra/*.tfstate*
+infra/*.tfplan
+.env*
+.DS_Store
+web/playwright-report/

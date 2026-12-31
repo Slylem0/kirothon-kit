@@ -1,0 +1,29 @@
+# Event day
+
+## A week before
+
+- Deploy, and create one account per person on staff.
+- **Rehearse everything with a fake team**: register, submit a repo, wait for the report, score it as jury. To do it before registration opens, change the dates, deploy, and put them back afterwards.
+- Check your Bedrock quota for the model. New accounts can have a low one, and an increase takes days.
+- Confirm that SES is out of the sandbox if you use feedback emails.
+- Delete the rehearsal data before you open: run `./tarima destroy` and `./tarima deploy`, then invite staff again. The address changes if you do not use your own domain.
+
+## During the event
+
+- A team that lost its code asks an admin, who opens the team and presses **New team code**. The old code stops working.
+- Teams can submit as many times as they want until the deadline. The last commit of the default branch at the moment of submitting is the one that counts.
+- Each team gets a limited number of automatic reviews (`evaluator.max_per_team`). Admins can always ask for another.
+- To extend a deadline, change it in `event.yaml` and run `./tarima deploy`.
+
+## The final
+
+1. When submissions close, press **Review pending projects** in the Manage tab, and refresh until no team is waiting.
+2. Look at failed reviews and at teams with alerts. An alert is a reason to look, never a verdict.
+3. If the AI was wrong about a team, use **Swap a finalist**. The change is saved with your name.
+4. Each judge scores every finalist from 1 to 5. Judges can correct their scores. After publishing, a correction shows on the home page only if you publish again.
+5. Check the final ranking and press **Publish results**. The home page shows them. Admins can hide them or publish again.
+6. Send the feedback emails.
+
+## Afterwards
+
+Download the CSV and run `./tarima destroy` when you no longer need the page.

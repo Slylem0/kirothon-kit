@@ -1,0 +1,30 @@
+---
+import Data from "./Data.astro";
+import { file, fill, link, words } from "../lib/event";
+const { language } = Astro.props;
+const all = words(language), t = all.register;
+---
+<section class="sheet">
+  <form id="form" novalidate>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+    <label>{t.team}<input name="team" required minlength="2" maxlength="60" autocomplete="off" /></label>
+    <div id="members"></div>
+    <button type="button" class="plain" id="add">{t.add}</button>
+    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <label class="check"><input type="checkbox" name="consent" required /><span>{fill(t.consent, { community: file.event.community })}</span></label>
+    <p class="message" role="alert"></p>
+    <button class="button">{t.send}</button>
+  </form>
+  <div id="done" hidden tabindex="-1">
+    <h1></h1>
+    <p>{t.code_help}</p>
+    <output class="code"></output>
+    <div class="actions">
+      <button class="button" id="copy">{t.copy}</button>
+      <a class="button ghost" href={link("submit", language)}>{t.go_submit}</a>
+    </div>
+  </div>
+</section>
+<Data value={{ t, errors: all.errors, min: file.teams.min_members, max: file.teams.max_members }} />
+<script src="../scripts/register.ts"></script>

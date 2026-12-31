@@ -1,0 +1,111 @@
+# Deploy
+
+## Before you start
+
+1. **An AWS account.** Sign in from the terminal with `aws login` or `aws configure` ([AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)). `aws sts get-caller-identity` shows the account you are using. Your user needs permission to create IAM roles.
+2. **Terraform 1.9 or newer** and **Node.js 22.23.4 or newer**.
+3. **Access to the model.** Anthropic models on Bedrock ask for a short form about your use case the first time an account uses them. Open the model in the Bedrock console, in the region of your event, and send it days before the event.
+4. **A supported region**, in `deploy.region`. The AI reviewer runs only where CodeBuild has Lambda compute, and `./tarima check` tells you if yours is not one of them.
+
+Test the reviewer from your computer before you deploy. This makes one real, paid review:
+
+```bash
+./tarima review https://github.com/owner/repo
+```
+
+## Deploy and update
+
+```bash
+./tarima deploy
+```
+
+Terraform shows the plan and waits for you to type `yes`. The first time takes several minutes because of CloudFront. Run the same command after any change to `event.yaml`, the texts or the code. Teams and scores are kept.
+
+Do not change `deploy.name` or `deploy.region` after the first deploy: Terraform would delete the event and create another one.
+
+## Staff accounts
+
+```bash
+./tarima invite ana@example.com admin
+./tarima invite luis@example.com jury
+./tarima invite sam@example.com jury staff
+```
+
+| Role | Can do |
+| --- | --- |
+| `admin` | Everything, including finalists, publishing and new team codes |
+| `jury` | Read the finalists' reports and score them |
+| `staff` | See teams, with the names and emails of members, and the AI ranking. Cannot change anything |
+
+Cognito emails a temporary password that lasts 7 days. Its built-in sender allows about 50 emails a day. If the email does not arrive, run `./tarima password EMAIL` and send the password yourself. Running `invite` again replaces the roles.
+
+## Your own domain
+
+You need a hosted zone in Route 53. Set both values and deploy:
+
+```yaml
+deploy:
+  domain: hack.example.com
+  hosted_zone_id: Z0123456789ABC
+```
+
+Terraform creates the certificate and the DNS records.
+
+## Feedback emails
+
+SES sends them, and it only sends from an address or domain you have verified:
+
+```bash
+aws sesv2 create-email-identity --region us-east-1 --email-identity hackathon@example.com
+```
+
+Click the link you receive. New SES accounts are in a sandbox: they can only write to verified addresses. [Request production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) at least a week before the event. Then set `emails.enabled: true` and `emails.from`, deploy, and use **Send me a test** in the Manage tab.
+
+## Share the state
+
+Terraform remembers what it created in `infra/terraform.tfstate`. **If you lose that file, Terraform no longer knows what to update or delete**, so keep a copy. To work with other people, or to deploy from GitHub, keep it in S3 instead:
+
+1. Create a private bucket with versioning.
+
+   ```bash
+   aws s3api create-bucket --bucket YOUR-STATE-BUCKET --region us-east-1
+   aws s3api put-bucket-versioning --bucket YOUR-STATE-BUCKET --versioning-configuration Status=Enabled
+   ```
+
+   Outside `us-east-1`, add `--create-bucket-configuration LocationConstraint=YOUR-REGION` to the first command.
+
+2. Create `infra/backend.tf` and commit it.
+
+   ```hcl
+   terraform {
+     backend "s3" {
+       bucket       = "YOUR-STATE-BUCKET"
+       key          = "tarima.tfstate"
+       region       = "us-east-1"
+       use_lockfile = true
+     }
+   }
+   ```
+
+3. Run `terraform init -migrate-state` inside `infra/`.
+
+## Deploy from GitHub
+
+The **Deploy** workflow runs `./tarima deploy --yes` when you start it by hand. It uses short-lived credentials, so no AWS key is stored in GitHub.
+
+1. [Share the state](#share-the-state) first. Without it, the workflow stops.
+2. [Create an IAM role that trusts GitHub](https://docs.github.com/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws), limited to your repo and its `production` environment.
+3. In GitHub, create the `production` environment with required reviewers, and add the variables `AWS_ROLE_ARN` and `AWS_REGION`.
+
+## Delete everything
+
+Download the CSV from the Manage tab, then run `./tarima destroy`. It deletes teams, scores and accounts for good. The state bucket and the SES identity were created by you, so you delete them yourself.
+
+## Problems
+
+| What you see | What to do |
+| --- | --- |
+| A review ends as **Failed** | Open the log group `/aws/codebuild/NAME-evaluator` in CloudWatch. `AccessDeniedException` usually means the model form is missing. `ThrottlingException` means the account's Bedrock quota is low |
+| Reviews stay in **Queued** | New accounts can run few CodeBuild builds at once, and the rest wait. If the log group has no recent entries, press **Review pending projects** |
+| The website shows old content | Reload without cache. `deploy` already clears CloudFront |
+| Feedback emails fail | The SES account is still in the sandbox, or `emails.from` is not verified in that region |

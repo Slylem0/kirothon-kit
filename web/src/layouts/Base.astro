@@ -1,0 +1,55 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "../styles/base.css";
+import { file, languages, link, text, words, type Page } from "../lib/event";
+
+interface Props { language: string; page?: Page; title?: string }
+const { language, page, title } = Astro.props;
+const t = words(language);
+const { event, theme } = file;
+const heading = title ? `${title} | ${event.name}` : event.name;
+---
+<!doctype html>
+<html lang={language} dir={new Set(["ar", "he", "fa", "ur"]).has(language) ? "rtl" : "ltr"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={text(event.tagline, language)} />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={text(event.tagline, language)} />
+    <meta name="theme-color" content={theme.primary} />
+    {page === "staff" && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/theme.css" />
+    {page && languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l} href={link(page, l)} />)}
+  </head>
+  <body class={page}>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <header class="top">
+      <a class="brand" href={link("home", language)}>
+        {theme.logo ? <img src={`/${theme.logo}`} alt={event.name} height="36" /> : event.name}
+      </a>
+      <nav>
+        {(["register", "submit", "staff"] as const).map((p) => (
+          <a href={link(p, language)} aria-current={p === page ? "page" : undefined}>{t.nav[p]}</a>
+        ))}
+      </nav>
+      {page && languages.length > 1 && (
+        <nav class="languages" aria-label={t.nav.language}>
+          {languages.map((l) => (
+            <a href={link(page, l)} lang={l} hreflang={l} title={words(l).language_name}
+              aria-current={l === language ? "true" : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </nav>
+      )}
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>{t.home.contact} <a href={`mailto:${event.contact_email}`}>{event.contact_email}</a></p>
+      <p><a href={event.community_url}>{event.community}</a></p>
+      <p>{t.home.made_with} <a href="https://github.com/Slylem0/tarima">Tarima</a></p>
+    </footer>
+  </body>
+</html>

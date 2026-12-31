@@ -1,0 +1,26 @@
+---
+// One route makes every page in every language. The default language has no prefix.
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import Register from "../components/Register.astro";
+import Staff from "../components/Staff.astro";
+import Submit from "../components/Submit.astro";
+import { languages, link, PAGES, words, type Page } from "../lib/event";
+
+export const getStaticPaths = () =>
+  languages.flatMap((language) =>
+    PAGES.map((page) => ({
+      params: { path: link(page, language).slice(1, -1) || undefined },
+      props: { language, page: page as Page },
+    })));
+
+const { language, page } = Astro.props;
+const t = words(language);
+const title = { home: undefined, register: t.register.title, submit: t.submit.title, staff: t.staff.title }[page];
+---
+<Base {language} {page} {title}>
+  {page === "home" && <Home {language} />}
+  {page === "register" && <Register {language} />}
+  {page === "submit" && <Submit {language} />}
+  {page === "staff" && <Staff {language} />}
+</Base>

@@ -1,0 +1,22 @@
+---
+import Data from "./Data.astro";
+import { words } from "../lib/event";
+const { language } = Astro.props;
+const all = words(language), t = all.submit;
+---
+<section class="sheet">
+  <form id="form" novalidate>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+    <label>{t.team}<input name="team" required maxlength="60" autocomplete="off" /></label>
+    <label>{t.code}<input name="code" class="mono" required maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" /></label>
+    <label>{t.repo}<input name="repo" type="url" required maxlength="200" placeholder="https://github.com/owner/repo" /><small>{t.repo_help}</small></label>
+    <label>{t.demo}<input name="demo" type="url" maxlength="500" placeholder="https://" /></label>
+    <label>{t.notes}<textarea name="notes" rows="4" maxlength="1000"></textarea></label>
+    <p class="message" role="alert"></p>
+    <button class="button">{t.send}</button>
+  </form>
+  <div id="done" hidden tabindex="-1"><h1>{t.done}</h1><p></p></div>
+</section>
+<Data value={{ t, errors: all.errors }} />
+<script src="../scripts/submit.ts"></script>

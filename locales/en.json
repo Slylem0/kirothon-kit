@@ -1,0 +1,69 @@
+{
+  "language_name": "English",
+  "email": {
+    "subject": "{event}: feedback for {team}",
+    "intro": "Hi, {team}. Thank you for building with us at {event}. This is the feedback on your project.",
+    "did_well": "What worked",
+    "missing": "What is missing",
+    "note": "An AI reviewer wrote these suggestions after reading your repo. The jury decided the results."
+  },
+  "nav": { "home": "Home", "register": "Register", "submit": "Submit project", "staff": "Staff", "skip": "Skip to content", "language": "Language" },
+  "home": {
+    "phases": { "registration_opens": "Registration opens", "registration_closes": "Registration closes", "hacking_starts": "Hacking starts", "submissions_close": "Submissions close", "finals": "Finals" },
+    "now": "Now", "next": "Next", "done": "Done",
+    "about": "What it is", "where": "Where", "team": "Team size", "people": "{min} to {max} people", "people_same": "{max} people", "when": "When",
+    "rubric": "How projects are scored",
+    "rubric_intro": "Each criterion gets 1 to 5, multiplied by its weight. The maximum is 100 points.",
+    "rubric_ai": "An AI reviewer reads every repo and suggests scores. The top {n} go to the final, where the jury decides.",
+    "rubric_ai_all": "An AI reviewer reads every repo and suggests scores. The jury decides.",
+    "rubric_jury": "The jury scores every project.",
+    "points": "{n} points", "only_jury": "Scored live by the jury",
+    "prizes": "Prizes", "results": "Results", "see_repo": "See the project",
+    "contact": "Questions? Write to", "made_with": "Made with"
+  },
+  "register": {
+    "title": "Register your team", "intro": "One person registers the whole team. The first member is the leader.",
+    "team": "Team name", "leader": "Team leader", "member": "Member {n}", "name": "Full name", "email": "Email",
+    "add": "Add a member", "remove": "Remove",
+    "consent": "Everyone in the team agrees that {community} uses these names and emails to run the event.",
+    "send": "Register team", "sending": "Registering…",
+    "done": "{team} is registered", "code_help": "This is your team code. You need it to submit your project, and it is shown only once. Take a screenshot or copy it now.",
+    "copy": "Copy code", "copied": "Copied", "go_submit": "Go to submit"
+  },
+  "submit": {
+    "title": "Submit your project", "intro": "You can submit again until the deadline. Only the last version counts.",
+    "team": "Team name", "code": "Team code", "repo": "Public GitHub repo", "repo_help": "We save the latest commit of the main branch.",
+    "demo": "Demo link (optional)", "notes": "Anything the jury should know (optional)",
+    "send": "Submit project", "sending": "Checking your repo…",
+    "done": "Project submitted", "done_help": "We saved commit {commit} of {repo}. If you push more changes, submit again."
+  },
+  "staff": {
+    "title": "Staff", "sign_in": "Sign in", "email": "Email", "password": "Password", "new_password": "Choose a new password",
+    "new_password_help": "At least 12 characters, with upper case, lower case and a number.", "save_password": "Save password", "sign_out": "Sign out",
+    "demo_help": "This is the local demo. Choose a role to look around.", "demo_as": "Enter as {role}",
+    "roles": { "admin": "Admin", "staff": "Staff", "jury": "Jury" },
+    "tabs": { "teams": "Teams", "ranking": "Ranking", "judging": "Judging", "manage": "Manage" },
+    "refresh": "Refresh", "search": "Search teams", "team": "Team", "members": "Members", "project": "Project", "ai_score": "AI score", "state": "State",
+    "states": { "none": "No submission", "waiting": "Waiting for review", "queued": "Reviewing", "done": "Reviewed", "failed": "Review failed", "off": "Submitted" },
+    "alerts": "{n} alerts", "open": "Open", "close": "Close", "place": "Place", "total": "Total", "judges": "Judges",
+    "empty_teams": "No teams yet. They appear here when they register.", "empty_ranking": "No reviewed projects yet.", "empty_judging": "There are no finalists yet. They appear when projects are reviewed.",
+    "ai_ranking": "AI ranking", "final": "Final", "final_empty": "The final ranking appears when the jury saves its first score.", "finalist": "Finalist",
+    "judging_closed": "Judging opens when submissions close.", "your_scores": "Your scores", "comment": "Comment (optional)", "save": "Save scores", "saved": "Saved", "scored": "Scored", "pending": "Pending",
+    "suggested": "AI suggests {n}", "summary": "Summary", "strengths": "Strengths", "risks": "Risks", "questions": "Questions for the demo", "alerts_title": "Alerts", "facts": "Facts", "notes": "Team notes", "demo": "Demo", "repo": "Repo", "no_report": "There is no AI report for this project.",
+    "old_report": "This report is about an older commit.", "unstable": "The two reviews disagreed", "capped": "Limited: {file} is missing", "confidence": { "high": "High confidence", "medium": "Medium confidence", "low": "Low confidence" },
+    "fact": { "files": "Files", "languages": "Languages", "commits": "Commits", "authors": "Authors", "has_tests": "Tests", "first_commit": "First commit", "last_commit": "Last commit" }, "yes": "Yes", "no": "No",
+    "alert": { "commits_before_start": "There are commits from before the start", "almost_empty": "The repo is almost empty", "big_files_skipped": "Files over 1 MB were not reviewed", "hidden_characters": "Invisible characters in {where}", "instructions_to_evaluator": "Text aimed at the evaluator in {where}: “{quote}”", "high_scores_with_injection": "High scores in a repo that tries to manipulate the review. Check it by hand.", "model": "{text}" },
+    "review_again": "Review again", "review_started": "Review started", "new_code": "Create a new team code", "new_code_done": "New code for {team}: {code}. The old one no longer works.",
+    "review_pending": "Review pending projects", "review_pending_help": "Starts the AI review of every project without an up-to-date report.", "started": "{n} reviews started",
+    "swap": "Swap a finalist", "swap_help": "Use it if the AI made a mistake. The change is saved with your name.", "swap_out": "Leaves", "swap_in": "Enters", "swap_do": "Swap", "swap_reset": "Undo all swaps", "swap_done": "Finalists updated",
+    "publish": "Results", "publish_help": "Shows the final ranking on the home page, exactly as it is now.", "publish_do": "Publish results", "publish_again": "Publish again", "unpublish": "Hide results", "published": "Results published", "unpublished": "Results hidden",
+    "feedback": "Feedback emails", "feedback_help": "Each team leader gets the AI feedback once per submission. Send a test to yourself first.", "feedback_test": "Send me a test", "feedback_do": "Send to all leaders", "feedback_done": "{sent} sent, {failed} failed", "feedback_count": "{n} sent so far",
+    "export": "Export", "export_help": "Downloads teams, projects and scores as a CSV file.", "export_do": "Download CSV"
+  },
+  "errors": {
+    "unknown": "That did not work. Check your connection and try again.", "bad_request": "Some of the data is not valid. Check the form.",
+    "registration_not_open": "Registration is not open yet.", "registration_closed": "Registration is closed.", "team_name_length": "The team name needs 2 to 60 characters.", "team_size": "The number of members is not allowed.", "consent_required": "Accept the use of data to continue.", "member_name": "Write the name of every member.", "member_email": "One of the emails is not valid.", "repeated_email": "Each member needs a different email.", "team_taken": "Another team already has that name. Choose a different one.", "email_taken": "One of those emails is already in another team.",
+    "submissions_not_open": "Submissions are not open yet.", "submissions_closed": "Submissions are closed.", "wrong_team_or_code": "The team name or the code is wrong. If you lost the code, ask the staff for a new one.", "repo_url": "Use a link like https://github.com/owner/repo", "demo_url": "The demo link must start with https://", "repo_not_found": "We could not read that repo. Check that it is public, has at least one commit and was not renamed.",
+    "sign_in": "Your session ended. Sign in again.", "not_allowed": "Your role cannot do this.", "wrong_password": "The email or the password is wrong.", "weak_password": "That password is too weak.", "judging_not_open": "Judging opens when submissions close.", "not_finalist": "That team is no longer a finalist. Refresh the page.", "scores": "Give every criterion a score from 1 to 5.", "not_found": "We could not find that.", "swap": "That swap is not possible. Refresh the page.", "nothing_to_publish": "There are no jury scores to publish yet.", "evaluator_disabled": "The AI evaluator is turned off in event.yaml.", "emails_disabled": "Emails are turned off in event.yaml."
+  }
+}

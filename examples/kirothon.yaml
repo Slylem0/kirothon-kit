@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=../event.schema.json
+#
+# A one-day event where every team builds with Kiro, the AWS agentic IDE.
+# It is based on the event that Tarima was born from. To use it:
+#   cp examples/kirothon.yaml event.yaml
+
+event:
+  name: Kiro Build Day
+  tagline:
+    en: One day to go from an idea to a spec, and from a spec to an app.
+    es: Un día para pasar de una idea a una spec, y de una spec a una app.
+  description:
+    en: >-
+      Form a team, build a working project and show it on stage. Beginners are
+      welcome, and mentors will be around all day.
+    es: >-
+      Arma un equipo, construye un proyecto que funcione y muéstralo en la
+      tarima. Puedes venir sin experiencia: habrá mentores todo el día.
+  community: Your Community
+  community_url: https://example.com
+  contact_email: hello@example.com
+  location:
+    en: Main auditorium and online
+    es: Auditorio principal y en línea
+  timezone: America/Bogota # IANA name, used to show dates
+  default_language: en # language of "/", of the emails and of the AI reports
+  languages: [en, es] # each one needs a file in locales/
+
+schedule:
+  registration_opens: 2027-04-01T09:00:00-05:00
+  registration_closes: 2027-05-15T09:00:00-05:00
+  hacking_starts: 2027-05-15T09:30:00-05:00
+  submissions_close: 2027-05-15T17:30:00-05:00
+  finals: 2027-05-15T18:00:00-05:00
+
+teams:
+  min_members: 1
+  max_members: 3
+
+# Every criterion is scored from 1 to 5. Weights must add up to 100.
+#   judged_by: both  -> the AI suggests a score and the jury decides in the final
+#   judged_by: jury  -> only people score it (things a repo cannot show)
+# Order matters: ties are broken by the first criterion, then the second...
+rubric:
+  - id: solution
+    weight: 20
+    judged_by: both
+    name: { en: Solution and demo, es: Solución y demo }
+    guide:
+      en: Solves a real problem and the main flow works from start to finish.
+      es: Resuelve un problema real y el flujo principal funciona de principio a fin.
+  - id: kiro
+    weight: 15
+    judged_by: both
+    name: { en: Use of Kiro, es: Uso de Kiro }
+    guide:
+      en: >-
+        Specs, steering, hooks or MCP in the .kiro folder shaped the project. The requirements,
+        the design and the tasks match the code that was delivered.
+      es: >-
+        Las specs, el steering, los hooks o MCP de la carpeta .kiro guiaron el proyecto. Los
+        requisitos, el diseño y las tareas coinciden con el código entregado.
+    caps:
+      - missing: ".kiro/**"
+        max_score: 1
+      - missing: ".kiro/specs/*/tasks.md"
+        contains: '^\s*- \[[xX]\]' # at least one finished task
+        max_score: 2
+  - id: process
+    weight: 15
+    judged_by: both
+    name: { en: Process, es: Proceso }
+    guide:
+      en: Commits and notes show decisions, teamwork and what changed along the way.
+      es: Los commits y las notas muestran decisiones, trabajo en equipo y cambios.
+  - id: quality
+    weight: 15
+    judged_by: both
+    name: { en: Technical quality, es: Calidad técnica }
+    guide:
+      en: Clear code, sensible design and instructions that let someone else run it.
+      es: Código claro, buen diseño e instrucciones para que otra persona lo ejecute.
+  - id: creativity
+    weight: 15
+    judged_by: both
+    name: { en: Creativity, es: Creatividad }
+    guide:
+      en: An original idea, or an original way to approach a known problem.
+      es: Una idea original o una forma original de abordar un problema conocido.
+  - id: validation
+    weight: 5
+    judged_by: both
+    name: { en: Validation, es: Validación }
+    guide:
+      en: Tests, manual checks or feedback from real people, with evidence.
+      es: Pruebas, revisiones manuales u opiniones de personas reales, con evidencia.
+  - id: pitch
+    weight: 15
+    judged_by: jury
+    name: { en: Pitch, es: Presentación }
+    guide:
+      en: The problem, the solution and its impact are clear in three minutes.
+      es: El problema, la solución y su impacto quedan claros en tres minutos.
+
+# How many teams the AI ranking sends to the final. An admin can swap them.
+# Use 0 to skip the first cut: the jury scores every team.
+finalists: 5
+
+prizes:
+  - name: { en: First place, es: Primer lugar }
+    reward: { en: Describe your prize here, es: Describe aquí tu premio }
+  - name: { en: Second place, es: Segundo lugar }
+    reward: { en: Describe your prize here, es: Describe aquí tu premio }
+  - name: { en: Third place, es: Tercer lugar }
+    reward: { en: Describe your prize here, es: Describe aquí tu premio }
+
+# AI evaluator on Amazon Bedrock. It reads each repo and never runs its code.
+evaluator:
+  enabled: true
+  model: global.anthropic.claude-sonnet-5-6
+  runs: 2 # 2 runs in opposite order reduce position bias. 1 costs half.
+  max_per_team: 5 # automatic evaluations per team; admins can always run more
+
+# Feedback emails to team leaders. Needs a verified identity in Amazon SES.
+emails:
+  enabled: false
+  from: hackathon@example.com
+  reply_to: hello@example.com
+
+theme:
+  primary: "#4B2A8C" # keep the quotes: # starts a comment in YAML
+  accent: "#FFC24B"
+  logo: "" # file inside web/public, for example logo.svg
+
+deploy:
+  name: kiro-build-day # prefix of every AWS resource; lowercase, digits, hyphens
+  region: us-east-1
+  domain: "" # optional: hack.example.com
+  hosted_zone_id: "" # Route 53 zone of that domain
+  monthly_budget_usd: 20 # AWS emails contact_email at 80 %. 0 turns it off

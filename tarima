@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs the Tarima command line. The first time, it creates a private Python environment in .venv
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+if ! command -v python3 >/dev/null || ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+  echo "Tarima needs Python 3.11 or newer: https://www.python.org/downloads/" >&2
+  exit 1
+fi
+if ! cmp -s requirements.txt .venv/requirements.txt 2>/dev/null; then
+  echo "Preparing Tarima (only the first time)..." >&2
+  python3 -m venv .venv
+  .venv/bin/python -m pip install --quiet --disable-pip-version-check -r requirements.txt
+  cp requirements.txt .venv/requirements.txt
+fi
+PYTHONPATH="$PWD/backend:$PWD" exec .venv/bin/python -m cli "$@"

@@ -1,0 +1,76 @@
+---
+import Data from "./Data.astro";
+import { date, file, fill, link, PHASES, rubric, text, words } from "../lib/event";
+
+const { language } = Astro.props;
+const t = words(language);
+const { event, teams, finalists, evaluator, prizes, schedule } = file;
+const sameDay = date("hacking_starts", language, { dateStyle: "full" });
+const size = teams.min_members === teams.max_members
+  ? fill(t.home.people_same, { max: teams.max_members })
+  : fill(t.home.people, { min: teams.min_members, max: teams.max_members });
+const how = !evaluator.enabled ? t.home.rubric_jury : finalists ? fill(t.home.rubric_ai, { n: finalists }) : t.home.rubric_ai_all;
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>{event.name}</h1>
+    <p>{text(event.tagline, language)}</p>
+    <div class="actions" data-actions>
+      <a class="button light" href={link("register", language)}>{t.nav.register}</a>
+      <a class="button ghost" href={link("submit", language)}>{t.nav.submit}</a>
+    </div>
+  </div>
+  <ol class="stage">
+    {PHASES.map((phase) => (
+      <li data-phase={schedule[phase]}>
+        <span class="state" hidden></span>
+        <strong>{t.home.phases[phase]}</strong>
+        <time datetime={schedule[phase]}>
+          {date(phase, language, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
+        </time>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="block" id="results" hidden>
+  <h2>{t.home.results}</h2>
+  <ol class="podium"></ol>
+</section>
+
+<section class="block about">
+  <h2>{t.home.about}</h2>
+  <p class="lead">{text(event.description, language)}</p>
+  <dl>
+    <div><dt>{t.home.when}</dt><dd>{sameDay} ({event.timezone.replaceAll("_", " ")})</dd></div>
+    <div><dt>{t.home.where}</dt><dd>{text(event.location, language)}</dd></div>
+    <div><dt>{t.home.team}</dt><dd>{size}</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2>{t.home.rubric}</h2>
+  <p class="lead">{t.home.rubric_intro} {how}</p>
+  <ul class="rubric">
+    {rubric(language).map((c) => (
+      <li>
+        <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={c.weight} height="10" /></svg>
+        <h3>{c.name}</h3>
+        <span class="points">{fill(t.home.points, { n: c.weight })}</span>
+        <p>{c.guide}{!c.ai && evaluator.enabled && <em> {t.home.only_jury}.</em>}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{prizes.length > 0 && (
+  <section class="block">
+    <h2>{t.home.prizes}</h2>
+    <dl class="prizes">
+      {prizes.map((p) => <div><dt>{text(p.name, language)}</dt><dd>{text(p.reward, language)}</dd></div>)}
+    </dl>
+  </section>
+)}
+
+<Data value={{ now: t.home.now, next: t.home.next, done: t.home.done, repo: t.home.see_repo, points: t.home.points, hacking: schedule.hacking_starts }} />
+<script src="../scripts/home.ts"></script>
