@@ -28,7 +28,7 @@ Un equipo pasó de 26 a 67 puntos entre su primera y su última entrega. [El cas
 
 | El informe que ve el jurado | Las clasificaciones |
 | --- | --- |
-| ![Informe de un equipo con puntajes, razones y archivos](docs/images/judge.png) | ![Clasificación final y clasificación de la IA](docs/images/ranking.png) |
+| ![Un informe real de la IA que avisa al jurado de un proyecto copiado](docs/images/judge.png) | ![Clasificación final y clasificación de la IA](docs/images/ranking.png) |
 
 <a id="try"></a>
 <h2><img src="docs/images/titles/try-es.png" alt="Pruébalo ya" height="48"></h2>
@@ -115,7 +115,9 @@ Más detalle, en inglés: [arquitectura](docs/architecture.md), [evaluador](docs
 
 ## Estado
 
-Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real, y el código de Terraform pasa la validación. **Esta versión todavía no se ha subido a una cuenta real de AWS.** Haz un ensayo completo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
+Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real.
+
+El 31 de diciembre de 2026 también ensayamos un evento entero en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado, resultados publicados y `destroy`, que no dejó nada. El primer despliegue tardó 3 minutos y medio, y tres evaluaciones a la vez tardaron menos de 50 segundos. El ensayo tuvo tres equipos y llamó directamente a la API de la organización, así que **falta probar el inicio de sesión del panel en AWS, los correos de retroalimentación y mucho tráfico**. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribuye
 

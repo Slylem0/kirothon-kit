@@ -100,12 +100,31 @@ def deploy(args):
     print(f"\nYour event is live: {out['url']}")
     print("Create the first admin:  ./kirothon invite you@example.com admin")
     event = event_file.read()
+    settings = event["evaluator"]
+    if settings["enabled"] and settings["runs_on"] == "aws" and settings["provider"] == "bedrock":
+        check_bedrock()
     if name := key_name(event):
         ssm = aws("ssm", region)
         if not ssm.describe_parameters(ParameterFilters=[{"Key": "Name", "Values": [name]}])["Parameters"]:
             print("The AI evaluator still needs its key:  ./kirothon key")
-    elif event["evaluator"]["enabled"] and event["evaluator"]["runs_on"] == "computer":
+    elif settings["enabled"] and settings["runs_on"] == "computer":
         print("During the event, leave this running on your computer:  ./kirothon evaluate --watch")
+
+
+def check_bedrock():
+    """The website works without the AI, so this only warns. Otherwise the first team would find out."""
+    event = event_file.load()
+    try:
+        say_ready(ai(event))
+        print("The AI reviewer can use its model")
+    except Exception as error:
+        print(f"\nwarning  The AI reviewer cannot use its model yet, and every review will fail:\n{error}", file=sys.stderr)
+        print('Get access or choose another model: docs/deploy.md, "Access to the model"', file=sys.stderr)
+
+
+def say_ready(ask):
+    """The cheapest question that proves that the provider, the key and the model work."""
+    return ask('Answer only with this JSON: {"ready": true}', "Are you ready?")
 
 
 def key_name(event):
@@ -271,7 +290,7 @@ def evaluate(args):
     ask = ai(event)
     store = DynamoStore(outputs()["table"])
     try:  # a wrong key must stop here, not mark every team as failed
-        ask('Answer only with this JSON: {"ready": true}', "Are you ready?")
+        say_ready(ask)
     except Exception as error:
         ai_failed(settings["provider"], error)
     if args.watch:

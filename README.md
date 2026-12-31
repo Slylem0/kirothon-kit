@@ -28,7 +28,7 @@ One team went from 26 to 67 points between its first and its last submission. [T
 
 | The report the jury sees | The rankings |
 | --- | --- |
-| ![Report of one team with scores, reasons and files](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
+| ![A real AI report that warns the jury about a copied project](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
 
 <a id="try"></a>
 <h2><img src="docs/images/titles/try-en.png" alt="Try it now" height="48"></h2>
@@ -125,7 +125,9 @@ More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.
 
 ## Status
 
-Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser, and the Terraform code passes validation. **This version has not been deployed to a real AWS account yet.** Do a full rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
+Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser.
+
+On 31 December 2026 we also rehearsed a whole event in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores, published results and `destroy`, which left nothing behind. The first deploy took 3 and a half minutes, and three reviews at the same time took under 50 seconds. The rehearsal had three teams and called the staff API directly, so **signing in to the staff panel on AWS, the feedback emails and heavy traffic are still untested**. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribute
 
