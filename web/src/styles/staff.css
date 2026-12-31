@@ -170,7 +170,7 @@ summary { font-weight: 650; cursor: pointer; }
 .cells .hint::after, .legend::before { content: ""; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper); }
 .cells .hint::after { position: absolute; top: 50%; right: 0.5rem; translate: 0 -50%; pointer-events: none; }
 .legend { display: flex; align-items: center; gap: 0.6rem; }
-.name-of { grid-row: 2; display: grid; align-content: start; padding: 0.5rem 0.5rem 0 0; font-size: 0.95rem; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.name-of { grid-row: 2; display: grid; align-content: start; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .name-of span { color: var(--muted); }
 .name-of em { font-style: normal; font-weight: 650; color: var(--link); min-height: 1.3em; }
 .active .name-of b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }

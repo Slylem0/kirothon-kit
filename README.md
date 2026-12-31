@@ -18,10 +18,11 @@ One team went from 26 to 67 points, out of the 85 that the AI scores, between it
 <a id="get"></a>
 <h2><img src="docs/images/titles/get-en.png" alt="What you get" height="36"></h2>
 
-- **A page with character.** Schedule, rubric and prizes, in as many languages as you want. English and Spanish are included.
+- **A page with character.** Schedule, rubric and prizes, in as many languages as you want. English, Spanish and dark mode are included.
 - **Registration without accounts.** Each team gets a code and uses it to submit a public GitHub repo.
 - **An AI reviewer.** It suggests a score for each criterion and names the files that support it. It never runs the code.
 - **A jury with the last word.** The AI picks the finalists, people score them, and only the jury's scores decide the winners.
+- **A live panel.** It shows how much time is left, how many teams reached each step and what needs attention. The staff gets in with a button they receive by email.
 - **Feedback for every team.** An email tells them what they did well and what to improve.
 
 <img src="docs/images/home.png" alt="Schedule, description and rubric of an event. The current step is the widest, and each criterion is as wide as its weight" width="100%">
