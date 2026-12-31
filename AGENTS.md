@@ -2,7 +2,7 @@
 
 Kirothon Kit runs a hackathon in the user's own AWS account. Most requests are one of these two:
 
-- **Prepare or change an event** ("our hackathon is on June 12", "change the rubric", "add Portuguese"): edit only `event.yaml`, `locales/` and `web/public/`. Follow `.claude/skills/setup-event/SKILL.md`.
+- **Prepare or change an event** ("our hackathon is on June 12", "change the rubric", "add Portuguese"): edit only `event.yaml`, `locales/` and `web/public/`. Follow `.kiro/skills/setup-event/SKILL.md`.
 - **Change how Kirothon Kit works**: edit the code, following the rules below.
 
 Speak with the user in their language and without jargon. Many organizers are not programmers.

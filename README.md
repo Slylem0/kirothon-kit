@@ -60,7 +60,7 @@ Terraform shows what it will create and waits for your approval. [The deploy gui
 
 ### Or ask Kiro to do it
 
-The repo has instructions for Kiro, Claude Code, Codex and other coding agents. Open it and write something like:
+The repo has instructions for Kiro and other coding agents. Open it and write something like:
 
 > Set this up for our hackathon. It is on June 12 in Nairobi, in English and Swahili, for teams of up to 5. Ask me what you need.
 
@@ -127,11 +127,15 @@ More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.
 
 Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser.
 
-On 31 December 2026 we also rehearsed a whole event in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores, published results and `destroy`, which left nothing behind. The first deploy took 3 and a half minutes, and three reviews at the same time took under 50 seconds. The rehearsal had three teams and called the staff API directly, so **signing in to the staff panel on AWS, the feedback emails and heavy traffic are still untested**. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
+On 31 December 2026 we also rehearsed a whole event in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores, published results and `destroy`, which left nothing behind. The first deploy took 3 and a half minutes, and three reviews at the same time took under 50 seconds. The rehearsal had three teams and called the staff API directly, so **signing in to the staff panel on AWS, the feedback emails and heavy traffic are still untested**. Two of the AI options have not given a real review yet either: **the Anthropic API**, where we only checked that a wrong key is rejected, and **Kiro CLI**. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribute
 
 Translations are the easiest way to start: copy `locales/en.json` and translate it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests. For security problems, see [SECURITY.md](SECURITY.md).
+
+## Who made it
+
+Created by [Pablo Nicolás Marín](https://github.com/Slylem0), with the help of [Juan Manuel Hoyos](https://github.com/juanhcode).
 
 ## License
 

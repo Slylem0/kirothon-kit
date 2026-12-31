@@ -41,7 +41,7 @@ def bedrock(settings):
 def anthropic(settings):
     from anthropic import Anthropic
 
-    client = Anthropic(max_retries=5)  # finds ANTHROPIC_API_KEY or the session of `ant auth login`
+    client = Anthropic(max_retries=5)  # finds ANTHROPIC_API_KEY
 
     def ask(system, user):
         with client.messages.stream(

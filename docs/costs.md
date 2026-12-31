@@ -4,7 +4,7 @@
 
 ## AI reviewer
 
-This is for the default: Bedrock, on AWS. Each review asks the model twice. In our rehearsal with small repos, each question used 2,200 to 8,300 tokens in and 1,400 to 2,100 out. Larger repos use more, so this counts 10,000 in and 3,000 out, with Claude Sonnet 5.6 at $2 in and $10 out per million tokens:
+This is for the default: Bedrock, on AWS. Each review asks the model twice. In our rehearsal with small repos, each question used 2,200 to 8,300 tokens in and 1,400 to 2,100 out. Larger repos use more, so this counts 10,000 in and 3,000 out, with the default model at $2 in and $10 out per million tokens:
 
 > 2 × (10,000 × $2 + 3,000 × $10) ÷ 1,000,000 = **$0.10 per review**
 

@@ -60,7 +60,7 @@ Terraform muestra lo que va a crear y espera tu aprobación. [La guía de despli
 
 ### O pídeselo a Kiro
 
-El repo trae instrucciones para Kiro, Claude Code, Codex y otros agentes. Ábrelo y escribe algo así:
+El repo trae instrucciones para Kiro y otros agentes. Ábrelo y escribe algo así:
 
 > Prepara esto para nuestra hackathon. Es el 12 de junio en Bogotá, en español, con equipos de hasta 5. Pregúntame lo que te falte.
 
@@ -117,11 +117,15 @@ Más detalle, en inglés: [arquitectura](docs/architecture.md), [evaluador](docs
 
 Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real.
 
-El 31 de diciembre de 2026 también ensayamos un evento entero en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado, resultados publicados y `destroy`, que no dejó nada. El primer despliegue tardó 3 minutos y medio, y tres evaluaciones a la vez tardaron menos de 50 segundos. El ensayo tuvo tres equipos y llamó directamente a la API de la organización, así que **falta probar el inicio de sesión del panel en AWS, los correos de retroalimentación y mucho tráfico**. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
+El 31 de diciembre de 2026 también ensayamos un evento entero en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado, resultados publicados y `destroy`, que no dejó nada. El primer despliegue tardó 3 minutos y medio, y tres evaluaciones a la vez tardaron menos de 50 segundos. El ensayo tuvo tres equipos y llamó directamente a la API de la organización, así que **falta probar el inicio de sesión del panel en AWS, los correos de retroalimentación y mucho tráfico**. Dos de las opciones de IA tampoco han hecho todavía una evaluación real: **la API de Anthropic**, donde solo comprobamos que rechaza una clave incorrecta, y **Kiro CLI**. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribuye
 
 Traducir es la forma más fácil de empezar: copia `locales/en.json` y tradúcelo. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo correr las pruebas. Para problemas de seguridad, mira [SECURITY.md](SECURITY.md).
+
+## Quiénes lo hicieron
+
+Creado por [Pablo Nicolás Marín](https://github.com/Slylem0), con la ayuda de [Juan Manuel Hoyos](https://github.com/juanhcode).
 
 ## Licencia
 

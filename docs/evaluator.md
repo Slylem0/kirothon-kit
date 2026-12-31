@@ -47,9 +47,9 @@ provider: anthropic
 model: claude-sonnet-5-6
 ```
 ```bash
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+export ANTHROPIC_API_KEY=your-key   # only for reviews on your computer
 ```
-The sign-in works only on your computer. Reviews on AWS need an API key.
+For reviews on AWS, save the key with `./kirothon key`.
 
 **Any service that speaks the OpenAI format.** On your computer, the key goes in the `EVALUATOR_API_KEY` variable:
 ```yaml

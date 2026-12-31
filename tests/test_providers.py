@@ -64,7 +64,7 @@ def test_openai_compatible_explains_errors(server):
         compatible(server)("rules", "repo")
 
 
-def claude_stream(reason):
+def message_stream(reason):
     events = [
         {"type": "message_start", "message": {"id": "m", "type": "message", "role": "assistant", "model": "m", "content": [],
                                               "stop_reason": None, "usage": {"input_tokens": 3, "output_tokens": 0}}},
@@ -80,11 +80,11 @@ def claude_stream(reason):
 def test_anthropic(server, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_BASE_URL", server.url)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
-    ask = connect({"provider": "anthropic", "model": "claude-test"})
-    server.reply = claude_stream("end_turn")
+    ask = connect({"provider": "anthropic", "model": "test-model"})
+    server.reply = message_stream("end_turn")
     assert ask("rules", "repo") == "hi"
-    assert server.seen[2]["system"] == "rules" and server.seen[2]["model"] == "claude-test"
-    server.reply = claude_stream("refusal")
+    assert server.seen[2]["system"] == "rules" and server.seen[2]["model"] == "test-model"
+    server.reply = message_stream("refusal")
     with pytest.raises(RuntimeError, match="declined"):
         ask("rules", "repo")
 

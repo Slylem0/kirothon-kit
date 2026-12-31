@@ -6,4 +6,4 @@ inclusion: always
 
 To prepare or change an event, follow these steps:
 
-#[[file:.claude/skills/setup-event/SKILL.md]]
+#[[file:.kiro/skills/setup-event/SKILL.md]]
