@@ -7,7 +7,7 @@
 [Leer en español](README.es.md) | [Try the demo](#try) | [Read the case study](docs/case-study.md)
 
 <a id="ran"></a>
-<h2><img src="docs/images/titles/ran-en.png" alt="It already ran for real" height="48"></h2>
+<h2><img src="docs/images/titles/ran-en.png" alt="It already ran for real" height="36"></h2>
 
 Kirothon Kit comes from the platform behind **Kirothon Univalle 2026**, in Tuluá, Colombia. In one afternoon, 27 teams signed up and 13 submitted a project they had just built. The AI reviewed all 13, and 8 teams used their report to improve and submit again.
 
@@ -16,7 +16,7 @@ Kirothon Kit comes from the platform behind **Kirothon Univalle 2026**, in Tulu�
 One team went from 26 to 67 points between its first and its last submission. [The case study](docs/case-study.md) has the numbers, the projects, what went wrong and what we changed because of it.
 
 <a id="get"></a>
-<h2><img src="docs/images/titles/get-en.png" alt="What you get" height="48"></h2>
+<h2><img src="docs/images/titles/get-en.png" alt="What you get" height="36"></h2>
 
 - **A page with character.** Schedule, rubric and prizes, in as many languages as you want. English and Spanish are included.
 - **Registration without accounts.** Each team gets a code and uses it to submit a public GitHub repo.
@@ -31,7 +31,7 @@ One team went from 26 to 67 points between its first and its last submission. [T
 | ![A real AI report that warns the jury about a copied project](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
 
 <a id="try"></a>
-<h2><img src="docs/images/titles/try-en.png" alt="Try it now" height="48"></h2>
+<h2><img src="docs/images/titles/try-en.png" alt="Try it now" height="36"></h2>
 
 You need [Python 3.11+](https://www.python.org/downloads/) and [Node.js 22.23.4+](https://nodejs.org). On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/install).
 
@@ -44,7 +44,7 @@ cd kirothon-kit
 Open http://127.0.0.1:4321. It has nine invented teams, and you can enter the staff panel as admin, jury or staff. It uses no AWS and costs nothing.
 
 <a id="make"></a>
-<h2><img src="docs/images/titles/make-en.png" alt="Make it yours" height="48"></h2>
+<h2><img src="docs/images/titles/make-en.png" alt="Make it yours" height="36"></h2>
 
 1. **Get your copy.** Press **Use this template** on GitHub, then clone your new repo.
 2. **Edit [`event.yaml`](event.yaml).** Name, dates, rubric, prizes, colors, mascot and languages are all there, with comments.
@@ -67,7 +67,7 @@ The repo has instructions for Kiro and other coding agents. Open it and write so
 The agent edits `event.yaml`, translates the texts and checks the result. It must ask you before it deploys.
 
 <a id="ai"></a>
-<h2><img src="docs/images/titles/ai-en.png" alt="Pick who runs the AI" height="48"></h2>
+<h2><img src="docs/images/titles/ai-en.png" alt="Pick who runs the AI" height="36"></h2>
 
 You decide with two lines in `event.yaml`.
 
@@ -81,7 +81,7 @@ You decide with two lines in `event.yaml`.
 With the last two, submissions wait in a queue until you run `./kirothon evaluate --watch`. [Compare the options and set yours up](docs/evaluator.md#choose-where-it-runs).
 
 <a id="how-it-works"></a>
-<h2><img src="docs/images/titles/how-en.png" alt="How it works" height="48"></h2>
+<h2><img src="docs/images/titles/how-en.png" alt="How it works" height="36"></h2>
 
 ```mermaid
 flowchart LR
@@ -123,20 +123,24 @@ There are no servers to maintain, and almost everything is paid per use. See [co
 
 More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.md), [customize and translate](docs/customize.md), [privacy](docs/privacy.md).
 
-## Status
+<a id="status"></a>
+<h2><img src="docs/images/titles/status-en.png" alt="Status" height="36"></h2>
 
 Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser.
 
 On 31 December 2026 we also rehearsed a whole event in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores, published results and `destroy`, which left nothing behind. The first deploy took 3 and a half minutes, and three reviews at the same time took under 50 seconds. The rehearsal had three teams and called the staff API directly, so **signing in to the staff panel on AWS, the feedback emails and heavy traffic are still untested**. Two of the AI options have not given a real review yet either: **the Anthropic API**, where we only checked that a wrong key is rejected, and **Kiro CLI**. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
-## Contribute
+<a id="contribute"></a>
+<h2><img src="docs/images/titles/contribute-en.png" alt="Contribute" height="36"></h2>
 
 Translations are the easiest way to start: copy `locales/en.json` and translate it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests. For security problems, see [SECURITY.md](SECURITY.md).
 
-## Who made it
+<a id="who"></a>
+<h2><img src="docs/images/titles/who-en.png" alt="Who made it" height="36"></h2>
 
 Created by [Pablo Nicolás Marín](https://github.com/Slylem0), with the help of [Juan Manuel Hoyos](https://github.com/juanhcode).
 
-## License
+<a id="license"></a>
+<h2><img src="docs/images/titles/license-en.png" alt="License" height="36"></h2>
 
 The code has the [MIT license](LICENSE). The Kiro ghost does not: Kirothon Kit uses it with permission from the Kiro team, so [ask them](web/public/kiro.LICENSE.txt) before you use it in your event, or set `mascot: ""`. This is a community project, not an official product of Amazon Web Services or Kiro.
