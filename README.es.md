@@ -39,7 +39,7 @@ Abre http://127.0.0.1:4321/es/. Tiene nueve equipos inventados, y puedes entrar 
 
    ```bash
    ./tarima deploy
-   ./tarima invite tu@ejemplo.com admin
+   ./tarima invite tu@example.com admin
    ```
 
 Terraform muestra lo que va a crear y espera tu aprobación. Las guías detalladas están en inglés: [despliegue](docs/deploy.md), [día del evento](docs/event-day.md), [costos](docs/costs.md), [personalizar y traducir](docs/customize.md) y [privacidad](docs/privacy.md).
