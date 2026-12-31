@@ -40,7 +40,7 @@ cd infra && terraform fmt -check && terraform init -backend=false && terraform v
 | `backend/kirothon/service.py` | Rules: deadlines, roles, rankings, publishing. No AWS or HTTP here |
 | `backend/kirothon/lambda_handler.py` | Connects the rules with AWS |
 | `evaluator/` | `repository.py` reads the repo, `judge.py` builds the question and checks the answer, `providers.py` has one function per AI provider, `main.py` saves the result |
-| `web/src/` | `components/` are the pages, `scripts/` the behavior, `styles/base.css` the design. `pages/theme.css.ts` turns `event.yaml` into colors and sizes, `scripts/title.ts` moves the title |
+| `web/src/` | `components/` are the pages, `scripts/` the behavior, `styles/base.css` the design. The staff panel is `scripts/staff/`, with one file per tab, and `styles/staff.css`. Colors that change in dark mode use `light-dark()`. `pages/theme.css.ts` turns `event.yaml` into colors and sizes, `scripts/title.ts` moves the title |
 | `cli/` | `./kirothon`. `demo.py` is the local server with invented teams |
 | `infra/` | Terraform. It reads `event.yaml` directly |
 

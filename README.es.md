@@ -18,17 +18,20 @@ Un equipo pasó de 26 a 67 puntos, de los 85 que califica la IA, entre su primer
 <a id="get"></a>
 <h2><img src="docs/images/titles/get-es.png" alt="Qué incluye" height="36"></h2>
 
-- **Una página con carácter.** Horario, rúbrica y premios, en los idiomas que quieras. Trae inglés y español.
+- **Una página con carácter.** Horario, rúbrica y premios, en los idiomas que quieras. Trae inglés y español, y modo oscuro.
 - **Inscripción sin cuentas.** Cada equipo recibe un código y con él entrega un repo público de GitHub.
 - **Una IA que revisa.** Sugiere un puntaje por criterio y dice qué archivos lo sustentan. Nunca ejecuta el código.
 - **Un jurado con la última palabra.** La IA elige a los finalistas, las personas los califican, y solo los puntajes del jurado deciden a los ganadores.
+- **Un panel en vivo.** Muestra cuánto falta, cuántos equipos van en cada paso y qué necesita atención. El equipo organizador entra con un botón que le llega por correo.
 - **Retroalimentación para cada equipo.** Un correo les dice qué hicieron bien y qué mejorar.
 
 <img src="docs/images/home-es.png" alt="Horario, descripción y rúbrica de un evento. El momento actual es el más ancho, y cada criterio es tan ancho como su peso" width="100%">
 
-| El informe que ve el jurado | Las clasificaciones |
+| El jurado califica con el informe de la IA al lado | Las clasificaciones |
 | --- | --- |
-| ![Un informe real de la IA que avisa al jurado de un proyecto copiado](docs/images/judge.png) | ![Clasificación final y clasificación de la IA](docs/images/ranking.png) |
+| ![La pantalla donde califica el jurado en modo oscuro, junto al informe de la IA sobre el proyecto](docs/images/judge-es.png) | ![Clasificación final y clasificación de la IA](docs/images/ranking-es.png) |
+| **El evento, en vivo** | **Cómo entra el equipo** |
+| ![Resumen en modo oscuro: cuenta regresiva, equipos en cada paso y lo que necesita atención](docs/images/overview-es.png) | ![Página de ingreso con los tres pasos para entrar](docs/images/sign-in-es.png) |
 
 <a id="try"></a>
 <h2><img src="docs/images/titles/try-es.png" alt="Pruébalo ya" height="36"></h2>
@@ -124,7 +127,7 @@ El 31 de diciembre de 2026 también ensayamos dos eventos enteros en una cuenta 
 - **El gasto de IA tiene un tope**: con un límite de 4 evaluaciones, el quinto equipo pudo entregar y su evaluación esperó a un admin.
 - **Los correos de retroalimentación llegan**, si verificas tu propio dominio. Con solo una dirección de la universidad verificada, Gmail los rechazó, así que `deploy` ahora te avisa.
 
-Falta probar: **el inicio de sesión del panel en AWS** (llamamos directamente a su API), **evaluaciones reales con la API de Anthropic o Kiro CLI**, y el modelo que viene por defecto, porque usamos Sonnet 4.6. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
+Falta probar: **evaluaciones reales con la API de Anthropic o Kiro CLI**, y el modelo que viene por defecto, porque usamos Sonnet 4.6. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
 
 <a id="contribute"></a>
 <h2><img src="docs/images/titles/contribute-es.png" alt="Contribuye" height="36"></h2>

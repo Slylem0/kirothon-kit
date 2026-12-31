@@ -93,13 +93,14 @@ def build(event):
     for index, (name, size, level) in enumerate(TEAMS):
         team = team_id(name)
         at = (start + datetime.timedelta(minutes=11 * index)).isoformat(timespec="seconds")
+        sent = (start + datetime.timedelta(hours=4, minutes=(index * 67) % 290)).isoformat(timespec="seconds")
         members = [{"name": PEOPLE[(index + n) % 8], "email": f"team{index}.{n}@example.com"} for n in range(min(size, limit))]
         store.put("TEAM", team, {"name": name, "members": members, "at": at, "code": ""})
         if level is None:
             continue
         store.put("SUBMISSION", team, {
             "repo": f"https://github.com/example/demo-{index + 1}", "commit": hashlib.sha1(name.encode()).hexdigest(),
-            "demo": "https://example.com" if index % 2 else "", "notes": "", "at": at, "count": 1, "evaluations": 1,
+            "demo": "https://example.com" if index % 2 else "", "notes": "", "at": sent, "count": 1, "evaluations": 1,
         })
         if event.data["evaluator"]["enabled"]:
             save(team, level)

@@ -20,6 +20,6 @@ const lift = lines.length > 1 && lines.at(-1)! < longest * 0.62 ? 1 : 0;
 export const GET = () =>
   new Response([
     `:root{--primary:${theme.primary};--accent:${theme.accent};--longest:${longest.toFixed(2)};--lines:${lines.length};--lift:${lift};--heaviest:${Math.max(...rubric.map((c) => c.weight))}}`,
-    `.rubric:not(.many){--columns:${rubric.map((c) => `${c.weight}fr`).join(" ")}}`,
+    `.rubric:not(.many),.chart{--columns:${rubric.map((c) => `${c.weight}fr`).join(" ")}}`,
     ...rubric.map((c, index) => `.rubric li:nth-child(${index + 1}){--weight:${c.weight}}`),
   ].join("\n"), { headers: { "content-type": "text/css" } });

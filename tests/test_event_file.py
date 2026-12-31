@@ -69,6 +69,8 @@ def test_every_locale_has_the_same_texts():
     def flat(value, path=""):
         if isinstance(value, dict):
             return {k: v for key, item in value.items() for k, v in flat(item, f"{path}.{key}").items()}
+        if isinstance(value, list):
+            return flat(dict(enumerate(value)), path)
         return {path: sorted(re.findall(r"{\w+}", value))}
 
     files = {p.name: flat(json.loads(p.read_text())) for p in (ROOT / "locales").glob("*.json")}

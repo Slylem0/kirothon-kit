@@ -7,7 +7,12 @@
     "missing": "What is missing",
     "note": "An AI reviewer wrote these suggestions after reading your repo. The jury decided the results."
   },
-  "nav": { "home": "Home", "register": "Register", "submit": "Submit project", "staff": "Staff", "skip": "Skip to content", "language": "Language" },
+  "invitation": {
+    "subject": "{event}: your staff account", "text": "You are on the staff of {event}. Press the button and choose your password.", "button": "Enter the panel",
+    "backup": "If the button does not work, open {url} and sign in with {username} and this temporary password:", "expires": "It works once and lasts 7 days.",
+    "code_subject": "{event}: your code", "code_text": "Your code to choose a new password is {code}. If you did not ask for it, ignore this email."
+  },
+  "nav": { "home": "Home", "register": "Register", "submit": "Submit project", "staff": "Staff", "skip": "Skip to content", "language": "Language", "dark": "Dark mode" },
   "home": {
     "phases": { "registration_opens": "Registration opens", "registration_closes": "Registration closes", "hacking_starts": "Hacking starts", "submissions_close": "Submissions close", "finals": "Finals" },
     "now": "Now", "next": "Next", "done": "Done",
@@ -39,17 +44,40 @@
     "by_hand": "The AI will not review this version by itself, because the limit of automatic reviews was reached. Ask the organizers to review it."
   },
   "staff": {
-    "title": "Staff", "sign_in": "Sign in", "email": "Email", "password": "Password", "new_password": "Choose a new password",
-    "new_password_help": "At least 12 characters, with upper case, lower case and a number.", "save_password": "Save password", "sign_out": "Sign out",
+    "title": "Staff", "sign_in": "Sign in", "email": "Email", "password": "Password", "new_password": "Choose your password",
+    "new_password_help": "You will use it with your email from now on.", "save_password": "Save password and enter", "sign_out": "Sign out",
+    "show_password": "Show password", "password_rules": { "length": "12 characters or more", "upper": "An upper case letter", "lower": "A lower case letter", "number": "A number" },
+    "entry": {
+      "title": "How to get in", "no_script": "This page needs JavaScript.",
+      "steps": [
+        { "title": "Open your invitation", "text": "It is an email with the subject “{subject}”. If you do not see it, look in spam." },
+        { "title": "Press the button in the email", "text": "It brings you here with everything filled in. There is nothing to copy." },
+        { "title": "Choose your password", "text": "Next time, sign in here with your email and that password." }
+      ],
+      "no_invitation": "No invitation yet? Ask for one at", "forgot": "I forgot my password", "forgot_help": "We will email you a code to choose a new one.", "send_code": "Send me a code", "back": "Back to sign in",
+      "code": "Code from the email", "code_sent": "If {email} has an account, a 6-digit code is on its way. It lasts one hour.", "opening": "Opening your invitation", "used": "This invitation was already used or has expired. Sign in with the password you chose, or ask for a new one."
+    },
     "demo_help": "This is the local demo. Choose a role to look around.", "demo_as": "Enter as {role}",
     "roles": { "admin": "Admin", "staff": "Staff", "jury": "Jury" },
-    "tabs": { "teams": "Teams", "ranking": "Ranking", "judging": "Judging", "manage": "Manage" },
-    "refresh": "Refresh", "search": "Search teams", "team": "Team", "members": "Members", "project": "Project", "ai_score": "AI score", "state": "State",
+    "tabs": { "overview": "Overview", "teams": "Teams", "ranking": "Ranking", "judging": "Judging", "manage": "Manage" },
+    "refresh": "Refresh", "live": "Live", "live_help": "Updates by itself every 30 seconds", "offline": "No connection. Trying again",
+    "overview": {
+      "next": "{phase} in {time}", "over": "{phase} is under way", "funnel": "How the event is going", "registered": "Registered", "submitted": "Submitted", "reviewed": "Reviewed", "finalists": "Finalists", "scored": "Scored by the jury",
+      "people": "People: {n}", "percent": "{n}% of teams", "todo": "Needs attention", "nothing": "Nothing needs you right now.",
+      "todo_injection": "Projects that try to manipulate the review: {n}", "todo_failed": "Reviews that failed: {n}", "todo_waiting": "Projects waiting for a review: {n}", "todo_unscored": "Finalists without jury scores: {n}",
+      "arrivals": "Teams and submissions over time", "arrivals_empty": "The chart appears with the first team.", "arrivals_now": "{time}. Teams: {teams}. Submissions: {submissions}.",
+      "marks": "How the AI scored each criterion", "marks_help": "Number of projects that got each score.", "marks_empty": "It appears with the first review.", "average": "Average"
+    },
+    "all": "All", "search": "Search teams", "team": "Team", "members": "Members", "project": "Project", "ai_score": "AI score", "state": "State",
     "states": { "none": "No submission", "waiting": "Waiting for review", "queued": "In the review queue", "done": "Reviewed", "failed": "Review failed", "off": "Submitted" },
     "alerts": "Alerts: {n}", "open": "Open", "close": "Close", "place": "Place", "total": "Total", "judges": "Judges",
     "empty_teams": "No teams yet. They appear here when they register.", "empty_ranking": "No reviewed projects yet.", "empty_judging": "There are no finalists yet. They appear when projects are reviewed.",
     "ai_ranking": "AI ranking", "final": "Final", "final_empty": "The final ranking appears when the jury saves its first score.", "finalist": "Finalist",
-    "judging_closed": "Judging opens when submissions close.", "your_scores": "Your scores", "comment": "Comment (optional)", "save": "Save scores", "saved": "Saved", "scored": "Scored", "pending": "Pending",
+    "judging_closed": "Judging opens when submissions close.", "your_scores": "Your scores", "progress": "You scored {done} of {all}", "score_do": "Score", "score_edit": "Change scores", "your_total": "Your total: {n}",
+    "judging_steps": ["Open a project and read its report.", "Fill each column up to the score you give it.", "Save. You can change it until the results are published."],
+    "levels": ["Missing", "Weak", "Enough", "Good", "Outstanding"], "out_of": "of 100", "missing": "To score: {names}", "complete": "Every criterion has a score.",
+    "scale_help": "Each column is as wide as its weight, so the filled area is the total. You can also use the keys 1 to 5.", "weight": "{n} points", "only_you": "Only the jury scores this one.", "ai_mark": "The AI’s suggestion",
+    "saved_title": "{team} has your scores", "next_team": "Next: {team}", "back_list": "Back to the list", "all_scored": "You scored every finalist. Thank you!", "draft": "You have changes that are not saved.", "comment": "Comment (optional)", "save": "Save scores", "saved": "Saved", "scored": "Scored", "pending": "Pending",
     "suggested": "AI suggests {n}", "summary": "Summary", "strengths": "Strengths", "risks": "Risks", "questions": "Questions for the demo", "alerts_title": "Alerts", "facts": "Facts", "notes": "Team notes", "demo": "Demo", "repo": "Repo", "no_report": "There is no AI report for this project.",
     "old_report": "This report is about an older commit.", "unstable": "The two reviews disagreed", "capped": "Limited: {file} is missing", "confidence": { "high": "High confidence", "medium": "Medium confidence", "low": "Low confidence" },
     "fact": { "files": "Files", "languages": "Languages", "commits": "Commits", "authors": "Authors", "has_tests": "Tests", "first_commit": "First commit", "last_commit": "Last commit" }, "yes": "Yes", "no": "No",
@@ -65,6 +93,6 @@
     "unknown": "That did not work. Check your connection and try again.", "bad_request": "Some of the data is not valid. Check the form.",
     "registration_not_open": "Registration is not open yet.", "registration_closed": "Registration is closed.", "team_name_length": "The team name needs 2 to 60 characters.", "team_size": "The number of members is not allowed.", "consent_required": "Accept the use of data to continue.", "member_name": "Write the name of every member.", "member_email": "One of the emails is not valid.", "repeated_email": "Each member needs a different email.", "team_taken": "Another team already has that name. Choose a different one.", "email_taken": "One of those emails is already in another team.",
     "submissions_not_open": "Submissions are not open yet.", "submissions_closed": "Submissions are closed.", "wrong_team_or_code": "The team name or the code is wrong. If you lost the code, ask the staff for a new one.", "repo_url": "Use a link like https://github.com/owner/repo", "demo_url": "The demo link must start with https://", "repo_not_found": "We could not read that repo. Check that it is public, has at least one commit and was not renamed.",
-    "sign_in": "Your session ended. Sign in again.", "not_allowed": "Your role cannot do this.", "wrong_password": "The email or the password is wrong.", "weak_password": "That password is too weak.", "judging_not_open": "Judging opens when submissions close.", "not_finalist": "That team is no longer a finalist. Refresh the page.", "scores": "Give every criterion a score from 1 to 5.", "not_found": "We could not find that.", "swap": "That swap is not possible. Refresh the page.", "nothing_to_publish": "There are no jury scores to publish yet.", "evaluator_disabled": "The AI evaluator is turned off in event.yaml.", "emails_disabled": "Emails are turned off in event.yaml."
+    "sign_in": "Your session ended. Sign in again.", "not_allowed": "Your role cannot do this.", "wrong_password": "The email or the password is wrong.", "weak_password": "That password is too weak.", "invitation_first": "You have not used your invitation yet. Press the button in that email, or ask for a new one.", "wrong_code": "That code is wrong or has expired.", "too_many": "Too many attempts. Wait a few minutes.", "judging_not_open": "Judging opens when submissions close.", "not_finalist": "That team is no longer a finalist. Refresh the page.", "scores": "Give every criterion a score from 1 to 5.", "not_found": "We could not find that.", "swap": "That swap is not possible. Refresh the page.", "nothing_to_publish": "There are no jury scores to publish yet.", "evaluator_disabled": "The AI evaluator is turned off in event.yaml.", "emails_disabled": "Emails are turned off in event.yaml."
   }
 }
