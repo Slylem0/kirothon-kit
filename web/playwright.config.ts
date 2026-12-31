@@ -1,15 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Runs against the real demo server: ./tarima demo
-const port = 4399;
+// Runs against the real demo server. One for each project, so scores saved in one never reach the other.
+const url = (port: number) => `http://127.0.0.1:${port}`;
+const demo = (port: number) => ({ command: `../tarima demo --skip-build --port ${port}`, url: `${url(port)}/config.json` });
+
 export default defineConfig({
   testDir: "tests",
   outputDir: "test-results",
   timeout: 20_000,
-  use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
-  webServer: { command: `../tarima demo --skip-build --port ${port}`, url: `http://127.0.0.1:${port}/config.json` },
+  use: { trace: "retain-on-failure" },
+  webServer: [demo(4398), demo(4399)],
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "phone", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], baseURL: url(4398) } },
+    { name: "phone", use: { ...devices["Pixel 7"], baseURL: url(4399) } },
   ],
 });
