@@ -1,4 +1,7 @@
-"""Evaluates the current submission of one team. In AWS it runs inside CodeBuild."""
+"""Evaluates the current submission of one team. In AWS it runs inside CodeBuild.
+
+`./kirothon evaluate` uses the same functions from a computer.
+"""
 
 import datetime
 import os
@@ -9,28 +12,7 @@ from kirothon.scoring import total
 
 from . import repository
 from .judge import judge
-
-
-def bedrock(model):
-    import boto3
-    from botocore.config import Config
-
-    client = boto3.client("bedrock-runtime", config=Config(
-        read_timeout=300, retries={"max_attempts": 6, "mode": "adaptive"}
-    ))
-
-    def ask(system, user):
-        response = client.converse(
-            modelId=model, system=[{"text": system}],
-            messages=[{"role": "user", "content": [{"text": user}]}],
-            inferenceConfig={"maxTokens": 16000},
-        )
-        usage = response["usage"]
-        print(f"tokens: {usage['inputTokens']} in, {usage['outputTokens']} out")
-        # Some models also return reasoning blocks. Only the text matters here.
-        return "".join(part.get("text", "") for part in response["output"]["message"]["content"])
-
-    return ask
+from .providers import connect
 
 
 def evaluate(event, store, team, ask, inspect=repository.inspect):
@@ -69,11 +51,20 @@ def evaluate(event, store, team, ask, inspect=repository.inspect):
     return bool(report)
 
 
+def queue(store):
+    """Teams whose current commit is still waiting for a review."""
+    summaries = store.list("SUMMARY")
+    return [
+        team for team, submission in store.list("SUBMISSION").items()
+        if summaries.get(team, {}).get("status") == "queued" and summaries[team]["commit"] == submission["commit"]
+    ]
+
+
 def main():
     from kirothon.store import DynamoStore
 
     event = config.load()
-    ask = bedrock(event.data["evaluator"]["model"])
+    ask = connect(event.data["evaluator"])
     sys.exit(not evaluate(event, DynamoStore(os.environ["TABLE"]), os.environ["TEAM"], ask))
 
 

@@ -13,6 +13,8 @@ from .store import DynamoStore
 
 
 def _evaluate(team):
+    if _event.data["evaluator"]["runs_on"] == "computer":
+        return  # the team is already in the queue that `./kirothon evaluate` reads
     boto3.client("codebuild").start_build(
         projectName=os.environ["EVALUATOR_PROJECT"],
         environmentVariablesOverride=[{"name": "TEAM", "value": team, "type": "PLAINTEXT"}],

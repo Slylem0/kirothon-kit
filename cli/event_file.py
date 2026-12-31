@@ -50,6 +50,24 @@ EVALUATOR_REGIONS = {
 }
 
 
+def _evaluator_problems(evaluator, region):
+    provider, model, url = evaluator["provider"], evaluator["model"], evaluator["base_url"]
+    if evaluator["runs_on"] == "aws":
+        if region not in EVALUATOR_REGIONS:
+            yield (f"deploy.region: the AI evaluator does not run in {region}. Use one of "
+                   f"{', '.join(sorted(EVALUATOR_REGIONS))}, or set evaluator.runs_on to computer")
+        if provider == "kiro-cli":
+            yield "evaluator.provider: kiro-cli uses the account of a person, so it needs runs_on: computer"
+        if url and not url.startswith("https://"):
+            yield "evaluator.base_url: AWS can only reach a public https:// address. For a local model use runs_on: computer"
+    if provider == "openai-compatible" and not url:
+        yield "evaluator.base_url is empty. Example for Ollama: http://localhost:11434/v1"
+    if provider == "bedrock" and "." not in model:
+        yield f"evaluator.model: {model} is not a Bedrock name. Example: global.anthropic.claude-sonnet-5-6"
+    if provider == "anthropic" and "anthropic." in model:
+        yield f"evaluator.model: {model} is a Bedrock name. Here use {model.split('anthropic.')[-1]}"
+
+
 def problems(data):
     """Returns (errors, warnings). Errors block a deploy."""
     schema = json.loads((ROOT / "event.schema.json").read_text(encoding="utf-8"))
@@ -116,18 +134,18 @@ def problems(data):
 
     if bool(deploy["domain"]) != bool(deploy["hosted_zone_id"]):
         errors.append("deploy: domain and hosted_zone_id go together. Fill in both or none")
-    logo = data["theme"]["logo"]
-    if logo and not (ROOT / "web" / "public" / logo).is_file():
-        errors.append(f"theme.logo: web/public/{logo} does not exist")
+    for key in ("logo", "mascot"):
+        image = data["theme"][key]
+        if image and not (ROOT / "web" / "public" / image).is_file():
+            errors.append(f"theme.{key}: web/public/{image} does not exist")
     if contrast(data["theme"]["primary"], "#FFFFFF") < 4.5:
         errors.append("theme.primary is too light for white text on top. Choose a darker color")
-    if contrast(data["theme"]["accent"], "#10231F") < 4.5:
+    if contrast(data["theme"]["accent"], "#000000") < 4.5:
         errors.append("theme.accent is too dark for dark text on top. Choose a lighter color")
     if info["contact_email"].endswith("@example.com"):
         warnings.append("event.contact_email is still the example")
-    if data["evaluator"]["enabled"] and data["deploy"]["region"] not in EVALUATOR_REGIONS:
-        errors.append(f"deploy.region: the AI evaluator does not run in {data['deploy']['region']}. "
-                      f"Use one of {', '.join(sorted(EVALUATOR_REGIONS))}, or set evaluator.enabled to false")
+    if data["evaluator"]["enabled"]:
+        errors += _evaluator_problems(data["evaluator"], data["deploy"]["region"])
     if data["emails"]["enabled"] and data["emails"]["from"].endswith("@example.com"):
         errors.append("emails.from is still the example")
     return errors, warnings

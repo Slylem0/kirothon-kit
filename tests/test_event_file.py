@@ -27,12 +27,32 @@ def test_included_files_are_valid(path):
     ("schedule.finals", "2027-01-01T10:00:00Z", "later than"), ("event.timezone", "Mars/Base", "does not exist"),
     ("event.default_language", "fr", "one of"), ("event.languages", ["en", "xx"], "xx.json is missing"),
     ("teams.min_members", 9, "bigger"), ("theme.primary", "#FFFFFF", "too light"), ("theme.accent", "#000000", "too dark"),
-    ("theme.logo", "no.svg", "does not exist"), ("deploy.domain", "a.example.com", "go together"), ("deploy.region", "eu-north-1", "does not run in"),
+    ("theme.logo", "no.svg", "does not exist"), ("theme.mascot", "no.svg", "does not exist"), ("deploy.domain", "a.example.com", "go together"), ("deploy.region", "eu-north-1", "does not run in"),
     ("emails.enabled", True, "still the example"), ("rubric.0.caps", [{"missing": "a", "contains": "(", "max_score": 1}], "regular"),
 ])
 def test_mistakes_are_explained(data, path, value, message):
     edit(data, path, value)
     assert any(message in e for e in event_file.problems(data)[0])
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"provider": "kiro-cli"}, "needs runs_on: computer"), ({"provider": "openai-compatible"}, "base_url is empty"),
+    ({"provider": "openai-compatible", "base_url": "http://localhost:11434/v1"}, "can only reach"),
+    ({"model": "claude-sonnet-5-6"}, "not a Bedrock name"), ({"provider": "anthropic"}, "Here use claude-sonnet-5-6"),
+])
+def test_evaluator_options_that_cannot_work(data, changes, message):
+    data["evaluator"].update(changes)
+    assert any(message in e for e in event_file.problems(data)[0])
+
+
+@pytest.mark.parametrize("changes", [
+    {"provider": "kiro-cli", "model": "auto"},
+    {"provider": "openai-compatible", "base_url": "http://localhost:11434/v1", "model": "qwen3"},
+])
+def test_a_computer_works_from_any_region(data, changes):
+    data["evaluator"].update(changes, runs_on="computer")
+    data["deploy"]["region"] = "eu-north-1"
+    assert event_file.problems(data)[0] == []
 
 
 def test_missing_translations_are_a_warning(data):

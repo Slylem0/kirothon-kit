@@ -1,9 +1,14 @@
-# One short CodeBuild build per evaluation. It clones the repo, asks Bedrock and stops.
+# One short CodeBuild build per evaluation. It clones the repo, asks the AI and stops.
+# With runs_on: computer nothing in this file is created.
 # The builder has no access to emails, team codes or scores of the jury.
 
 locals {
-  evaluator = local.event.evaluator.enabled ? 1 : 0
+  evaluator = local.event.evaluator.enabled && local.event.evaluator.runs_on == "aws" ? 1 : 0
+  provider  = local.event.evaluator.provider
   model     = local.event.evaluator.model
+  # `./kirothon key` saves the key of other providers here. Terraform never sees its value.
+  key_name = "/${local.name}/evaluator-key"
+  key_env  = { anthropic = "ANTHROPIC_API_KEY", openai-compatible = "EVALUATOR_API_KEY" }
   # Inference profiles start with a place: us.anthropic..., eu.anthropic..., global.anthropic...
   profile          = can(regex("^(global|us|us-gov|eu|apac|jp|au|ca)\\.", local.model))
   foundation_model = local.profile ? join(".", slice(split(".", local.model), 1, length(split(".", local.model)))) : local.model
@@ -78,6 +83,14 @@ resource "aws_codebuild_project" "evaluator" {
       name  = "KIROTHON_EVENT"
       value = "event.json"
     }
+    dynamic "environment_variable" {
+      for_each = [for provider, variable in local.key_env : variable if provider == local.provider]
+      content {
+        name  = environment_variable.value
+        value = local.key_name
+        type  = "PARAMETER_STORE"
+      }
+    }
   }
   source {
     type     = "S3"
@@ -85,7 +98,7 @@ resource "aws_codebuild_project" "evaluator" {
     buildspec = yamlencode({
       version = "0.2"
       phases = {
-        install = { commands = ["pip install --quiet --target /tmp/libs 'boto3>=1.40,<2'"] }
+        install = { commands = ["pip install --quiet --target /tmp/libs 'boto3>=1.40,<2'${local.provider == "anthropic" ? " 'anthropic>=2.25,<3'" : ""}"] }
         build   = { commands = ["PYTHONPATH=/tmp/libs:. python -m evaluator.main"] }
       }
     })
@@ -117,7 +130,7 @@ resource "aws_iam_role_policy" "evaluator" {
   role  = aws_iam_role.evaluator[0].id
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
+    Statement = concat([
       {
         Effect   = "Allow"
         Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
@@ -145,14 +158,17 @@ resource "aws_iam_role_policy" "evaluator" {
         Resource  = aws_dynamodb_table.data.arn
         Condition = { "ForAllValues:StringEquals" = { "dynamodb:LeadingKeys" = ["REPORT", "SUMMARY"] } }
       },
-      {
+      ], [for provider in [local.provider] : {
         Effect = "Allow"
         Action = "bedrock:InvokeModel"
         Resource = concat(
           ["arn:aws:bedrock:*::foundation-model/${local.foundation_model}"],
           local.profile ? ["arn:aws:bedrock:${local.region}:${local.account}:inference-profile/${local.model}"] : [],
         )
-      },
-    ]
+        } if provider == "bedrock"], [for provider in [local.provider] : {
+        Effect   = "Allow"
+        Action   = "ssm:GetParameters"
+        Resource = "arn:aws:ssm:${local.region}:${local.account}:parameter${local.key_name}"
+    } if provider != "bedrock"])
   })
 }

@@ -99,6 +99,37 @@ def deploy(args):
     upload(out)
     print(f"\nYour event is live: {out['url']}")
     print("Create the first admin:  ./kirothon invite you@example.com admin")
+    event = event_file.read()
+    if name := key_name(event):
+        ssm = aws("ssm", region)
+        if not ssm.describe_parameters(ParameterFilters=[{"Key": "Name", "Values": [name]}])["Parameters"]:
+            print("The AI evaluator still needs its key:  ./kirothon key")
+    elif event["evaluator"]["enabled"] and event["evaluator"]["runs_on"] == "computer":
+        print("During the event, leave this running on your computer:  ./kirothon evaluate --watch")
+
+
+def key_name(event):
+    """Where AWS keeps the key of the AI provider, encrypted. None when no key is needed."""
+    evaluator = event["evaluator"]
+    if evaluator["enabled"] and evaluator["runs_on"] == "aws" and evaluator["provider"] != "bedrock":
+        return f"/{event['deploy']['name']}/evaluator-key"
+    return None
+
+
+def key(args):
+    """Asks for the key without showing it and saves it encrypted in AWS."""
+    import getpass
+
+    check()
+    event = event_file.read()
+    name = key_name(event)
+    if not name:
+        fail("With this event.yaml AWS needs no key. On a computer, use an environment variable: docs/evaluator.md")
+    value = getpass.getpass(f"API key for {event['evaluator']['provider']} (it is not shown): ").strip()
+    if not value:
+        fail("Nothing was saved")
+    aws("ssm", event["deploy"]["region"]).put_parameter(Name=name, Value=value, Type="SecureString", Overwrite=True)
+    print(f"Saved, encrypted, in {name}. ./kirothon destroy also deletes it.")
 
 
 def upload(out):
@@ -132,6 +163,8 @@ def destroy(args):
     print("This deletes the website, the teams, the scores and the staff accounts. There is no way back.")
     print("Export the CSV from the staff panel first if you want to keep the data.\n")
     run("terraform", "destroy", cwd=INFRA)
+    deploy = event_file.read()["deploy"]
+    aws("ssm", deploy["region"]).delete_parameters(Names=[f"/{deploy['name']}/evaluator-key"])
 
 
 def invite(args):
@@ -171,7 +204,7 @@ def review(args):
     from kirothon.store import MemoryStore
 
     from evaluator import repository
-    from evaluator.main import bedrock, evaluate
+    from evaluator.main import evaluate
 
     check()
     event, url = event_file.load(), clean_url(args.repo)
@@ -189,12 +222,75 @@ def review(args):
         return
     store = MemoryStore()
     store.put("SUBMISSION", "test", {"repo": url, "commit": commit})
-    import os
-
-    os.environ.setdefault("AWS_DEFAULT_REGION", event.data["deploy"]["region"])
-    if not evaluate(event, store, "test", bedrock(event.data["evaluator"]["model"])):
+    if not evaluate(event, store, "test", ai(event)):
         sys.exit(1)
     print(json.dumps(store.get("REPORT", "test"), indent=2, ensure_ascii=False))
+
+
+def ai(event):
+    """Connects this computer to the provider chosen in event.yaml."""
+    import os
+
+    from evaluator.providers import connect
+
+    evaluator = event.data["evaluator"]
+    provider = evaluator["provider"]
+    os.environ["AWS_DEFAULT_REGION"] = event.data["deploy"]["region"]
+    if provider == "kiro-cli":
+        need("kiro-cli")
+    print(f"AI: {evaluator['model']} with {provider}", file=sys.stderr)
+    try:
+        return connect(evaluator)
+    except Exception as error:
+        ai_failed(provider, error)
+
+
+def ai_failed(provider, error):
+    from evaluator.providers import KEYS
+
+    hint = f"\nIts key goes in the environment variable {KEYS[provider]}" if provider in KEYS else ""
+    fail(f"{provider} did not answer: {error}{hint}")
+
+
+def evaluate(args):
+    """Reviews the queue of the deployed event from this computer."""
+    need("git")
+    import time
+
+    from botocore.exceptions import BotoCoreError, ClientError
+    from kirothon.store import DynamoStore
+
+    from evaluator.main import evaluate as review_team
+    from evaluator.main import queue
+
+    check()
+    event = event_file.load()
+    settings = event.data["evaluator"]
+    if not settings["enabled"] or settings["runs_on"] != "computer":
+        fail("Set evaluator.enabled: true and evaluator.runs_on: computer in event.yaml, and run ./kirothon deploy")
+    ask = ai(event)
+    store = DynamoStore(outputs()["table"])
+    try:  # a wrong key must stop here, not mark every team as failed
+        ask('Answer only with this JSON: {"ready": true}', "Are you ready?")
+    except Exception as error:
+        ai_failed(settings["provider"], error)
+    if args.watch:
+        print("Waiting for submissions. Leave this open and the computer awake. Ctrl+C stops it; nothing is lost.")
+    while True:
+        try:
+            teams = queue(store)
+            for team in teams:
+                print(f"Reviewing {team}...", flush=True)
+                print(f"{team}: {'done' if review_team(event, store, team, ask) else 'failed'}", flush=True)
+        except (BotoCoreError, ClientError) as error:
+            if not args.watch:
+                fail(f"AWS did not answer: {error}")
+            teams = []
+            print(f"AWS did not answer, trying again: {error}", flush=True)
+        if not args.watch:
+            return print("The queue is empty")
+        if not teams:
+            time.sleep(15)
 
 
 def main():
@@ -213,12 +309,15 @@ def main():
     command = add("review", review, "try the AI evaluator on one repo")
     command.add_argument("repo")
     command.add_argument("--no-ai", action="store_true", help="only the checks without AI; free")
+    command = add("evaluate", evaluate, "review the submissions from this computer (runs_on: computer)")
+    command.add_argument("--watch", action="store_true", help="keep waiting for new submissions")
     command = add("deploy", deploy, "create or update everything in your AWS account")
     command.add_argument("--yes", action="store_true", help="do not ask for confirmation (for CI)")
     command = add("invite", invite, "create a staff account, or change its roles")
     command.add_argument("email")
     command.add_argument("roles", nargs="+", choices=ROLES)
     add("password", password, "create a temporary password for a staff account").add_argument("email")
+    add("key", key, "save the API key of the AI provider in AWS, encrypted")
     add("destroy", destroy, "delete everything from your AWS account")
 
     args = parser.parse_args()

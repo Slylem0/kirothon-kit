@@ -1,3 +1,4 @@
+import "./title";
 import { $, anchor, api, data, fill, h } from "./dom";
 
 const t = data<Record<"now" | "next" | "done" | "repo" | "points" | "hacking", string>>();

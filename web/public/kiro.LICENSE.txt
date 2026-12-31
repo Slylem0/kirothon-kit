@@ -1,0 +1,6 @@
+kiro.svg is the official Kiro icon, downloaded without changes from https://kiro.dev/icon.svg on 2026-11-25.
+sha256: 774cbc1c7ecec8c935a6091595583d7a92fc8289d6f1db3f071c0f50c61c369f
+
+Kiro and its ghost are trademarks of their owner. The MIT license of this repo does not cover this file.
+Kirothon Kit uses it with permission from the Kiro team. That permission is not yours by copying the repo:
+ask the Kiro team before you use it in your event, or set `mascot: ""` in event.yaml.

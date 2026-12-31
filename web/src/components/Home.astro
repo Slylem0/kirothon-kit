@@ -4,7 +4,7 @@ import { date, file, fill, link, PHASES, rubric, text, words } from "../lib/even
 
 const { language } = Astro.props;
 const t = words(language);
-const { event, teams, finalists, evaluator, prizes, schedule } = file;
+const { event, teams, finalists, evaluator, prizes, schedule, theme } = file;
 const sameDay = date("hacking_starts", language, { dateStyle: "full" });
 const size = teams.min_members === teams.max_members
   ? fill(t.home.people_same, { max: teams.max_members })
@@ -12,26 +12,28 @@ const size = teams.min_members === teams.max_members
 const how = !evaluator.enabled ? t.home.rubric_jury : finalists ? fill(t.home.rubric_ai, { n: finalists }) : t.home.rubric_ai_all;
 ---
 <section class="hero">
+  <h1 data-title>{event.name}</h1>
   <div class="hero-text">
-    <h1>{event.name}</h1>
     <p>{text(event.tagline, language)}</p>
     <div class="actions" data-actions>
       <a class="button light" href={link("register", language)}>{t.nav.register}</a>
       <a class="button ghost" href={link("submit", language)}>{t.nav.submit}</a>
     </div>
   </div>
-  <ol class="stage">
-    {PHASES.map((phase) => (
-      <li data-phase={schedule[phase]}>
-        <span class="state" hidden></span>
-        <strong>{t.home.phases[phase]}</strong>
-        <time datetime={schedule[phase]}>
-          {date(phase, language, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
-        </time>
-      </li>
-    ))}
-  </ol>
+  {theme.mascot && <img class="mascot" src={`/${theme.mascot}`} alt="" width="1200" height="1200" />}
 </section>
+
+<ol class="moments">
+  {PHASES.map((phase) => (
+    <li data-phase={schedule[phase]}>
+      <span class="state" hidden></span>
+      <strong>{t.home.phases[phase]}</strong>
+      <time datetime={schedule[phase]}>
+        {date(phase, language, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
+      </time>
+    </li>
+  ))}
+</ol>
 
 <section class="block" id="results" hidden>
   <h2>{t.home.results}</h2>
@@ -50,13 +52,12 @@ const how = !evaluator.enabled ? t.home.rubric_jury : finalists ? fill(t.home.ru
 
 <section class="block">
   <h2>{t.home.rubric}</h2>
-  <p class="lead">{t.home.rubric_intro} {how}</p>
-  <ul class="rubric">
+  <p>{t.home.rubric_intro} {how}</p>
+  <ul class:list={["rubric", { many: file.rubric.length > 6 }]}>
     {rubric(language).map((c) => (
-      <li>
-        <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={c.weight} height="10" /></svg>
-        <h3>{c.name}</h3>
+      <li class:list={{ jury: !c.ai && evaluator.enabled }}>
         <span class="points">{fill(t.home.points, { n: c.weight })}</span>
+        <h3>{c.name}</h3>
         <p>{c.guide}{!c.ai && evaluator.enabled && <em> {t.home.only_jury}.</em>}</p>
       </li>
     ))}

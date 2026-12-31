@@ -18,7 +18,7 @@ interface EventFile {
   prizes: { name: Text; reward: Text }[];
   evaluator: { enabled: boolean };
   emails: { enabled: boolean };
-  theme: { primary: string; accent: string; logo: string };
+  theme: { primary: string; accent: string; logo: string; mascot: string };
 }
 
 export const PHASES = ["registration_opens", "registration_closes", "hacking_starts", "submissions_close", "finals"] as const;

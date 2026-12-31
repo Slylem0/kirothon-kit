@@ -44,7 +44,7 @@
     "roles": { "admin": "Admin", "staff": "Staff", "jury": "Jurado" },
     "tabs": { "teams": "Equipos", "ranking": "Clasificación", "judging": "Calificar", "manage": "Gestionar" },
     "refresh": "Actualizar", "search": "Buscar equipos", "team": "Equipo", "members": "Integrantes", "project": "Proyecto", "ai_score": "Nota de la IA", "state": "Estado",
-    "states": { "none": "Sin entrega", "waiting": "Espera revisión", "queued": "En revisión", "done": "Revisado", "failed": "Falló la revisión", "off": "Entregado" },
+    "states": { "none": "Sin entrega", "waiting": "Espera revisión", "queued": "En cola de revisión", "done": "Revisado", "failed": "Falló la revisión", "off": "Entregado" },
     "alerts": "{n} alertas", "open": "Abrir", "close": "Cerrar", "place": "Puesto", "total": "Total", "judges": "Jurados",
     "empty_teams": "Todavía no hay equipos. Aparecen aquí cuando se inscriben.", "empty_ranking": "Todavía no hay proyectos revisados.", "empty_judging": "Todavía no hay finalistas. Aparecen cuando se revisan los proyectos.",
     "ai_ranking": "Clasificación de la IA", "final": "Final", "final_empty": "La clasificación final aparece cuando el jurado guarda su primera nota.", "finalist": "Finalista",

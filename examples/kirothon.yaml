@@ -114,10 +114,13 @@ prizes:
   - name: { en: Third place, es: Tercer lugar }
     reward: { en: Describe your prize here, es: Describe aquí tu premio }
 
-# AI evaluator on Amazon Bedrock. It reads each repo and never runs its code.
+# AI evaluator. It reads each repo and never runs its code. All the options: docs/evaluator.md
 evaluator:
   enabled: true
-  model: global.anthropic.claude-sonnet-5-6
+  runs_on: aws # aws, or computer: you leave `./kirothon evaluate --watch` running on your PC
+  provider: bedrock # bedrock, anthropic, openai-compatible (Ollama and others) or kiro-cli (only on a computer)
+  model: global.anthropic.claude-sonnet-5-6 # the name that the provider uses
+  base_url: "" # only for openai-compatible, for example http://localhost:11434/v1
   runs: 2 # 2 runs in opposite order reduce position bias. 1 costs half.
   max_per_team: 5 # automatic evaluations per team; admins can always run more
 
@@ -128,9 +131,10 @@ emails:
   reply_to: hello@example.com
 
 theme:
-  primary: "#4B2A8C" # keep the quotes: # starts a comment in YAML
-  accent: "#FFC24B"
+  primary: "#9046FF" # keep the quotes: # starts a comment in YAML
+  accent: "#FFFFFF"
   logo: "" # file inside web/public, for example logo.svg
+  mascot: kiro.svg # the Kiro ghost, see docs/customize.md before you use it. "" for none
 
 deploy:
   name: kiro-build-day # prefix of every AWS resource; lowercase, digits, hyphens

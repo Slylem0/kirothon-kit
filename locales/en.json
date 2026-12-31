@@ -44,7 +44,7 @@
     "roles": { "admin": "Admin", "staff": "Staff", "jury": "Jury" },
     "tabs": { "teams": "Teams", "ranking": "Ranking", "judging": "Judging", "manage": "Manage" },
     "refresh": "Refresh", "search": "Search teams", "team": "Team", "members": "Members", "project": "Project", "ai_score": "AI score", "state": "State",
-    "states": { "none": "No submission", "waiting": "Waiting for review", "queued": "Reviewing", "done": "Reviewed", "failed": "Review failed", "off": "Submitted" },
+    "states": { "none": "No submission", "waiting": "Waiting for review", "queued": "In the review queue", "done": "Reviewed", "failed": "Review failed", "off": "Submitted" },
     "alerts": "{n} alerts", "open": "Open", "close": "Close", "place": "Place", "total": "Total", "judges": "Judges",
     "empty_teams": "No teams yet. They appear here when they register.", "empty_ranking": "No reviewed projects yet.", "empty_judging": "There are no finalists yet. They appear when projects are reviewed.",
     "ai_ranking": "AI ranking", "final": "Final", "final_empty": "The final ranking appears when the jury saves its first score.", "finalist": "Finalist",

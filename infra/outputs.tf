@@ -17,3 +17,7 @@ output "distribution_id" {
 output "user_pool_id" {
   value = aws_cognito_user_pool.staff.id
 }
+
+output "table" {
+  value = aws_dynamodb_table.data.name
+}

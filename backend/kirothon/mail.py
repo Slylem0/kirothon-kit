@@ -29,9 +29,9 @@ def feedback(event, team, report):
         body.append(part)
     text += ["", words["note"], event.data["event"]["community"]]
     primary = event.data["theme"]["primary"]
-    page = f"""<!doctype html><html lang="{event.language}"><body style="margin:0;background:#f3f7f5">
-<div style="max-width:600px;margin:auto;padding:32px 24px;background:#ffffff;color:#10231f;font:16px/1.55 Arial,sans-serif;border-top:12px solid {primary}">
+    page = f"""<!doctype html><html lang="{event.language}"><body style="margin:0;background:#f3f3f5">
+<div style="max-width:600px;margin:auto;padding:32px 24px;background:#ffffff;color:#000000;font:16px/1.55 Arial,sans-serif;border-top:12px solid {primary}">
 <p>{html.escape(intro)}</p><p style="font-size:20px;line-height:1.35"><b>{html.escape(report["headline"])}</b></p>
-{"".join(body)}<p style="margin-top:32px;color:#4a5d58">{html.escape(words["note"])}</p>
+{"".join(body)}<p style="margin-top:32px;color:#55555c">{html.escape(words["note"])}</p>
 <p>{html.escape(event.data["event"]["community"])}</p></div></body></html>"""
     return subject, "\n".join(text), page

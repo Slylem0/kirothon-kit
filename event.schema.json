@@ -221,9 +221,27 @@
         "enabled": {
           "type": "boolean"
         },
+        "runs_on": {
+          "enum": [
+            "aws",
+            "computer"
+          ]
+        },
+        "provider": {
+          "enum": [
+            "bedrock",
+            "anthropic",
+            "openai-compatible",
+            "kiro-cli"
+          ]
+        },
         "model": {
           "type": "string",
           "minLength": 1
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^(https?://[^\\s\"'<>]+)?$"
         },
         "runs": {
           "enum": [
@@ -239,7 +257,10 @@
       },
       "required": [
         "enabled",
+        "runs_on",
+        "provider",
         "model",
+        "base_url",
         "runs",
         "max_per_team"
       ]
@@ -280,12 +301,17 @@
         },
         "logo": {
           "type": "string"
+        },
+        "mascot": {
+          "description": "Image of the home page and icon of the tab: a file inside web/public, or empty",
+          "type": "string"
         }
       },
       "required": [
         "primary",
         "accent",
-        "logo"
+        "logo",
+        "mascot"
       ]
     },
     "deploy": {
