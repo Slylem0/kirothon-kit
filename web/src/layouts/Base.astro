@@ -23,6 +23,7 @@ const heading = title ? `${title} | ${event.name}` : event.name;
     {page === "staff" && <meta name="robots" content="noindex" />}
     <link rel="icon" href={`/${theme.mascot || "favicon.svg"}`} type="image/svg+xml" />
     <link rel="stylesheet" href="/theme.css" />
+    <script is:inline src="/theme.js"></script>
     {page && languages.length > 1 && languages.map((l) => <link rel="alternate" hreflang={l} href={link(page, l)} />)}
   </head>
   <body class={page}>
@@ -44,6 +45,11 @@ const heading = title ? `${title} | ${event.name}` : event.name;
           ))}
         </nav>
       )}
+      <button id="theme" type="button" aria-label={t.nav.dark} title={t.nav.dark} hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+        </svg>
+      </button>
     </header>
     <main id="main"><slot /></main>
     <footer>
@@ -51,5 +57,6 @@ const heading = title ? `${title} | ${event.name}` : event.name;
       <p><a href={event.community_url}>{event.community}</a></p>
       <p>{t.home.made_with} <a href="https://github.com/Slylem0/kirothon-kit">Kirothon Kit</a></p>
     </footer>
+    <script src="../scripts/theme.ts"></script>
   </body>
 </html>

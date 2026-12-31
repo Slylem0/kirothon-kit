@@ -7,6 +7,7 @@ const demo = (port: number) => ({ command: `../kirothon demo --skip-build --port
 export default defineConfig({
   testDir: "tests",
   outputDir: "test-results",
+  fullyParallel: true,
   timeout: 20_000,
   use: { trace: "retain-on-failure" },
   webServer: [demo(4398), demo(4399)],

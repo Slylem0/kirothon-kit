@@ -1,13 +1,73 @@
 ---
+import "../styles/staff.css";
 import Data from "./Data.astro";
-import { file, rubric, words } from "../lib/event";
+import { file, fill, PHASES, rubric, words } from "../lib/event";
 const { language } = Astro.props;
-const all = words(language);
-const { evaluator, emails, finalists, event } = file;
+const all = words(language), t = all.staff;
+const { evaluator, emails, finalists, event, schedule, theme } = file;
+const subject = fill(words(event.default_language).invitation.subject, { event: event.name });
 ---
-<div id="staff"></div>
+{/* The script shows one of these forms, or the panel. */}
+<div class="entry" id="entry" hidden>
+  <div class="forms">
+    <div id="demo" class="form" hidden>
+      <h1>{t.sign_in}</h1>
+      <p>{t.demo_help}</p>
+      <div class="actions">
+        {(["admin", "jury", "staff"] as const).map((role) => <button class="button" data-role={role}>{fill(t.demo_as, { role: t.roles[role] })}</button>)}
+      </div>
+    </div>
+
+    <form id="sign-in" class="form" novalidate hidden>
+      <h1>{t.sign_in}</h1>
+      <p class="note"></p>
+      <label>{t.email}<input name="email" type="email" required autocomplete="username" /></label>
+      <label>{t.password}<input name="password" type="password" required autocomplete="current-password" /></label>
+      <label class="check"><input type="checkbox" data-show /><span>{t.show_password}</span></label>
+      <p class="message" role="alert"></p>
+      <div class="actions"><button class="button">{t.sign_in}</button><button type="button" class="plain" data-go="forgot">{t.entry.forgot}</button></div>
+    </form>
+
+    <form id="forgot" class="form" novalidate hidden>
+      <h1>{t.entry.forgot}</h1>
+      <p>{t.entry.forgot_help}</p>
+      <label>{t.email}<input name="email" type="email" required autocomplete="username" /></label>
+      <p class="message" role="alert"></p>
+      <div class="actions"><button class="button">{t.entry.send_code}</button><button type="button" class="plain" data-go="sign-in">{t.entry.back}</button></div>
+    </form>
+
+    {/* For an invitation, and with the code for a forgotten password. */}
+    <form id="choose" class="form" novalidate hidden>
+      <h1>{t.new_password}</h1>
+      <p class="note">{t.new_password_help}</p>
+      <label id="code">{t.entry.code}<input name="code" inputmode="numeric" autocomplete="one-time-code" required /></label>
+      <label>{t.email}<input name="email" type="email" readonly autocomplete="username" /></label>
+      <label>{t.password}<input name="password" type="password" required autocomplete="new-password" aria-describedby="rules" /></label>
+      <ul class="rules" id="rules">
+        {Object.entries(t.password_rules).map(([rule, label]) => <li data-rule={rule}>{label}</li>)}
+      </ul>
+      <label class="check"><input type="checkbox" data-show /><span>{t.show_password}</span></label>
+      <p class="message" role="alert"></p>
+      <div class="actions"><button class="button">{t.save_password}</button><button type="button" class="plain" data-go="sign-in">{t.entry.back}</button></div>
+    </form>
+  </div>
+
+  <aside>
+    <h2>{t.entry.title}</h2>
+    <ol>{t.entry.steps.map((step) => <li><strong>{step.title}</strong><span>{fill(step.text, { subject })}</span></li>)}</ol>
+    <p>{t.entry.no_invitation} <a href={`mailto:${event.contact_email}`}>{event.contact_email}</a></p>
+    {theme.mascot && <img src={`/${theme.mascot}`} alt="" width="220" height="220" />}
+  </aside>
+</div>
+
+<div id="staff">
+  <h1 class="unseen">{t.title}</h1>
+  <noscript><p class="sheet">{t.entry.no_script}</p></noscript>
+  <div class="loading" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
 <Data value={{
-  language, timezone: event.timezone, t: all.staff, errors: all.errors, rubric: rubric(language),
+  language, timezone: event.timezone, t, errors: all.errors, rubric: rubric(language),
+  phases: PHASES.map((phase) => ({ name: all.home.phases[phase], at: schedule[phase] })),
   ai: evaluator.enabled, cut: evaluator.enabled && finalists > 0, emails: emails.enabled,
 }} />
-<script src="../scripts/staff.ts"></script>
+<script src="../scripts/staff/main.ts"></script>

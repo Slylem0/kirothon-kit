@@ -7,7 +7,8 @@ export function h(tag: string, props: Props = {}, ...children: (Child | Child[])
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
     if (value === undefined || value === null || value === false) continue;
-    if (key.startsWith("on")) node.addEventListener(key.slice(2), value as EventListener);
+    if (key.startsWith("--")) node.style.setProperty(key, String(value)); // The security policy blocks style="", not this.
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value as EventListener);
     else if (key === "value") (node as HTMLInputElement).value = String(value);
     else node.setAttribute(key, value === true ? "" : String(value));
   }

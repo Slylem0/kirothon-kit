@@ -26,9 +26,11 @@ One team went from 26 to 67 points, out of the 85 that the AI scores, between it
 
 <img src="docs/images/home.png" alt="Schedule, description and rubric of an event. The current step is the widest, and each criterion is as wide as its weight" width="100%">
 
-| The report the jury sees | The rankings |
+| The jury scores with the AI report at hand | The rankings |
 | --- | --- |
-| ![A real AI report that warns the jury about a copied project](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
+| ![The jury's scoring screen in dark mode, next to the AI report of the project](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
+| **The event, live** | **How the staff gets in** |
+| ![Overview in dark mode: countdown, teams at each step and what needs attention](docs/images/overview.png) | ![Sign-in page with the three steps to get in](docs/images/sign-in.png) |
 
 <a id="try"></a>
 <h2><img src="docs/images/titles/try-en.png" alt="Try it now" height="36"></h2>
@@ -134,7 +136,7 @@ On 31 December 2026 we also rehearsed two whole events in a real AWS account: de
 - **The AI bill has a ceiling**: with a limit of 4 reviews, the fifth team could submit and its review waited for an admin.
 - **Feedback emails arrive**, if you verify your own domain. With only a university address verified, Gmail rejected them, so `deploy` now warns you.
 
-Still untested: **signing in to the staff panel on AWS** (we called its API directly), **real reviews with the Anthropic API or Kiro CLI**, and the default model, because we used Sonnet 4.6. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
+Still untested: **real reviews with the Anthropic API or Kiro CLI**, and the default model, because we used Sonnet 4.6. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 <a id="contribute"></a>
 <h2><img src="docs/images/titles/contribute-en.png" alt="Contribute" height="36"></h2>

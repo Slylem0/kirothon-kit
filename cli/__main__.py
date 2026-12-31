@@ -4,9 +4,9 @@ import argparse
 import json
 import secrets
 import shutil
-import string
 import subprocess
 import sys
+import urllib.parse
 
 from . import event_file
 from .event_file import ROOT
@@ -219,6 +219,14 @@ def destroy(args):
     aws("ssm", deploy["region"]).delete_parameters(Names=[f"/{deploy['name']}/evaluator-key"])
 
 
+def temporary_password():
+    """No symbols: email apps offer to copy it, and they stop at the first symbol. No lookalikes either (0 and O, 1 and l)."""
+    kinds = ("ABCDEFGHJKLMNPQRSTUVWXYZ", "abcdefghijkmnpqrstuvwxyz", "23456789")
+    letters = [secrets.choice(kind) for kind in kinds] + [secrets.choice("".join(kinds)) for _ in range(13)]
+    secrets.SystemRandom().shuffle(letters)
+    return "".join(letters)
+
+
 def invite(args):
     out = outputs()
     cognito = aws("cognito-idp", out["region"])
@@ -226,9 +234,10 @@ def invite(args):
     try:
         cognito.admin_create_user(
             UserPoolId=out["user_pool_id"], Username=email, DesiredDeliveryMediums=["EMAIL"],
+            TemporaryPassword=temporary_password(),
             UserAttributes=[{"Name": "email", "Value": email}, {"Name": "email_verified", "Value": "true"}],
         )
-        print(f"{email} will get an email with a temporary password for {out['url']}/staff")
+        print(f"{email} will get an email with a button to enter {out['url']}/staff/")
     except cognito.exceptions.UsernameExistsException:
         print(f"{email} already had an account")
     current = cognito.admin_list_groups_for_user(UserPoolId=out["user_pool_id"], Username=email)["Groups"]
@@ -241,12 +250,13 @@ def invite(args):
 
 def password(args):
     out = outputs()
-    letters = string.ascii_letters + string.digits
-    new = "".join(secrets.choice(letters) for _ in range(16)) + "aA7"
+    new, email = temporary_password(), args.email.lower()
     aws("cognito-idp", out["region"]).admin_set_user_password(
-        UserPoolId=out["user_pool_id"], Username=args.email.lower(), Password=new, Permanent=False
+        UserPoolId=out["user_pool_id"], Username=email, Password=new, Permanent=False
     )
-    print(f"Temporary password: {new}\nThe person chooses a new one at {out['url']}/staff")
+    link = f"{out['url']}/staff/#invite={new}&email={urllib.parse.quote(email, safe='@')}"
+    print(f"Send this link only to {email}. It opens the page to choose a password, works once and lasts 7 days:\n{link}")
+    print(f"Without the link: {out['url']}/staff/ and this temporary password: {new}")
 
 
 def review(args):

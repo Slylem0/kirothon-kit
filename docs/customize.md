@@ -34,6 +34,7 @@ These are in `theme`, in `event.yaml`. Put the image files in `web/public/`.
 
 - **`primary`** fills the top of the home page and goes behind white text. **`accent`** goes behind black text. `check` rejects colors that would be hard to read.
 - **`mascot`** is the image that crosses the title when the page opens, and also the tab icon. A square SVG whose background is your primary color works best, because the square disappears. With `mascot: ""` there is no character, and the tab icon is `web/public/favicon.svg`.
+- **Dark mode** needs no settings. The website follows the device, and a button in the header changes it. It uses your same two colors, and lightens them where they would be hard to read on black.
 - **`logo`** goes in the header, in place of the event name.
 
 **The Kiro ghost is not included in the MIT license.** Ask the Kiro team before you use it in your event, or change the mascot. See [`kiro.LICENSE.txt`](../web/public/kiro.LICENSE.txt).
@@ -54,9 +55,9 @@ The design has one idea: width means something. The current moment of the schedu
 | --- | --- |
 | Content of a page | `web/src/components/` |
 | Header and footer | `web/src/layouts/Base.astro` |
-| Design | `web/src/styles/base.css`. Colors and sizes that depend on your event are in `web/src/pages/theme.css.ts` |
+| Design | `web/src/styles/base.css`, and `web/src/styles/staff.css` for the staff panel. Colors and sizes that depend on your event are in `web/src/pages/theme.css.ts` |
 | Animation of the title | `web/src/scripts/title.ts` |
-| Staff panel | `web/src/scripts/staff.ts` |
+| Staff panel | `web/src/scripts/staff/`, with one file per tab. `judging.ts` is the jury's scoring screen |
 
 To see changes as you save, run `./kirothon demo` in one terminal and `npm run dev` inside `web/` in another. Then open http://localhost:3000.
 
