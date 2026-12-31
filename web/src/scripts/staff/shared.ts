@@ -22,9 +22,9 @@ export interface Report {
 export type Tab = keyof Words["staff"]["tabs"];
 export type Filter = "all" | "none" | "off" | "waiting" | "queued" | "done" | "failed" | "alerts";
 
-export const { t, errors, rubric, language, timezone, phases, ai, cut, emails } = data<{
+export const { t, errors, rubric, language, timezone, phases, ai, cut, emails, mascot } = data<{
   t: Words["staff"]; errors: Record<string, string>; rubric: Criterion[]; language: string; timezone: string;
-  phases: { name: string; at: string }[]; ai: boolean; cut: boolean; emails: boolean;
+  phases: { name: string; at: string }[]; ai: boolean; cut: boolean; emails: boolean; mascot: string;
 }>();
 
 /** main.ts fills in load and render. They live here so that no part has to import main.ts. */

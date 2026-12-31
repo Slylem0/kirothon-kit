@@ -9,6 +9,7 @@ const subject = fill(words(event.default_language).invitation.subject, { event: 
 ---
 {/* The script shows one of these forms, or the panel. */}
 <div class="entry" id="entry" hidden>
+  {theme.mascot && <div class="hello"><img src={`/${theme.mascot}`} alt="" width="1200" height="1200" /></div>}
   <div class="forms">
     <div id="demo" class="form" hidden>
       <h1>{t.sign_in}</h1>
@@ -56,7 +57,7 @@ const subject = fill(words(event.default_language).invitation.subject, { event: 
     <h2>{t.entry.title}</h2>
     <ol>{t.entry.steps.map((step) => <li><strong>{step.title}</strong><span>{fill(step.text, { subject })}</span></li>)}</ol>
     <p>{t.entry.no_invitation} <a href={`mailto:${event.contact_email}`}>{event.contact_email}</a></p>
-    {theme.mascot && <img src={`/${theme.mascot}`} alt="" width="220" height="220" />}
+    {theme.mascot && <img src={`/${theme.mascot}`} alt="" width="1200" height="1200" />}
   </aside>
 </div>
 
@@ -68,6 +69,6 @@ const subject = fill(words(event.default_language).invitation.subject, { event: 
 <Data value={{
   language, timezone: event.timezone, t, errors: all.errors, rubric: rubric(language),
   phases: PHASES.map((phase) => ({ name: all.home.phases[phase], at: schedule[phase] })),
-  ai: evaluator.enabled, cut: evaluator.enabled && finalists > 0, emails: emails.enabled,
+  ai: evaluator.enabled, cut: evaluator.enabled && finalists > 0, emails: emails.enabled, mascot: theme.mascot,
 }} />
 <script src="../scripts/staff/main.ts"></script>

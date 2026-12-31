@@ -47,7 +47,7 @@
     "title": "Organización", "sign_in": "Entrar", "email": "Correo", "password": "Contraseña", "new_password": "Elige tu contraseña",
     "new_password_help": "Desde ahora entras con tu correo y esta contraseña.", "save_password": "Guardar contraseña y entrar", "sign_out": "Salir",
     "show_password": "Mostrar contraseña", "password_rules": { "length": "12 caracteres o más", "upper": "Una letra mayúscula", "lower": "Una letra minúscula", "number": "Un número" },
-    "entry": {
+    "entry": { "go": "¡Vamos!",
       "title": "Cómo entrar", "no_script": "Esta página necesita JavaScript.",
       "steps": [
         { "title": "Abre tu invitación", "text": "Es un correo con el asunto «{subject}». Si no lo ves, búscalo en spam." },

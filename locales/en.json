@@ -47,7 +47,7 @@
     "title": "Staff", "sign_in": "Sign in", "email": "Email", "password": "Password", "new_password": "Choose your password",
     "new_password_help": "You will use it with your email from now on.", "save_password": "Save password and enter", "sign_out": "Sign out",
     "show_password": "Show password", "password_rules": { "length": "12 characters or more", "upper": "An upper case letter", "lower": "A lower case letter", "number": "A number" },
-    "entry": {
+    "entry": { "go": "Let's go!",
       "title": "How to get in", "no_script": "This page needs JavaScript.",
       "steps": [
         { "title": "Open your invitation", "text": "It is an email with the subject “{subject}”. If you do not see it, look in spam." },

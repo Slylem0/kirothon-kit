@@ -33,7 +33,7 @@ To use another AI, or your own computer, see [AI reviewer](evaluator.md#choose-w
 These are in `theme`, in `event.yaml`. Put the image files in `web/public/`.
 
 - **`primary`** fills the top of the home page and goes behind white text. **`accent`** goes behind black text. `check` rejects colors that would be hard to read.
-- **`mascot`** is the image that crosses the title when the page opens, and also the tab icon. A square SVG whose background is your primary color works best, because the square disappears. With `mascot: ""` there is no character, and the tab icon is `web/public/favicon.svg`.
+- **`mascot`** is the image that crosses the title when the page opens, welcomes the staff on the sign-in page and runs to the panel with them. It is also the tab icon. A square SVG whose background is your primary color works best, because the square disappears. With `mascot: ""` there is no character, and the tab icon is `web/public/favicon.svg`.
 - **Dark mode** needs no settings. The website follows the device, and a button in the header changes it. It uses your same two colors, and lightens them where they would be hard to read on black.
 - **`logo`** goes in the header, in place of the event name.
 

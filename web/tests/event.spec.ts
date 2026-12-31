@@ -164,6 +164,18 @@ test("staff can look but not change", async ({ page }) => {
   await expect(page.locator("tbody tr")).toHaveCount(1);
 });
 
+test("the mascot runs to the panel, except for people who prefer less motion", async ({ page }) => {
+  await enter(page, "Admin");
+  await expect(page.locator(".run .runner img")).toBeVisible();
+  await expect(page.locator(".run")).toHaveCount(0);
+  await expect(page.locator(".funnel")).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Enter as Admin" }).click();
+  await expect(page.locator(".funnel")).toBeVisible();
+  await expect(page.locator(".run")).toHaveCount(0);
+});
+
 test.describe("with a real account", () => {
   // The demo's security policy does not allow Cognito, which is a stand-in here.
   test.use({ bypassCSP: true });

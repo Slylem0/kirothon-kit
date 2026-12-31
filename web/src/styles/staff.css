@@ -14,12 +14,32 @@
 .rules li::before { content: ""; flex: none; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--edge); border-radius: 50%; transition: background 150ms, border-color 150ms; }
 .rules .ok { color: var(--ink); font-weight: 650; }
 .rules .ok::before { background: var(--link); border-color: var(--link); }
-.entry aside { position: relative; overflow: hidden; display: grid; align-content: center; gap: 1.8rem; padding: clamp(2rem, 5vw, 4.5rem) var(--side) clamp(8rem, 14vw, 12rem) clamp(1.5rem, 4vw, 4rem); background: var(--primary); color: #fff; }
+.entry aside { position: relative; overflow: hidden; display: grid; align-content: center; gap: 1.8rem; padding: clamp(2rem, 5vw, 4.5rem) var(--side) clamp(11rem, 17.5vw, 16.5rem) clamp(1.5rem, 4vw, 4rem); background: var(--primary); color: #fff; }
+.entry aside > :not(img) { position: relative; z-index: 1; }
 .entry ol { counter-reset: step; display: grid; gap: 1.4rem; }
 .entry ol li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 1rem; max-width: 30rem; }
 .entry ol li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: #000; font: 800 1.2rem var(--display); }
 .entry ol strong { font: 650 1.2rem/1.3 var(--display); }
-.entry aside img { position: absolute; right: 0; bottom: -2.5rem; width: clamp(9rem, 17vw, 14rem); height: auto; }
+.entry aside img { position: absolute; right: calc(var(--size) * -0.1); bottom: 0; --size: clamp(15rem, 25vw, 23rem); }
+/* The mascot keeps the person company: it leans in to read the email, hides while a password
+   is typed, jogs while it waits and shakes its head at a mistake. */
+.hello { display: none; }
+.hello img, .entry aside img { width: var(--size); height: auto; translate: 0 24%; transform-origin: 50% 90%; transition: translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1), rotate 450ms cubic-bezier(0.2, 0.8, 0.2, 1); animation: pop 800ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.entry:has([type="email"]:focus) img { rotate: -9deg; translate: -7% 22%; }
+.entry:has([name="password"][type="password"]:focus) img { translate: 0 65%; }
+.entry:has(.form:not([hidden]) .message:not(:empty)) img { animation: no 500ms ease-in-out; }
+.entry:has(.button:disabled) img { translate: 0 20%; animation: jog 260ms ease-in-out infinite alternate; }
+@keyframes pop { from { transform: translateY(80%); } 55% { transform: translateY(-9%) scale(0.95, 1.06); } 80% { transform: scale(1.04, 0.96); } }
+@keyframes no { 20%, 60% { transform: translateX(-6%) rotate(-5deg); } 40%, 80% { transform: translateX(6%) rotate(5deg); } }
+@keyframes jog { from { transform: rotate(3deg) scale(1.05, 0.93); } to { transform: translateY(-9%) rotate(9deg) scale(0.96, 1.05); } }
+
+/* The run from signing in to the panel. See run.ts */
+.run { position: fixed; inset: 0; z-index: 9; display: grid; align-items: center; justify-items: center; overflow: hidden; background: var(--primary); color: #fff; }
+.run p { position: relative; max-width: none; white-space: pre; font: 900 min(30vh, 118vw / var(--letters))/1 var(--display); letter-spacing: -0.02em; }
+.run p, .runner { grid-area: 1 / 1; }
+.run span { display: inline-block; white-space: pre; }
+.runner { justify-self: start; width: min(105vh, 95vw); }
+.runner img { display: block; width: 100%; height: auto; transform-origin: 50% 85%; animation: jog 170ms ease-in-out infinite alternate; }
 
 .loading { display: grid; gap: 1rem; padding: 2rem var(--side); }
 .loading i { height: 5rem; border-radius: 12px; background: var(--soft); animation: wait 1.2s ease-in-out infinite alternate; }
@@ -67,6 +87,8 @@ th { font-size: 0.95rem; font-weight: 650; vertical-align: bottom; line-height: 
 .overview { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
 .overview > * { grid-column: span 3; }
 .overview > .moment { grid-column: 1 / -1; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 20px; background: var(--primary); color: #fff; }
+.overview > .moment:has(img) { position: relative; overflow: hidden; padding-inline-end: clamp(8rem, 21vw, 19rem); }
+.moment img { position: absolute; right: -1%; bottom: 0; width: clamp(10rem, 23vw, 20rem); height: auto; translate: 0 24%; }
 .moment h2 { font-size: clamp(1.7rem, 4.2vw, 3.2rem); margin: 0 0 1.6rem; }
 .moment ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
 .moment li { display: grid; align-content: start; padding-top: 0.7rem; border-top: 6px solid color-mix(in srgb, #fff 35%, var(--primary)); line-height: 1.35; }
@@ -189,9 +211,16 @@ summary { font-weight: 650; cursor: pointer; }
 }
 @media (max-width: 52rem) {
   .entry { grid-template-columns: 1fr; min-height: 0; }
-  .entry aside { padding-inline: var(--side); }
+  .entry aside { padding: 3rem var(--side); }
+  .entry aside img { display: none; }
+  .hello { display: grid; justify-items: center; height: 11rem; overflow: hidden; background: var(--primary); }
+  .hello img { --size: 17rem; translate: 0 -4%; }
+  .entry:has([type="email"]:focus) .hello img { translate: 0 -4%; }
+  .entry:has([name="password"][type="password"]:focus) .hello img { translate: 0 28%; }
   .finalists button { grid-template-columns: 1fr; justify-items: start; }
   .task { grid-template-columns: 1fr; }
+  .overview > .moment:has(img) { padding-inline-end: clamp(1.4rem, 3vw, 2.4rem); }
+  .moment img { display: none; }
   .moment ol { grid-template-columns: 1fr; }
   .moment li { grid-template-columns: 1fr auto; gap: 1rem; border-top-width: 4px; }
   .funnel li { grid-template-columns: 1fr auto; gap: 0.2rem 0.9rem; }

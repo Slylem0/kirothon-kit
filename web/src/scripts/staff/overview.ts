@@ -1,6 +1,6 @@
 /** The state of the event at a glance. The charts are HTML and SVG, without any library. */
 import { fill, h } from "../dom";
-import { ai, count, cut, heat, language, panel, phases, rubric, show, status, t, when, type Filter, type Tab } from "./shared";
+import { ai, count, cut, heat, language, mascot, panel, phases, rubric, show, status, t, when, type Filter, type Tab } from "./shared";
 
 const HOUR = 3_600_000;
 
@@ -12,7 +12,7 @@ export function overviewView() {
 function moment() {
   const skew = new Date(panel.board.now).getTime() - Date.now(), title = h("h2");
   const list = phases.map((phase) => h("li", {}, h("b", {}, phase.name), h("span", {}, when(phase.at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))));
-  const node = h("section", { class: "moment" }, title, h("ol", {}, list));
+  const node = h("section", { class: "moment" }, title, h("ol", {}, list), mascot && h("img", { src: `/${mascot}`, alt: "" }));
   const unit = (value: number, name: string) => new Intl.NumberFormat(language, { style: "unit", unit: name, unitDisplay: "long" }).format(value);
   const draw = () => {
     const now = Date.now() + skew, next = phases.findIndex((phase) => new Date(phase.at).getTime() > now);

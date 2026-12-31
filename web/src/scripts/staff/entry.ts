@@ -1,6 +1,7 @@
 /** Everything before the panel: sign in, use an invitation and recover a password. */
 import { $, ApiError, explain, fill, onSend } from "../dom";
 import { config, newPassword, resetPassword, saveToken, sendCode, signIn, signOut } from "../session";
+import { runToPanel } from "./run";
 import { errors, panel, t } from "./shared";
 
 const RULES: Record<string, RegExp> = { length: /^.{12,}$/s, upper: /[A-Z]/, lower: /[a-z]/, number: /\d/ };
@@ -50,7 +51,7 @@ function askPassword(email: string, note: string, withCode: boolean, then: typeo
 
 /** Signs in. With a temporary password, the person chooses their own first. */
 async function enter(email: string, password: string) {
-  if (!await signIn(email, password)) { await panel.load(); return; }
+  if (!await signIn(email, password)) { await runToPanel(); return; }
   askPassword(email, t.new_password_help, false, async (_, next) => {
     // The session of the first sign-in lasts 3 minutes. A new one lets people take their time.
     const session = await signIn(email, password);
@@ -89,7 +90,7 @@ export function hideEntry() {
 /** Resolves to true when an invitation took over the page. */
 export async function startEntry() {
   for (const button of entry.querySelectorAll<HTMLElement>("[data-role]")) {
-    button.addEventListener("click", () => { saveToken(`demo-${button.dataset.role}`); panel.tab = undefined; void panel.load(); });
+    button.addEventListener("click", () => { saveToken(`demo-${button.dataset.role}`); panel.tab = undefined; void runToPanel(); });
   }
   for (const button of entry.querySelectorAll<HTMLElement>("[data-go]")) button.addEventListener("click", () => go(button.dataset.go!));
   for (const box of entry.querySelectorAll<HTMLInputElement>("[data-show]")) box.addEventListener("change", () => reveal(box));
@@ -105,7 +106,7 @@ export async function startEntry() {
   onSend(choose, t.save_password, errors, async (values) => {
     if (!check()) throw new ApiError("weak_password");
     await finish(clean(values.get("email")), String(values.get("password")), String(values.get("code") ?? "").trim());
-    await panel.load();
+    await runToPanel();
   });
   return invitation();
 }
