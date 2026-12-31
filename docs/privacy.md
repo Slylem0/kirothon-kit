@@ -1,6 +1,6 @@
 # Privacy
 
-You run Tarima in your own account, so **you are responsible for the data**. Tarima sends nothing to its authors.
+You run Kirothon Kit in your own account, so **you are responsible for the data**. Kirothon Kit sends nothing to its authors.
 
 | Data | Where it is | Who sees it |
 | --- | --- | --- |
@@ -22,5 +22,5 @@ The default model, `global.anthropic...`, lets Bedrock process the request in **
 
 - The registration form asks for consent with a short text (`register.consent` in `locales/`). Adapt it to the law where you are, and link your own policy if you need one.
 - If minors take part, check what consent your country requires.
-- To delete one team, delete its items in the DynamoDB table. To delete everything, run `./tarima destroy`. AWS can keep recovery backups of the table for up to 35 days.
+- To delete one team, delete its items in the DynamoDB table. To delete everything, run `./kirothon destroy`. AWS can keep recovery backups of the table for up to 35 days.
 - The CSV contains personal data. Do not put it in a public repo.

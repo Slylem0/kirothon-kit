@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from tarima.config import Event
+from kirothon.config import Event
 
 from cli import event_file
 from cli.demo import build
@@ -56,7 +56,7 @@ def test_every_locale_has_the_same_texts():
 
 
 def test_every_error_code_has_a_text():
-    source = (ROOT / "backend/tarima/service.py").read_text() + (ROOT / "backend/tarima/api.py").read_text()
+    source = (ROOT / "backend/kirothon/service.py").read_text() + (ROOT / "backend/kirothon/api.py").read_text()
     codes = set(re.findall(r'ApiError\("(\w+)"', source)) | set(re.findall(r'"error": "(\w+)"', source))
     codes |= set(re.findall(r'"(\w+_(?:closed|not_open))"', source)) | {"team_taken", "email_taken"}
     texts = json.loads((ROOT / "locales/en.json").read_text())["errors"]

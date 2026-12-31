@@ -1,4 +1,4 @@
-"""Everything a person can do in Tarima. The web, the demo and AWS all go through here.
+"""Everything a person can do in Kirothon Kit. The web, the demo and AWS all go through here.
 
 Errors are codes, not sentences: the web translates them with locales/<language>.json.
 """

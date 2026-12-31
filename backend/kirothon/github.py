@@ -30,7 +30,7 @@ def clean_url(value):
 
 def latest_commit(url):
     request = urllib.request.Request(  # noqa: S310 (clean_url only allows https://github.com)
-        url + ".git/info/refs?service=git-upload-pack", headers={"User-Agent": "git/2.40 tarima"}
+        url + ".git/info/refs?service=git-upload-pack", headers={"User-Agent": "git/2.40 kirothon-kit"}
     )
     try:
         with urllib.request.build_opener(_NoRedirect).open(request, timeout=8) as response:

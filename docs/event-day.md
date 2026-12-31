@@ -6,14 +6,14 @@
 - **Rehearse everything with a fake team**: register, submit a repo, wait for the report, score it as jury. To do it before registration opens, change the dates, deploy, and put them back afterwards.
 - Check your Bedrock quota for the model. New accounts can have a low one, and an increase takes days.
 - Confirm that SES is out of the sandbox if you use feedback emails.
-- Delete the rehearsal data before you open: run `./tarima destroy` and `./tarima deploy`, then invite staff again. The address changes if you do not use your own domain.
+- Delete the rehearsal data before you open: run `./kirothon destroy` and `./kirothon deploy`, then invite staff again. The address changes if you do not use your own domain.
 
 ## During the event
 
 - A team that lost its code asks an admin, who opens the team and presses **New team code**. The old code stops working.
 - Teams can submit as many times as they want until the deadline. The last commit of the default branch at the moment of submitting is the one that counts.
 - Each team gets a limited number of automatic reviews (`evaluator.max_per_team`). Admins can always ask for another.
-- To extend a deadline, change it in `event.yaml` and run `./tarima deploy`.
+- To extend a deadline, change it in `event.yaml` and run `./kirothon deploy`.
 
 ## The final
 
@@ -26,4 +26,4 @@
 
 ## Afterwards
 
-Download the CSV and run `./tarima destroy` when you no longer need the page.
+Download the CSV and run `./kirothon destroy` when you no longer need the page.

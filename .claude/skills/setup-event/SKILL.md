@@ -1,6 +1,6 @@
 ---
 name: setup-event
-description: Prepare or change a hackathon in Tarima. Use when the user wants to set up their event, or change its name, dates, rubric, prizes, colors, languages, emails or AWS settings.
+description: Prepare or change a hackathon in Kirothon Kit. Use when the user wants to set up their event, or change its name, dates, rubric, prizes, colors, languages, emails or AWS settings.
 ---
 
 # Set up an event
@@ -22,8 +22,8 @@ The user may not be a programmer. Do the work yourself, and explain results in p
    - Do not invent prizes, sponsors or places. Leave what the user has not decided and list it at the end.
    - `deploy.name` is unique for each event. Never change it, or the region, after the first deploy.
 4. **For a new language**, copy `locales/en.json`, translate every value, and keep keys and `{placeholders}`. Ask a native speaker to read it.
-5. **Run `./tarima check`** and fix what it says.
-6. **Show it.** Run `./tarima demo` in the background and give the user http://127.0.0.1:4321. Stop it when they finish.
+5. **Run `./kirothon check`** and fix what it says.
+6. **Show it.** Run `./kirothon demo` in the background and give the user http://127.0.0.1:4321. Stop it when they finish.
 7. **Before deploying**, follow "Before you start" in `docs/deploy.md`. Tell the user which AWS account will be used and the estimate from `docs/costs.md`. Then **wait for a clear yes**.
 
 Finish with what you changed, what is still undecided, and the next step.

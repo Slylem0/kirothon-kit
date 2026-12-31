@@ -4,12 +4,12 @@ import os
 
 import pytest
 
-os.environ["TARIMA_LOCALES"] = os.path.join(os.path.dirname(__file__), "..", "locales")
+os.environ["KIROTHON_LOCALES"] = os.path.join(os.path.dirname(__file__), "..", "locales")
 
-from tarima import github  # noqa: E402
-from tarima.config import Event  # noqa: E402
-from tarima.service import Service  # noqa: E402
-from tarima.store import MemoryStore  # noqa: E402
+from kirothon import github  # noqa: E402
+from kirothon.config import Event  # noqa: E402
+from kirothon.service import Service  # noqa: E402
+from kirothon.store import MemoryStore  # noqa: E402
 
 from cli import event_file  # noqa: E402
 

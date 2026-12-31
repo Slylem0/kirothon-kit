@@ -1,4 +1,4 @@
-# Staff accounts. Only an admin of the AWS account can create them: ./tarima invite
+# Staff accounts. Only an admin of the AWS account can create them: ./kirothon invite
 
 resource "aws_cognito_user_pool" "staff" {
   name                     = local.name

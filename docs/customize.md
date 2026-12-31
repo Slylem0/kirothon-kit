@@ -1,6 +1,6 @@
 # Customize and translate
 
-After any change, run `./tarima check` and look at it with `./tarima demo`.
+After any change, run `./kirothon check` and look at it with `./kirothon demo`.
 
 ## The rubric
 
@@ -47,6 +47,6 @@ Set `theme.primary`, `theme.accent` and `theme.logo` in `event.yaml`. Put the lo
 | Design | `web/src/styles/base.css` |
 | Staff panel | `web/src/scripts/staff.ts` |
 
-To see changes as you save, run `./tarima demo` in one terminal and `npm run dev` inside `web/` in another. Then open http://localhost:3000.
+To see changes as you save, run `./kirothon demo` in one terminal and `npm run dev` inside `web/` in another. Then open http://localhost:3000.
 
 The site's security policy blocks inline scripts and styles, and anything from other domains, including fonts and analytics. If you need one, allow it in `infra/web.tf` and in `cli/demo.py`.

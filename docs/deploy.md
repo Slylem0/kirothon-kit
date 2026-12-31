@@ -5,18 +5,18 @@
 1. **An AWS account.** Sign in from the terminal with `aws login` or `aws configure` ([AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)). `aws sts get-caller-identity` shows the account you are using. Your user needs permission to create IAM roles.
 2. **Terraform 1.9 or newer** and **Node.js 22.23.4 or newer**.
 3. **Access to the model.** Anthropic models on Bedrock ask for a short form about your use case the first time an account uses them. Open the model in the Bedrock console, in the region of your event, and send it days before the event.
-4. **A supported region**, in `deploy.region`. The AI reviewer runs only where CodeBuild has Lambda compute, and `./tarima check` tells you if yours is not one of them.
+4. **A supported region**, in `deploy.region`. The AI reviewer runs only where CodeBuild has Lambda compute, and `./kirothon check` tells you if yours is not one of them.
 
 Test the reviewer from your computer before you deploy. This makes one real, paid review:
 
 ```bash
-./tarima review https://github.com/owner/repo
+./kirothon review https://github.com/owner/repo
 ```
 
 ## Deploy and update
 
 ```bash
-./tarima deploy
+./kirothon deploy
 ```
 
 Terraform shows the plan and waits for you to type `yes`. The first time takes several minutes because of CloudFront. Run the same command after any change to `event.yaml`, the texts or the code. Teams and scores are kept.
@@ -26,9 +26,9 @@ Do not change `deploy.name` or `deploy.region` after the first deploy: Terraform
 ## Staff accounts
 
 ```bash
-./tarima invite ana@example.com admin
-./tarima invite luis@example.com jury
-./tarima invite sam@example.com jury staff
+./kirothon invite ana@example.com admin
+./kirothon invite luis@example.com jury
+./kirothon invite sam@example.com jury staff
 ```
 
 | Role | Can do |
@@ -37,7 +37,7 @@ Do not change `deploy.name` or `deploy.region` after the first deploy: Terraform
 | `jury` | Read the finalists' reports and score them |
 | `staff` | See teams, with the names and emails of members, and the AI ranking. Cannot change anything |
 
-Cognito emails a temporary password that lasts 7 days. Its built-in sender allows about 50 emails a day. If the email does not arrive, run `./tarima password EMAIL` and send the password yourself. Running `invite` again replaces the roles.
+Cognito emails a temporary password that lasts 7 days. Its built-in sender allows about 50 emails a day. If the email does not arrive, run `./kirothon password EMAIL` and send the password yourself. Running `invite` again replaces the roles.
 
 ## Your own domain
 
@@ -80,7 +80,7 @@ Terraform remembers what it created in `infra/terraform.tfstate`. **If you lose 
    terraform {
      backend "s3" {
        bucket       = "YOUR-STATE-BUCKET"
-       key          = "tarima.tfstate"
+       key          = "kirothon-kit.tfstate"
        region       = "us-east-1"
        use_lockfile = true
      }
@@ -91,7 +91,7 @@ Terraform remembers what it created in `infra/terraform.tfstate`. **If you lose 
 
 ## Deploy from GitHub
 
-The **Deploy** workflow runs `./tarima deploy --yes` when you start it by hand. It uses short-lived credentials, so no AWS key is stored in GitHub.
+The **Deploy** workflow runs `./kirothon deploy --yes` when you start it by hand. It uses short-lived credentials, so no AWS key is stored in GitHub.
 
 1. [Share the state](#share-the-state) first. Without it, the workflow stops.
 2. [Create an IAM role that trusts GitHub](https://docs.github.com/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws), limited to your repo and its `production` environment.
@@ -99,7 +99,7 @@ The **Deploy** workflow runs `./tarima deploy --yes` when you start it by hand. 
 
 ## Delete everything
 
-Download the CSV from the Manage tab, then run `./tarima destroy`. It deletes teams, scores and accounts for good. The state bucket and the SES identity were created by you, so you delete them yourself.
+Download the CSV from the Manage tab, then run `./kirothon destroy`. It deletes teams, scores and accounts for good. The state bucket and the SES identity were created by you, so you delete them yourself.
 
 ## Problems
 

@@ -1,1 +1,1 @@
-"""The ./tarima command."""
+"""The ./kirothon command."""

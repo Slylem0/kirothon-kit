@@ -75,7 +75,7 @@ resource "aws_codebuild_project" "evaluator" {
       value = aws_dynamodb_table.data.name
     }
     environment_variable {
-      name  = "TARIMA_EVENT"
+      name  = "KIROTHON_EVENT"
       value = "event.json"
     }
   }

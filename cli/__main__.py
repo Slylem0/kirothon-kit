@@ -1,4 +1,4 @@
-"""Commands of ./tarima. Run ./tarima --help to see them."""
+"""Commands of ./kirothon. Run ./kirothon --help to see them."""
 
 import argparse
 import json
@@ -71,7 +71,7 @@ def outputs():
     result = subprocess.run(["terraform", "output", "-json"], cwd=INFRA, capture_output=True, text=True)
     values = {k: v["value"] for k, v in json.loads(result.stdout or "{}").items()}
     if not values:
-        fail("There is nothing deployed yet. Run: ./tarima deploy")
+        fail("There is nothing deployed yet. Run: ./kirothon deploy")
     return values
 
 
@@ -98,7 +98,7 @@ def deploy(args):
     out = outputs()
     upload(out)
     print(f"\nYour event is live: {out['url']}")
-    print("Create the first admin:  ./tarima invite you@example.com admin")
+    print("Create the first admin:  ./kirothon invite you@example.com admin")
 
 
 def upload(out):
@@ -167,8 +167,8 @@ def password(args):
 def review(args):
     """Tries the evaluator on one repo from this computer. Nothing is saved."""
     need("git")
-    from tarima.github import RepoError, clean_url, latest_commit
-    from tarima.store import MemoryStore
+    from kirothon.github import RepoError, clean_url, latest_commit
+    from kirothon.store import MemoryStore
 
     from evaluator import repository
     from evaluator.main import bedrock, evaluate
@@ -198,7 +198,7 @@ def review(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="./tarima", description="Run a hackathon in your own AWS account.")
+    parser = argparse.ArgumentParser(prog="./kirothon", description="Run a hackathon in your own AWS account.")
     commands = parser.add_subparsers(required=True, metavar="command")
 
     def add(name, function, text):

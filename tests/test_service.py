@@ -2,8 +2,8 @@ import json
 
 import pytest
 from conftest import ADMIN, JUDGE, STAFF
-from tarima.api import ROUTES, dispatch
-from tarima.service import ApiError, team_id
+from kirothon.api import ROUTES, dispatch
+from kirothon.service import ApiError, team_id
 
 
 def code_of(call, *args, **kwargs):

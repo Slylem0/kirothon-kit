@@ -14,6 +14,6 @@ provider "aws" {
   region = local.region
 
   default_tags {
-    tags = { Project = local.name, ManagedBy = "tarima" }
+    tags = { Project = local.name, ManagedBy = "kirothon-kit" }
   }
 }

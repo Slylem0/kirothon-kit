@@ -7,7 +7,7 @@ from pathlib import Path
 
 import jsonschema
 import yaml
-from tarima.config import Event
+from kirothon.config import Event
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASES = ["registration_opens", "registration_closes", "hacking_starts", "submissions_close", "finals"]

@@ -33,4 +33,4 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - run: ./tarima deploy --yes
+      - run: ./kirothon deploy --yes

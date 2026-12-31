@@ -1,5 +1,5 @@
 # Everything comes from ../event.yaml. You should not need to edit these files
-# to run an event, only to change how Tarima works.
+# to run an event, only to change how Kirothon Kit works.
 
 data "aws_caller_identity" "current" {}
 
@@ -14,13 +14,13 @@ locals {
 
   root = "${path.module}/.."
   code = concat(
-    [for f in fileset(local.root, "backend/tarima/*.py") : { from = f, to = trimprefix(f, "backend/") }],
+    [for f in fileset(local.root, "backend/kirothon/*.py") : { from = f, to = trimprefix(f, "backend/") }],
     [for f in fileset(local.root, "locales/*.json") : { from = f, to = f }],
   )
   evaluator_code = [for f in fileset(local.root, "evaluator/*.py") : { from = f, to = f }]
 }
 
-# One item per team, submission, report, score... See backend/tarima/store.py
+# One item per team, submission, report, score... See backend/kirothon/store.py
 resource "aws_dynamodb_table" "data" {
   name         = local.name
   billing_mode = "PAY_PER_REQUEST"

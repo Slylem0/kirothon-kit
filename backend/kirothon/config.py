@@ -30,10 +30,10 @@ class Event:
 
 
 def load():
-    path = Path(os.environ.get("TARIMA_EVENT") or Path(__file__).resolve().parents[1] / "event.json")
+    path = Path(os.environ.get("KIROTHON_EVENT") or Path(__file__).resolve().parents[1] / "event.json")
     return Event(json.loads(path.read_text(encoding="utf-8")))
 
 
 def locale(language):
-    folder = Path(os.environ.get("TARIMA_LOCALES") or Path(__file__).resolve().parents[1] / "locales")
+    folder = Path(os.environ.get("KIROTHON_LOCALES") or Path(__file__).resolve().parents[1] / "locales")
     return json.loads((folder / f"{language}.json").read_text(encoding="utf-8"))

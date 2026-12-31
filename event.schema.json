@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Tarima event",
+  "title": "Kirothon Kit event",
   "description": "Configuration of one hackathon",
   "type": "object",
   "additionalProperties": false,

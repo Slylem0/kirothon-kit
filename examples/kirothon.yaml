@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../event.schema.json
 #
 # A one-day event where every team builds with Kiro, the AWS agentic IDE.
-# It is based on the event that Tarima was born from. To use it:
+# It is based on the event that Kirothon Kit was born from. To use it:
 #   cp examples/kirothon.yaml event.yaml
 
 event:

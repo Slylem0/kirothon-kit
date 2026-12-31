@@ -4,8 +4,8 @@ import datetime
 import os
 import sys
 
-from tarima import config
-from tarima.scoring import total
+from kirothon import config
+from kirothon.scoring import total
 
 from . import repository
 from .judge import judge
@@ -70,7 +70,7 @@ def evaluate(event, store, team, ask, inspect=repository.inspect):
 
 
 def main():
-    from tarima.store import DynamoStore
+    from kirothon.store import DynamoStore
 
     event = config.load()
     ask = bedrock(event.data["evaluator"]["model"])

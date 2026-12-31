@@ -32,8 +32,8 @@ This lowers the risk but does not remove it. Look at the alerts and use **Swap a
 ## Try it
 
 ```bash
-./tarima review https://github.com/owner/repo --no-ai   # free
-./tarima review https://github.com/owner/repo           # uses Bedrock, about $0.10
+./kirothon review https://github.com/owner/repo --no-ai   # free
+./kirothon review https://github.com/owner/repo           # uses Bedrock, about $0.10
 ```
 
 Before your event, run it on a strong project and on a weak one. If the scores do not separate them, make the `guide` of each criterion more specific.

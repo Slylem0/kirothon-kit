@@ -1,4 +1,4 @@
-# Tarima
+# Kirothon Kit
 
 Run a hackathon in your own AWS account: a website, team registration, project submissions, an AI reviewer, a jury panel and published results. You edit one file and run one command.
 
@@ -6,7 +6,7 @@ Run a hackathon in your own AWS account: a website, team registration, project s
 
 ![Home page of an event. Five steps show the schedule, and a spotlight marks the next moment](docs/images/home.png)
 
-*Tarima* is Spanish for the platform you stand on to show your work.
+*Kirothon Kit* is Spanish for the platform you stand on to show your work.
 
 ## What you get
 
@@ -25,9 +25,9 @@ Run a hackathon in your own AWS account: a website, team registration, project s
 You need [Python 3.11+](https://www.python.org/downloads/) and [Node.js 22.23.4+](https://nodejs.org). On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/install).
 
 ```bash
-git clone https://github.com/Slylem0/tarima.git
-cd tarima
-./tarima demo
+git clone https://github.com/Slylem0/kirothon-kit.git
+cd kirothon-kit
+./kirothon demo
 ```
 
 Open http://127.0.0.1:4321. It has nine invented teams, and you can enter the staff panel as admin, jury or staff. It uses no AWS and costs nothing.
@@ -36,12 +36,12 @@ Open http://127.0.0.1:4321. It has nine invented teams, and you can enter the st
 
 1. **Get your copy.** Press **Use this template** on GitHub, then clone your new repo.
 2. **Edit [`event.yaml`](event.yaml).** Name, dates, rubric, prizes, colors and languages are all there, with comments. Editors with YAML support also show help and mistakes as you type.
-3. **Check it** with `./tarima check`, and look at it with `./tarima demo`.
+3. **Check it** with `./kirothon check`, and look at it with `./kirothon demo`.
 4. **Deploy it.** Install [Terraform 1.9+](https://developer.hashicorp.com/terraform/install) and [sign in to AWS](docs/deploy.md#before-you-start), then run:
 
    ```bash
-   ./tarima deploy
-   ./tarima invite you@example.com admin
+   ./kirothon deploy
+   ./kirothon invite you@example.com admin
    ```
 
 Terraform shows what it will create and waits for your approval. [The deploy guide](docs/deploy.md) covers your own domain, email and updates. When the date gets close, follow [the event day guide](docs/event-day.md).
@@ -58,14 +58,14 @@ The agent edits `event.yaml`, translates the texts and checks the result. It mus
 
 | Command | What it does |
 | --- | --- |
-| `./tarima check` | Finds mistakes in `event.yaml` |
-| `./tarima demo` | Runs everything on your computer, without AWS |
-| `./tarima review REPO --no-ai` | Shows what the reviewer finds in a repo before asking the AI |
-| `./tarima review REPO` | Tries the full AI review on one repo. Bedrock charges for it |
-| `./tarima deploy` | Creates or updates everything in AWS |
-| `./tarima invite EMAIL ROLE` | Creates a staff account: `admin`, `jury` or `staff` |
-| `./tarima password EMAIL` | Creates a temporary password for someone who lost theirs |
-| `./tarima destroy` | Deletes everything from AWS |
+| `./kirothon check` | Finds mistakes in `event.yaml` |
+| `./kirothon demo` | Runs everything on your computer, without AWS |
+| `./kirothon review REPO --no-ai` | Shows what the reviewer finds in a repo before asking the AI |
+| `./kirothon review REPO` | Tries the full AI review on one repo. Bedrock charges for it |
+| `./kirothon deploy` | Creates or updates everything in AWS |
+| `./kirothon invite EMAIL ROLE` | Creates a staff account: `admin`, `jury` or `staff` |
+| `./kirothon password EMAIL` | Creates a temporary password for someone who lost theirs |
+| `./kirothon destroy` | Deletes everything from AWS |
 
 ## How it works
 
@@ -93,16 +93,16 @@ There are no servers to maintain, and almost everything is paid per use. The AI 
 | [`backend/`](backend) | API: Python, with no framework |
 | [`evaluator/`](evaluator) | AI reviewer |
 | [`infra/`](infra) | Terraform |
-| [`cli/`](cli) | The `./tarima` command and the local demo |
+| [`cli/`](cli) | The `./kirothon` command and the local demo |
 
 More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.md), [customize and translate](docs/customize.md), [privacy](docs/privacy.md).
 
 ## Status
 
-Tarima is new. Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser, and the Terraform code passes validation. **It has not been deployed to a real AWS account yet.** Do a full rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/tarima/issues).
+Kirothon Kit is new. Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser, and the Terraform code passes validation. **It has not been deployed to a real AWS account yet.** Do a full rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribute
 
 Translations are the easiest way to start: copy `locales/en.json` and translate it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests. For security problems, see [SECURITY.md](SECURITY.md).
 
-[MIT license](LICENSE). Tarima is an independent project. It is not affiliated with Amazon Web Services or Kiro.
+[MIT license](LICENSE). Kirothon Kit is an independent project. It is not affiliated with Amazon Web Services or Kiro.

@@ -27,7 +27,7 @@ resource "aws_lambda_function" "api" {
   role             = aws_iam_role.api.arn
   runtime          = "python3.14"
   architectures    = ["arm64"]
-  handler          = "tarima.lambda_handler.handler"
+  handler          = "kirothon.lambda_handler.handler"
   filename         = data.archive_file.api.output_path
   source_code_hash = data.archive_file.api.output_base64sha256
   memory_size      = 512

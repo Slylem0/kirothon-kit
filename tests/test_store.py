@@ -2,8 +2,8 @@
 
 import boto3
 import pytest
+from kirothon.store import Conflict, DynamoStore, MemoryStore
 from moto import mock_aws
-from tarima.store import Conflict, DynamoStore, MemoryStore
 
 
 @pytest.fixture(params=["memory", "dynamo"])

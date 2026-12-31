@@ -17,9 +17,9 @@ One event, one AWS account, one `event.yaml`. The drawing is in the [README](../
 
 ## Data
 
-Every item has a kind (`pk`) and an id (`sk`). `backend/tarima/store.py` reads and writes them, and `MemoryStore` is the version used by the demo and the tests.
+Every item has a kind (`pk`) and an id (`sk`). `backend/kirothon/store.py` reads and writes them, and `MemoryStore` is the version used by the demo and the tests.
 
-The rules (deadlines, permissions, rankings) are in `backend/tarima/service.py`, which knows nothing about AWS or HTTP. That is why the same code runs in Lambda, in the demo and in the tests.
+The rules (deadlines, permissions, rankings) are in `backend/kirothon/service.py`, which knows nothing about AWS or HTTP. That is why the same code runs in Lambda, in the demo and in the tests.
 
 ## API
 

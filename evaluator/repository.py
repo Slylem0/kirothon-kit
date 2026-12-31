@@ -14,7 +14,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tarima.github import clean_url
+from kirothon.github import clean_url
 
 LIMIT = 128 * 1024**2
 MAX_OUTPUT = 16 * 1024**2

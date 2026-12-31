@@ -1,9 +1,9 @@
 # Instructions for coding agents
 
-Tarima runs a hackathon in the user's own AWS account. Most requests are one of these two:
+Kirothon Kit runs a hackathon in the user's own AWS account. Most requests are one of these two:
 
 - **Prepare or change an event** ("our hackathon is on June 12", "change the rubric", "add Portuguese"): edit only `event.yaml`, `locales/` and `web/public/`. Follow `.claude/skills/setup-event/SKILL.md`.
-- **Change how Tarima works**: edit the code, following the rules below.
+- **Change how Kirothon Kit works**: edit the code, following the rules below.
 
 Speak with the user in their language and without jargon. Many organizers are not programmers.
 
@@ -11,18 +11,18 @@ Speak with the user in their language and without jargon. Many organizers are no
 
 Never run these without a clear yes from the user in this conversation:
 
-- `./tarima deploy`: creates resources that cost money. Never add `--yes` on your own.
-- `./tarima destroy`: deletes every team and score, with no way back.
-- `./tarima review` without `--no-ai`: calls Bedrock, which charges for it.
-- `./tarima invite` and `./tarima password`: they send email or change access.
+- `./kirothon deploy`: creates resources that cost money. Never add `--yes` on your own.
+- `./kirothon destroy`: deletes every team and score, with no way back.
+- `./kirothon review` without `--no-ai`: calls Bedrock, which charges for it.
+- `./kirothon invite` and `./kirothon password`: they send email or change access.
 
 Never write AWS keys, passwords or participants' data in the repo.
 
 ## Commands
 
 ```bash
-./tarima check                                   # after every change to event.yaml or locales/
-./tarima demo                                    # http://127.0.0.1:4321, no AWS. It keeps running
+./kirothon check                                   # after every change to event.yaml or locales/
+./kirothon demo                                    # http://127.0.0.1:4321, no AWS. It keeps running
 .venv/bin/ruff check . && .venv/bin/pytest       # needs: .venv/bin/pip install -r requirements-dev.txt
 cd web && npm run check && npm run build && npm test
 cd infra && terraform fmt -check && terraform init -backend=false && terraform validate
@@ -34,11 +34,11 @@ cd infra && terraform fmt -check && terraform init -backend=false && terraform v
 | --- | --- |
 | `event.yaml`, `event.schema.json` | The event and its shape. The only source of settings |
 | `locales/*.json` | Every text people see, and the names of the API errors |
-| `backend/tarima/service.py` | Rules: deadlines, roles, rankings, publishing. No AWS or HTTP here |
-| `backend/tarima/lambda_handler.py` | Connects the rules with AWS |
+| `backend/kirothon/service.py` | Rules: deadlines, roles, rankings, publishing. No AWS or HTTP here |
+| `backend/kirothon/lambda_handler.py` | Connects the rules with AWS |
 | `evaluator/` | `repository.py` reads the repo, `judge.py` asks the model, `main.py` saves the result |
 | `web/src/` | `components/` are the pages, `scripts/` the behavior, `styles/base.css` the design |
-| `cli/` | `./tarima`. `demo.py` is the local server with invented teams |
+| `cli/` | `./kirothon`. `demo.py` is the local server with invented teams |
 | `infra/` | Terraform. It reads `event.yaml` directly |
 
 ## Rules

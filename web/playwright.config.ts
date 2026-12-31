@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Runs against the real demo server. One for each project, so scores saved in one never reach the other.
 const url = (port: number) => `http://127.0.0.1:${port}`;
-const demo = (port: number) => ({ command: `../tarima demo --skip-build --port ${port}`, url: `${url(port)}/config.json` });
+const demo = (port: number) => ({ command: `../kirothon demo --skip-build --port ${port}`, url: `${url(port)}/config.json` });
 
 export default defineConfig({
   testDir: "tests",

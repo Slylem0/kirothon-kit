@@ -10,10 +10,10 @@ import json
 import threading
 import urllib.parse
 
-from tarima.api import dispatch
-from tarima.scoring import total
-from tarima.service import Service, team_id
-from tarima.store import MemoryStore
+from kirothon.api import dispatch
+from kirothon.scoring import total
+from kirothon.service import Service, team_id
+from kirothon.store import MemoryStore
 
 from . import event_file
 from .event_file import ROOT

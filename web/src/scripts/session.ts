@@ -4,7 +4,7 @@ import { ApiError } from "./dom";
 export interface Config { demo?: boolean; region?: string; client_id?: string }
 export const config: Config = await fetch("/config.json").then((r) => r.json()).catch(() => ({}));
 
-const KEY = "tarima-token";
+const KEY = "kirothon-kit-token";
 export const token = () => sessionStorage.getItem(KEY) ?? "";
 export const saveToken = (value: string) => sessionStorage.setItem(KEY, value);
 export const signOut = () => sessionStorage.removeItem(KEY);

@@ -15,7 +15,7 @@ class Conflict(Exception):
 
 
 class MemoryStore:
-    """Same interface as DynamoStore, for tests and `./tarima demo`."""
+    """Same interface as DynamoStore, for tests and `./kirothon demo`."""
 
     def __init__(self):
         self.items = {}

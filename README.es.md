@@ -1,4 +1,4 @@
-# Tarima
+# Kirothon Kit
 
 Organiza una hackathon en tu propia cuenta de AWS: página web, inscripción de equipos, entrega de proyectos, revisor con IA, panel de jurado y publicación de resultados. Editas un archivo y ejecutas un comando.
 
@@ -23,9 +23,9 @@ Organiza una hackathon en tu propia cuenta de AWS: página web, inscripción de 
 Necesitas [Python 3.11+](https://www.python.org/downloads/) y [Node.js 22.23.4+](https://nodejs.org). En Windows usa [WSL](https://learn.microsoft.com/es-es/windows/wsl/install).
 
 ```bash
-git clone https://github.com/Slylem0/tarima.git
-cd tarima
-./tarima demo
+git clone https://github.com/Slylem0/kirothon-kit.git
+cd kirothon-kit
+./kirothon demo
 ```
 
 Abre http://127.0.0.1:4321/es/. Tiene nueve equipos inventados, y puedes entrar al panel como admin, jurado o staff. No usa AWS y no cuesta nada.
@@ -34,12 +34,12 @@ Abre http://127.0.0.1:4321/es/. Tiene nueve equipos inventados, y puedes entrar 
 
 1. **Crea tu copia.** Oprime **Use this template** en GitHub y clona tu repo nuevo.
 2. **Edita [`event.yaml`](event.yaml).** Ahí están el nombre, las fechas, la rúbrica, los premios, los colores y los idiomas, con comentarios. Para que la página principal salga en español, pon `default_language: es`.
-3. **Revísalo** con `./tarima check` y míralo con `./tarima demo`.
+3. **Revísalo** con `./kirothon check` y míralo con `./kirothon demo`.
 4. **Despliégalo.** Instala [Terraform 1.9+](https://developer.hashicorp.com/terraform/install), [inicia sesión en AWS](docs/deploy.md#before-you-start) y ejecuta:
 
    ```bash
-   ./tarima deploy
-   ./tarima invite tu@example.com admin
+   ./kirothon deploy
+   ./kirothon invite tu@example.com admin
    ```
 
 Terraform muestra lo que va a crear y espera tu aprobación. Las guías detalladas están en inglés: [despliegue](docs/deploy.md), [día del evento](docs/event-day.md), [costos](docs/costs.md), [personalizar y traducir](docs/customize.md) y [privacidad](docs/privacy.md).
@@ -54,6 +54,6 @@ El agente edita `event.yaml`, traduce los textos y revisa el resultado. Debe ped
 
 ## Estado
 
-Tarima es nueva. Hay pruebas automáticas de la API, del revisor (con un modelo simulado) y de la web en un navegador real, y el código de Terraform pasa la validación. **Todavía no se ha desplegado en una cuenta real de AWS.** Haz un ensayo completo antes de depender de ella y [cuéntanos qué encuentras](https://github.com/Slylem0/tarima/issues).
+Kirothon Kit es nueva. Hay pruebas automáticas de la API, del revisor (con un modelo simulado) y de la web en un navegador real, y el código de Terraform pasa la validación. **Todavía no se ha desplegado en una cuenta real de AWS.** Haz un ensayo completo antes de depender de ella y [cuéntanos qué encuentras](https://github.com/Slylem0/kirothon-kit/issues).
 
-[Licencia MIT](LICENSE). Tarima es un proyecto independiente, sin afiliación con Amazon Web Services ni con Kiro.
+[Licencia MIT](LICENSE). Kirothon Kit es un proyecto independiente, sin afiliación con Amazon Web Services ni con Kiro.
