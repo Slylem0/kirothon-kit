@@ -1,26 +1,39 @@
+<img src="docs/images/hero.gif" alt="Página de inicio de un evento llamado Kirothon Demo. El fantasma de Kiro pasa junto al título gigante y comprime sus letras" width="100%">
+
 # Kirothon Kit
 
-Organiza una hackathon en tu propia cuenta de AWS: página web, inscripción de equipos, entrega de proyectos, revisor con IA, panel de jurado y publicación de resultados. Editas un archivo y ejecutas un comando.
+**Todo lo que tu comunidad necesita para hacer una hackathon con Kiro, en tu propia cuenta de AWS.** Página, inscripciones, entregas, una IA que lee cada repo, panel del jurado y resultados publicados. Editas un archivo y ejecutas un comando.
 
-[Read in English](README.md)
+[Read in English](README.md) | [Prueba la demo](#try) | [Lee el caso de uso](docs/case-study.es.md)
 
-![Portada de un evento. Cinco escalones muestran el cronograma y una luz marca el momento que sigue](docs/images/home.png)
+<a id="ran"></a>
+<h2><img src="docs/images/titles/ran-es.png" alt="Ya se usó de verdad" height="48"></h2>
 
-## Qué incluye
+Kirothon Kit nace de la plataforma de la **Kirothon Univalle 2026**, en Tuluá, Colombia. En una tarde se inscribieron 27 equipos y 13 entregaron un proyecto recién construido. La IA revisó los 13, y 8 equipos usaron su informe para mejorar y volver a entregar.
 
-- **Página del evento** con cronograma, rúbrica y premios, en los idiomas que quieras. Ya trae español e inglés.
+<a href="docs/case-study.es.md"><img src="docs/images/teams-es.png" alt="27 equipos inscritos, 13 entregaron proyecto, 5 llegaron a la final y 3 subieron al podio" width="100%"></a>
+
+Un equipo pasó de 26 a 67 puntos entre su primera y su última entrega. [El caso de uso](docs/case-study.es.md) tiene los números, los proyectos, lo que falló y lo que cambiamos por eso.
+
+<a id="get"></a>
+<h2><img src="docs/images/titles/get-es.png" alt="Qué incluye" height="48"></h2>
+
+- **Una página con carácter.** Horario, rúbrica y premios, en los idiomas que quieras. Trae inglés y español.
 - **Inscripción sin cuentas.** Cada equipo recibe un código y con él entrega un repo público de GitHub.
-- **Revisor con IA** en Amazon Bedrock. Lee cada repo y sugiere una nota por criterio, con los archivos que la respaldan. Nunca ejecuta el código.
-- **Panel de jurado.** El ranking de la IA elige a los finalistas, las personas los califican y las notas del jurado deciden quién gana. Un admin puede cambiar a un finalista.
-- **Correos de retroalimentación** que le dicen a cada equipo qué hizo bien y qué mejorar.
+- **Una IA que revisa.** Sugiere un puntaje por criterio y dice qué archivos lo sustentan. Nunca ejecuta el código.
+- **Un jurado con la última palabra.** La IA elige a los finalistas, las personas los califican, y solo los puntajes del jurado deciden a los ganadores.
+- **Retroalimentación para cada equipo.** Un correo les dice qué hicieron bien y qué mejorar.
 
-| Reporte de la IA y notas del jurado | Rankings |
+<img src="docs/images/home-es.png" alt="Horario, descripción y rúbrica de un evento. El momento actual es el más ancho, y cada criterio es tan ancho como su peso" width="100%">
+
+| El informe que ve el jurado | Las clasificaciones |
 | --- | --- |
-| ![Reporte de un equipo con notas y razones](docs/images/judge.png) | ![Ranking final y ranking de la IA](docs/images/ranking.png) |
+| ![Informe de un equipo con puntajes, razones y archivos](docs/images/judge.png) | ![Clasificación final y clasificación de la IA](docs/images/ranking.png) |
 
-## Pruébala en tu computador
+<a id="try"></a>
+<h2><img src="docs/images/titles/try-es.png" alt="Pruébalo ya" height="48"></h2>
 
-Necesitas [Python 3.11+](https://www.python.org/downloads/) y [Node.js 22.23.4+](https://nodejs.org). En Windows usa [WSL](https://learn.microsoft.com/es-es/windows/wsl/install).
+Necesitas [Python 3.11+](https://www.python.org/downloads/) y [Node.js 22.23.4+](https://nodejs.org). En Windows, usa [WSL](https://learn.microsoft.com/windows/wsl/install).
 
 ```bash
 git clone https://github.com/Slylem0/kirothon-kit.git
@@ -28,32 +41,86 @@ cd kirothon-kit
 ./kirothon demo
 ```
 
-Abre http://127.0.0.1:4321/es/. Tiene nueve equipos inventados, y puedes entrar al panel como admin, jurado o staff. No usa AWS y no cuesta nada.
+Abre http://127.0.0.1:4321/es/. Tiene nueve equipos inventados, y puedes entrar al panel como admin, jurado o staff. No usa AWS ni cuesta nada.
 
-## Organiza tu evento
+<a id="make"></a>
+<h2><img src="docs/images/titles/make-es.png" alt="Hazlo tuyo" height="48"></h2>
 
-1. **Crea tu copia.** Oprime **Use this template** en GitHub y clona tu repo nuevo.
-2. **Edita [`event.yaml`](event.yaml).** Ahí están el nombre, las fechas, la rúbrica, los premios, los colores y los idiomas, con comentarios. Para que la página principal salga en español, pon `default_language: es`.
+1. **Saca tu copia.** Pulsa **Use this template** en GitHub y clona tu nuevo repo.
+2. **Edita [`event.yaml`](event.yaml).** Ahí están el nombre, las fechas, la rúbrica, los premios, los colores, la mascota y los idiomas, con comentarios.
 3. **Revísalo** con `./kirothon check` y míralo con `./kirothon demo`.
-4. **Despliégalo.** Instala [Terraform 1.9+](https://developer.hashicorp.com/terraform/install), [inicia sesión en AWS](docs/deploy.md#before-you-start) y ejecuta:
+4. **Súbelo.** Instala [Terraform 1.9+](https://developer.hashicorp.com/terraform/install), [inicia sesión en AWS](docs/deploy.md#before-you-start) y ejecuta:
 
    ```bash
    ./kirothon deploy
    ./kirothon invite tu@example.com admin
    ```
 
-Terraform muestra lo que va a crear y espera tu aprobación. Las guías detalladas están en inglés: [despliegue](docs/deploy.md), [día del evento](docs/event-day.md), [costos](docs/costs.md), [personalizar y traducir](docs/customize.md) y [privacidad](docs/privacy.md).
+Terraform muestra lo que va a crear y espera tu aprobación. [La guía de despliegue](docs/deploy.md) explica cómo usar tu dominio, activar el correo y actualizar. Cuando se acerque la fecha, sigue [la guía del día del evento](docs/event-day.md). Las guías están en inglés.
 
-### Pídeselo a un agente
+### O pídeselo a Kiro
 
 El repo trae instrucciones para Kiro, Claude Code, Codex y otros agentes. Ábrelo y escribe algo así:
 
-> Configura esto para nuestra hackathon. Es el 12 de junio en Cali, en español, con equipos de hasta 5. Pregúntame lo que necesites.
+> Prepara esto para nuestra hackathon. Es el 12 de junio en Bogotá, en español, con equipos de hasta 5. Pregúntame lo que te falte.
 
-El agente edita `event.yaml`, traduce los textos y revisa el resultado. Debe pedirte permiso antes de desplegar.
+El agente edita `event.yaml`, traduce los textos y revisa el resultado. Debe preguntarte antes de subir algo a AWS.
+
+<a id="ai"></a>
+<h2><img src="docs/images/titles/ai-es.png" alt="Elige dónde corre la IA" height="48"></h2>
+
+Lo decides con dos líneas de `event.yaml`.
+
+| Dónde | Te sirve para | Quién te cobra |
+| --- | --- | --- |
+| **AWS, con Bedrock** (por defecto) | No tener que cuidar nada durante el evento | AWS, unos 10 centavos de dólar por revisión |
+| **AWS, con la API de tu proveedor** | Usar la cuenta de Anthropic que ya tienes, o cualquier servicio compatible con el formato de OpenAI | Tu proveedor |
+| **Tu computador, con Kiro CLI** | Usar los créditos de tu plan de Kiro | Tu plan de Kiro |
+| **Tu computador, con un modelo local** | Que el código no salga de tu máquina, si puede correr un modelo grande | Nadie |
+
+Con las dos últimas, las entregas esperan en una cola hasta que ejecutes `./kirothon evaluate --watch`. [Compara las opciones y configura la tuya](docs/evaluator.md#choose-where-it-runs).
+
+<a id="how-it-works"></a>
+<h2><img src="docs/images/titles/how-es.png" alt="Cómo funciona" height="48"></h2>
+
+```mermaid
+flowchart LR
+  people([Equipos y staff]) --> cdn[CloudFront]
+  cdn --> web[(S3: página)]
+  cdn --> api[API Gateway + Lambda]
+  staff[Cognito: cuentas del staff] -. valida la sesión .-> api
+  api <--> db[(DynamoDB)]
+  api -- inicia una revisión --> build[Evaluador: CodeBuild o tu computador]
+  build -- lee el repo --> github[GitHub]
+  build -- pide puntajes --> ai[Bedrock o el proveedor que elijas]
+  build -- guarda el informe --> db
+  api -- retroalimentación --> ses[SES]
+```
+
+No hay servidores que mantener y casi todo se paga por uso. Mira los [costos](docs/costs.md).
+
+| Comando | Qué hace |
+| --- | --- |
+| `./kirothon check` | Busca errores en `event.yaml` |
+| `./kirothon demo` | Corre todo en tu computador, sin AWS |
+| `./kirothon review REPO` | Prueba la IA con un repo. Con `--no-ai` ves solo los datos, gratis |
+| `./kirothon deploy` | Crea o actualiza todo en AWS |
+| `./kirothon invite CORREO ROL` | Crea una cuenta de staff: `admin`, `jury` o `staff` |
+| `./kirothon password CORREO` | Crea una contraseña temporal para quien perdió la suya |
+| `./kirothon evaluate` | Revisa en tu computador los equipos que esperan |
+| `./kirothon key` | Guarda en AWS, cifrada, la clave API de tu proveedor de IA |
+| `./kirothon destroy` | Borra todo de AWS |
+
+Más detalle, en inglés: [arquitectura](docs/architecture.md), [evaluador](docs/evaluator.md), [personalizar y traducir](docs/customize.md), [privacidad](docs/privacy.md).
 
 ## Estado
 
-Kirothon Kit es nueva. Hay pruebas automáticas de la API, del revisor (con un modelo simulado) y de la web en un navegador real, y el código de Terraform pasa la validación. **Todavía no se ha desplegado en una cuenta real de AWS.** Haz un ensayo completo antes de depender de ella y [cuéntanos qué encuentras](https://github.com/Slylem0/kirothon-kit/issues).
+Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real, y el código de Terraform pasa la validación. **Esta versión todavía no se ha subido a una cuenta real de AWS.** Haz un ensayo completo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
 
-[Licencia MIT](LICENSE). Kirothon Kit es un proyecto independiente, sin afiliación con Amazon Web Services ni con Kiro.
+## Contribuye
+
+Traducir es la forma más fácil de empezar: copia `locales/en.json` y tradúcelo. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo correr las pruebas. Para problemas de seguridad, mira [SECURITY.md](SECURITY.md).
+
+## Licencia
+
+El código tiene [licencia MIT](LICENSE). El fantasma de Kiro no: Kirothon Kit lo usa con permiso del equipo de Kiro, así que [pídeles permiso](web/public/kiro.LICENSE.txt) antes de usarlo en tu evento, o pon `mascot: ""`. Es un proyecto de la comunidad, no un producto oficial de Amazon Web Services ni de Kiro.

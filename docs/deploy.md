@@ -4,7 +4,7 @@
 
 1. **An AWS account.** Sign in from the terminal with `aws login` or `aws configure` ([AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)). `aws sts get-caller-identity` shows the account you are using. Your user needs permission to create IAM roles.
 2. **Terraform 1.9 or newer** and **Node.js 22.23.4 or newer**.
-3. **Access to the model.** Anthropic models on Bedrock ask for a short form about your use case the first time an account uses them. Open the model in the Bedrock console, in the region of your event, and send it days before the event.
+3. **Access to the model.** This is for Bedrock, the default. With another provider, see [AI reviewer](evaluator.md#choose-where-it-runs). Anthropic models on Bedrock ask for a short form about your use case the first time an account uses them. Open the model in the Bedrock console, in the region of your event, and send it days before the event.
 4. **A supported region**, in `deploy.region`. The AI reviewer runs only where CodeBuild has Lambda compute, and `./kirothon check` tells you if yours is not one of them.
 
 Test the reviewer from your computer before you deploy. This makes one real, paid review:
@@ -107,5 +107,6 @@ Download the CSV from the Manage tab, then run `./kirothon destroy`. It deletes 
 | --- | --- |
 | A review ends as **Failed** | Open the log group `/aws/codebuild/NAME-evaluator` in CloudWatch. `AccessDeniedException` usually means the model form is missing. `ThrottlingException` means the account's Bedrock quota is low |
 | Reviews stay in **Queued** | New accounts can run few CodeBuild builds at once, and the rest wait. If the log group has no recent entries, press **Review pending projects** |
+| Teams stay in **Queued** and `runs_on` is `computer` | Run `./kirothon evaluate --watch` on your computer |
 | The website shows old content | Reload without cache. `deploy` already clears CloudFront |
 | Feedback emails fail | The SES account is still in the sandbox, or `emails.from` is not verified in that region |

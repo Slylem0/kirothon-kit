@@ -4,6 +4,7 @@
 
 - Deploy, and create one account per person on staff.
 - **Rehearse everything with a fake team**: register, submit a repo, wait for the report, score it as jury. To do it before registration opens, change the dates, deploy, and put them back afterwards.
+- If the AI runs on your computer, leave it plugged in, with sleep turned off, and try `./kirothon evaluate --watch`.
 - Check your Bedrock quota for the model. New accounts can have a low one, and an increase takes days.
 - Confirm that SES is out of the sandbox if you use feedback emails.
 - Delete the rehearsal data before you open: run `./kirothon destroy` and `./kirothon deploy`, then invite staff again. The address changes if you do not use your own domain.

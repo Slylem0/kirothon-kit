@@ -13,10 +13,13 @@ Never run these without a clear yes from the user in this conversation:
 
 - `./kirothon deploy`: creates resources that cost money. Never add `--yes` on your own.
 - `./kirothon destroy`: deletes every team and score, with no way back.
-- `./kirothon review` without `--no-ai`: calls Bedrock, which charges for it.
+- `./kirothon review` without `--no-ai`: calls the AI, which usually costs money.
+- `./kirothon evaluate`: reviews every waiting team, and also uses the AI.
 - `./kirothon invite` and `./kirothon password`: they send email or change access.
 
-Never write AWS keys, passwords or participants' data in the repo.
+`./kirothon key` asks for an API key: the user runs it, in their own terminal. Never ask for a key in the conversation.
+
+Never write AWS or API keys, passwords or participants' data in the repo.
 
 ## Commands
 
@@ -36,8 +39,8 @@ cd infra && terraform fmt -check && terraform init -backend=false && terraform v
 | `locales/*.json` | Every text people see, and the names of the API errors |
 | `backend/kirothon/service.py` | Rules: deadlines, roles, rankings, publishing. No AWS or HTTP here |
 | `backend/kirothon/lambda_handler.py` | Connects the rules with AWS |
-| `evaluator/` | `repository.py` reads the repo, `judge.py` asks the model, `main.py` saves the result |
-| `web/src/` | `components/` are the pages, `scripts/` the behavior, `styles/base.css` the design |
+| `evaluator/` | `repository.py` reads the repo, `judge.py` builds the question and checks the answer, `providers.py` has one function per AI provider, `main.py` saves the result |
+| `web/src/` | `components/` are the pages, `scripts/` the behavior, `styles/base.css` the design. `pages/theme.css.ts` turns `event.yaml` into colors and sizes, `scripts/title.ts` moves the title |
 | `cli/` | `./kirothon`. `demo.py` is the local server with invented teams |
 | `infra/` | Terraform. It reads `event.yaml` directly |
 

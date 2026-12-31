@@ -1,26 +1,37 @@
+<img src="docs/images/hero.gif" alt="Home page of an event called Kirothon Demo. The Kiro ghost slides past the giant title and squeezes its letters" width="100%">
+
 # Kirothon Kit
 
-Run a hackathon in your own AWS account: a website, team registration, project submissions, an AI reviewer, a jury panel and published results. You edit one file and run one command.
+**Everything your community needs to run a hackathon with Kiro, in your own AWS account.** Website, registration, submissions, an AI that reads every repo, a jury panel and published results. You edit one file and run one command.
 
-[Leer en español](README.es.md)
+[Leer en español](README.es.md) | [Try the demo](#try) | [Read the case study](docs/case-study.md)
 
-![Home page of an event. Five steps show the schedule, and a spotlight marks the next moment](docs/images/home.png)
+<a id="ran"></a>
+<h2><img src="docs/images/titles/ran-en.png" alt="It already ran for real" height="48"></h2>
 
-*Kirothon Kit* is Spanish for the platform you stand on to show your work.
+Kirothon Kit comes from the platform behind **Kirothon Univalle 2026**, in Tuluá, Colombia. In one afternoon, 27 teams signed up and 13 submitted a project they had just built. The AI reviewed all 13, and 8 teams used their report to improve and submit again.
 
-## What you get
+<a href="docs/case-study.md"><img src="docs/images/teams-en.png" alt="27 teams signed up, 13 submitted a project, 5 went to the final and 3 won a place on the podium" width="100%"></a>
 
-- **Event website** with schedule, rubric and prizes, in as many languages as you want. English and Spanish are included.
+One team went from 26 to 67 points between its first and its last submission. [The case study](docs/case-study.md) has the numbers, the projects, what went wrong and what we changed because of it.
+
+<a id="get"></a>
+<h2><img src="docs/images/titles/get-en.png" alt="What you get" height="48"></h2>
+
+- **A page with character.** Schedule, rubric and prizes, in as many languages as you want. English and Spanish are included.
 - **Registration without accounts.** Each team gets a code and uses it to submit a public GitHub repo.
-- **AI reviewer** on Amazon Bedrock. It reads every repo and suggests a score for each criterion, with the files that support it. It never runs the code.
-- **Jury panel.** The AI ranking picks the finalists, people score them, and the jury's scores decide the winners. An admin can swap a finalist.
-- **Feedback emails** that tell each team what they did well and what to improve.
+- **An AI reviewer.** It suggests a score for each criterion and names the files that support it. It never runs the code.
+- **A jury with the last word.** The AI picks the finalists, people score them, and only the jury's scores decide the winners.
+- **Feedback for every team.** An email tells them what they did well and what to improve.
 
-| AI report and jury scores | Rankings |
+<img src="docs/images/home.png" alt="Schedule, description and rubric of an event. The current step is the widest, and each criterion is as wide as its weight" width="100%">
+
+| The report the jury sees | The rankings |
 | --- | --- |
-| ![Report of one team with scores and reasons](docs/images/judge.png) | ![Final and AI rankings](docs/images/ranking.png) |
+| ![Report of one team with scores, reasons and files](docs/images/judge.png) | ![Final ranking and AI ranking](docs/images/ranking.png) |
 
-## Try it on your computer
+<a id="try"></a>
+<h2><img src="docs/images/titles/try-en.png" alt="Try it now" height="48"></h2>
 
 You need [Python 3.11+](https://www.python.org/downloads/) and [Node.js 22.23.4+](https://nodejs.org). On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/install).
 
@@ -32,10 +43,11 @@ cd kirothon-kit
 
 Open http://127.0.0.1:4321. It has nine invented teams, and you can enter the staff panel as admin, jury or staff. It uses no AWS and costs nothing.
 
-## Run your event
+<a id="make"></a>
+<h2><img src="docs/images/titles/make-en.png" alt="Make it yours" height="48"></h2>
 
 1. **Get your copy.** Press **Use this template** on GitHub, then clone your new repo.
-2. **Edit [`event.yaml`](event.yaml).** Name, dates, rubric, prizes, colors and languages are all there, with comments. Editors with YAML support also show help and mistakes as you type.
+2. **Edit [`event.yaml`](event.yaml).** Name, dates, rubric, prizes, colors, mascot and languages are all there, with comments.
 3. **Check it** with `./kirothon check`, and look at it with `./kirothon demo`.
 4. **Deploy it.** Install [Terraform 1.9+](https://developer.hashicorp.com/terraform/install) and [sign in to AWS](docs/deploy.md#before-you-start), then run:
 
@@ -46,7 +58,7 @@ Open http://127.0.0.1:4321. It has nine invented teams, and you can enter the st
 
 Terraform shows what it will create and waits for your approval. [The deploy guide](docs/deploy.md) covers your own domain, email and updates. When the date gets close, follow [the event day guide](docs/event-day.md).
 
-### Let an agent do it
+### Or ask Kiro to do it
 
 The repo has instructions for Kiro, Claude Code, Codex and other coding agents. Open it and write something like:
 
@@ -54,20 +66,22 @@ The repo has instructions for Kiro, Claude Code, Codex and other coding agents. 
 
 The agent edits `event.yaml`, translates the texts and checks the result. It must ask you before it deploys.
 
-## Commands
+<a id="ai"></a>
+<h2><img src="docs/images/titles/ai-en.png" alt="Pick who runs the AI" height="48"></h2>
 
-| Command | What it does |
-| --- | --- |
-| `./kirothon check` | Finds mistakes in `event.yaml` |
-| `./kirothon demo` | Runs everything on your computer, without AWS |
-| `./kirothon review REPO --no-ai` | Shows what the reviewer finds in a repo before asking the AI |
-| `./kirothon review REPO` | Tries the full AI review on one repo. Bedrock charges for it |
-| `./kirothon deploy` | Creates or updates everything in AWS |
-| `./kirothon invite EMAIL ROLE` | Creates a staff account: `admin`, `jury` or `staff` |
-| `./kirothon password EMAIL` | Creates a temporary password for someone who lost theirs |
-| `./kirothon destroy` | Deletes everything from AWS |
+You decide with two lines in `event.yaml`.
 
-## How it works
+| Where | Good for | Who charges you |
+| --- | --- | --- |
+| **AWS, with Bedrock** (default) | Not having to look after anything during the event | AWS, about 10 US cents per review |
+| **AWS, with your provider's API** | Using the Anthropic account you already have, or any service that speaks the OpenAI format | Your provider |
+| **Your computer, with Kiro CLI** | Using the credits of your Kiro plan | Your Kiro plan |
+| **Your computer, with a local model** | Keeping the code on your machine, if it can run a large model | Nobody |
+
+With the last two, submissions wait in a queue until you run `./kirothon evaluate --watch`. [Compare the options and set yours up](docs/evaluator.md#choose-where-it-runs).
+
+<a id="how-it-works"></a>
+<h2><img src="docs/images/titles/how-en.png" alt="How it works" height="48"></h2>
 
 ```mermaid
 flowchart LR
@@ -76,14 +90,26 @@ flowchart LR
   cdn --> api[API Gateway + Lambda]
   staff[Cognito: staff accounts] -. checks tokens .-> api
   api <--> db[(DynamoDB)]
-  api -- starts a review --> build[CodeBuild]
+  api -- starts a review --> build[AI reviewer: CodeBuild or your computer]
   build -- reads the repo --> github[GitHub]
-  build -- asks for scores --> ai[Bedrock]
+  build -- asks for scores --> ai[Bedrock or the provider you chose]
   build -- saves the report --> db
   api -- feedback --> ses[SES]
 ```
 
-There are no servers to maintain, and almost everything is paid per use. The AI reviewer is most of the cost: we estimate about 10 US cents per review with the default settings. See [costs](docs/costs.md).
+There are no servers to maintain, and almost everything is paid per use. See [costs](docs/costs.md).
+
+| Command | What it does |
+| --- | --- |
+| `./kirothon check` | Finds mistakes in `event.yaml` |
+| `./kirothon demo` | Runs everything on your computer, without AWS |
+| `./kirothon review REPO` | Tries the AI on one repo. Add `--no-ai` to see only the facts, for free |
+| `./kirothon deploy` | Creates or updates everything in AWS |
+| `./kirothon invite EMAIL ROLE` | Creates a staff account: `admin`, `jury` or `staff` |
+| `./kirothon password EMAIL` | Creates a temporary password for someone who lost theirs |
+| `./kirothon evaluate` | Reviews the waiting teams on your computer |
+| `./kirothon key` | Saves the API key of your AI provider in AWS, encrypted |
+| `./kirothon destroy` | Deletes everything from AWS |
 
 | Folder | Contents |
 | --- | --- |
@@ -99,10 +125,12 @@ More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.
 
 ## Status
 
-Kirothon Kit is new. Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser, and the Terraform code passes validation. **It has not been deployed to a real AWS account yet.** Do a full rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
+Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser, and the Terraform code passes validation. **This version has not been deployed to a real AWS account yet.** Do a full rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 ## Contribute
 
 Translations are the easiest way to start: copy `locales/en.json` and translate it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests. For security problems, see [SECURITY.md](SECURITY.md).
 
-[MIT license](LICENSE). Kirothon Kit is an independent project. It is not affiliated with Amazon Web Services or Kiro.
+## License
+
+The code has the [MIT license](LICENSE). The Kiro ghost does not: Kirothon Kit uses it with permission from the Kiro team, so [ask them](web/public/kiro.LICENSE.txt) before you use it in your event, or set `mascot: ""`. This is a community project, not an official product of Amazon Web Services or Kiro.

@@ -15,6 +15,8 @@ The user may not be a programmer. Do the work yourself, and explain results in p
    - team size
    - what they want to reward (this becomes the rubric) and the prizes
    - whether the AI makes the first cut, and how many finalists there are
+   - where the AI runs: on AWS (recommended), on their computer, or with an API key they already have. The table in `docs/evaluator.md` compares them
+   - colors and mascot. The Kiro ghost needs permission from the Kiro team: without it, use `mascot: ""` or their own image
 3. **Edit `event.yaml`.** Keep the comments.
    - Write each date with the UTC offset of that place **on that date**. Daylight saving time can change it.
    - Weights add up to 100. Three to six criteria are enough.

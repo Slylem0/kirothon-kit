@@ -4,7 +4,7 @@
 
 ## AI reviewer
 
-Each review asks the model twice. With about 10,000 tokens in and 3,000 out each time, and Claude Sonnet 5.6 at $2 in and $10 out per million tokens:
+This is for the default: Bedrock, on AWS. Each review asks the model twice. With about 10,000 tokens in and 3,000 out each time, and Claude Sonnet 5.6 at $2 in and $10 out per million tokens:
 
 > 2 × (10,000 × $2 + 3,000 × $10) ÷ 1,000,000 = **$0.10 per review**
 
@@ -19,6 +19,7 @@ To spend less, in `event.yaml`:
 - `evaluator.runs: 1` costs half, and you lose the comparison that detects unstable scores.
 - `evaluator.max_per_team` limits automatic reviews.
 - `evaluator.model` accepts a cheaper model.
+- `evaluator.runs_on: computer` with Ollama or Kiro CLI adds nothing to your AWS bill for AI. Kiro uses the credits of your plan. [Compare the options](evaluator.md#choose-where-it-runs).
 - `evaluator.enabled: false` turns the AI off. The jury then scores every team.
 
 ## Everything else

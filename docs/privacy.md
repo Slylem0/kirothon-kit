@@ -16,6 +16,8 @@ The website has no cookies, analytics or third-party content.
 
 Parts of the public repo and its commit messages. It does not receive members' names or emails from the registration, but a repo can contain personal data of its own.
 
+It goes to the provider in `evaluator.provider`: AWS by default, or Anthropic, Kiro or the service in `base_url`. With a model on your own computer it goes nowhere else. Read your provider's terms, and tell teams which one you use.
+
 The default model, `global.anthropic...`, lets Bedrock process the request in **any AWS region**. If your rules require a place, use a model with a regional prefix such as `eu.` in `evaluator.model`. [Bedrock's list](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html) shows which ones exist.
 
 ## Your part

@@ -26,9 +26,19 @@ Ties are broken by the first criterion, then by the second, and so on, and final
 - `finalists: 0` sends every team to the jury.
 - `evaluator.enabled: false` turns the AI off, and also sends every team to the jury.
 
-## Colors and logo
+To use another AI, or your own computer, see [AI reviewer](evaluator.md#choose-where-it-runs).
 
-Set `theme.primary`, `theme.accent` and `theme.logo` in `event.yaml`. Put the logo in `web/public/`. The primary color goes behind white text and the accent goes behind dark text, so `check` rejects colors that would be hard to read. The tab icon is `web/public/favicon.svg`.
+## Colors, mascot and logo
+
+These are in `theme`, in `event.yaml`. Put the image files in `web/public/`.
+
+- **`primary`** fills the top of the home page and goes behind white text. **`accent`** goes behind black text. `check` rejects colors that would be hard to read.
+- **`mascot`** is the image that crosses the title when the page opens, and also the tab icon. A square SVG whose background is your primary color works best, because the square disappears. With `mascot: ""` there is no character, and the tab icon is `web/public/favicon.svg`.
+- **`logo`** goes in the header, in place of the event name.
+
+**The Kiro ghost is not included in the MIT license.** Ask the Kiro team before you use it in your event, or change the mascot. See [`kiro.LICENSE.txt`](../web/public/kiro.LICENSE.txt).
+
+The design has one idea: width means something. The current moment of the schedule is the widest, a criterion is as wide as its weight, and first place is wider than third. The letters use [Anybody](https://github.com/Etcetera-Type-Co/Anybody), a typeface that stretches.
 
 ## Add a language
 
@@ -44,7 +54,8 @@ Set `theme.primary`, `theme.accent` and `theme.logo` in `event.yaml`. Put the lo
 | --- | --- |
 | Content of a page | `web/src/components/` |
 | Header and footer | `web/src/layouts/Base.astro` |
-| Design | `web/src/styles/base.css` |
+| Design | `web/src/styles/base.css`. Colors and sizes that depend on your event are in `web/src/pages/theme.css.ts` |
+| Animation of the title | `web/src/scripts/title.ts` |
 | Staff panel | `web/src/scripts/staff.ts` |
 
 To see changes as you save, run `./kirothon demo` in one terminal and `npm run dev` inside `web/` in another. Then open http://localhost:3000.

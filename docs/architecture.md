@@ -12,6 +12,7 @@ One event, one AWS account, one `event.yaml`. The drawing is in the [README](../
 | Plain Python in one Lambda function | Its only dependency is `boto3`, which Lambda already includes. There is no package to build |
 | One DynamoDB table | The data of an event is small, and one query per kind of item is enough |
 | Astro and plain TypeScript | The pages are static files. Only the forms and the panel need code |
+| The AI provider is a setting | Some communities have AWS credits, others a Kiro plan or a good computer. All of them share the same checks, and only one function per provider changes (`evaluator/providers.py`) |
 | CodeBuild for reviews | It has Git, up to 15 minutes and isolated permissions, and it costs nothing when idle |
 | Teams have a code, not an account | Fewer steps for them, and fewer accounts to look after |
 
