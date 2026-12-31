@@ -4,12 +4,12 @@
 
 **Everything your community needs to run a hackathon with Kiro, in your own AWS account.** Website, registration, submissions, an AI that reads every repo, a jury panel and published results. You edit one file and run one command.
 
-[Leer en español](README.es.md) | [Try the demo](#try) | [Read the case study](docs/case-study.md)
+[Leer en español](README.es.md) | [Try the demo](#try) | [Read the case study](docs/case-study.md) | [See the original event](https://awsunivalle.dev/kirothon) | [Releases](https://github.com/Slylem0/kirothon-kit/releases)
 
 <a id="ran"></a>
 <h2><img src="docs/images/titles/ran-en.png" alt="It already ran for real" height="36"></h2>
 
-Kirothon Kit comes from the platform behind **Kirothon Univalle 2026**, in Tuluá, Colombia. In one afternoon, 27 teams signed up and 13 submitted a project they had just built. The AI reviewed all 13, and 8 teams used their report to improve and submit again.
+Kirothon Kit comes from the platform behind **[Kirothon Univalle 2026](https://awsunivalle.dev/kirothon)**, in Tuluá, Colombia. In one afternoon, 27 teams signed up and 13 submitted a project they had just built. The AI reviewed all 13, and 8 teams used their report to improve and submit again.
 
 <a href="docs/case-study.md"><img src="docs/images/teams-en.png" alt="27 teams signed up, 13 submitted a project, 5 went to the final and 3 won a place on the podium" width="100%"></a>
 

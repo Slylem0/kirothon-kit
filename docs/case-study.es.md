@@ -1,5 +1,7 @@
 # Caso de uso: Kirothon Univalle 2026
 
+[Mira la página del evento](https://awsunivalle.dev/kirothon).
+
 [Read in English](case-study.md)
 
 El sábado 19 de diciembre de 2026, el AWS Student Builder Group de la Universidad del Valle, en Tuluá, Colombia, hizo la que sus organizadores describen como la primera Kirothon del país, con el respaldo de Kiro. Equipos de una a tres personas tuvieron una tarde, de 2 a 7 p. m., para construir lo que quisieran con Kiro. Unos estaban en la sala y otros en línea.
