@@ -118,7 +118,13 @@ Más detalle, en inglés: [arquitectura](docs/architecture.md), [evaluador](docs
 
 Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real.
 
-El 31 de diciembre de 2026 también ensayamos un evento entero en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado, resultados publicados y `destroy`, que no dejó nada. El primer despliegue tardó 3 minutos y medio, y tres evaluaciones a la vez tardaron menos de 50 segundos. El ensayo tuvo tres equipos y llamó directamente a la API de la organización, así que **falta probar el inicio de sesión del panel en AWS, los correos de retroalimentación y mucho tráfico**. Dos de las opciones de IA tampoco han hecho todavía una evaluación real: **la API de Anthropic**, donde solo comprobamos que rechaza una clave incorrecta, y **Kiro CLI**. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
+El 31 de diciembre de 2026 también ensayamos dos eventos enteros en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado y resultados publicados. El segundo además mostró que:
+
+- **Aguanta tráfico**: 3.657 peticiones en 40 segundos, 400 de ellas inscripciones, sin ningún error.
+- **El gasto de IA tiene un tope**: con un límite de 4 evaluaciones, el quinto equipo pudo entregar y su evaluación esperó a un admin.
+- **Los correos de retroalimentación llegan**, si verificas tu propio dominio. Con solo una dirección de la universidad verificada, Gmail los rechazó, así que `deploy` ahora te avisa.
+
+Falta probar: **el inicio de sesión del panel en AWS** (llamamos directamente a su API), **evaluaciones reales con la API de Anthropic o Kiro CLI**, y el modelo que viene por defecto, porque usamos Sonnet 4.6. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).
 
 <a id="contribute"></a>
 <h2><img src="docs/images/titles/contribute-es.png" alt="Contribuye" height="36"></h2>

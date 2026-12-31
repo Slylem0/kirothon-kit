@@ -58,7 +58,7 @@
     "review_pending": "Revisar proyectos pendientes", "review_pending_help": "Inicia la revisión con IA de cada proyecto sin informe al día.", "started": "{n} revisiones iniciadas",
     "swap": "Cambiar un finalista", "swap_help": "Úsalo si la IA se equivocó. El cambio queda guardado con tu nombre.", "swap_out": "Sale", "swap_in": "Entra", "swap_do": "Cambiar", "swap_reset": "Deshacer todos los cambios", "swap_done": "Finalistas actualizados",
     "publish": "Resultados", "publish_help": "Muestra la clasificación final en la página de inicio, tal como está ahora.", "publish_do": "Publicar resultados", "publish_again": "Publicar otra vez", "unpublish": "Ocultar resultados", "published": "Resultados publicados", "unpublished": "Resultados ocultos",
-    "feedback": "Correos de retroalimentación", "feedback_help": "Cada líder recibe la retroalimentación de la IA una vez por entrega. Primero envíate una prueba.", "feedback_test": "Enviarme una prueba", "feedback_do": "Enviar a todos los líderes", "feedback_done": "{sent} enviados, {failed} fallidos", "feedback_count": "{n} enviados hasta ahora",
+    "feedback": "Correos de retroalimentación", "feedback_help": "Cada líder recibe la retroalimentación de la IA una vez por entrega. Primero envíate una prueba y espera a que llegue.", "feedback_test": "Enviarme una prueba", "feedback_do": "Enviar a todos los líderes", "feedback_done": "{sent} enviados, {failed} fallidos", "feedback_count": "{n} enviados hasta ahora",
     "export": "Exportar", "export_help": "Descarga equipos, proyectos y notas en un archivo CSV.", "export_do": "Descargar CSV"
   },
   "errors": {

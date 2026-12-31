@@ -58,7 +58,7 @@
     "review_pending": "Review pending projects", "review_pending_help": "Starts the AI review of every project without an up-to-date report.", "started": "{n} reviews started",
     "swap": "Swap a finalist", "swap_help": "Use it if the AI made a mistake. The change is saved with your name.", "swap_out": "Leaves", "swap_in": "Enters", "swap_do": "Swap", "swap_reset": "Undo all swaps", "swap_done": "Finalists updated",
     "publish": "Results", "publish_help": "Shows the final ranking on the home page, exactly as it is now.", "publish_do": "Publish results", "publish_again": "Publish again", "unpublish": "Hide results", "published": "Results published", "unpublished": "Results hidden",
-    "feedback": "Feedback emails", "feedback_help": "Each team leader gets the AI feedback once per submission. Send a test to yourself first.", "feedback_test": "Send me a test", "feedback_do": "Send to all leaders", "feedback_done": "{sent} sent, {failed} failed", "feedback_count": "{n} sent so far",
+    "feedback": "Feedback emails", "feedback_help": "Each team leader gets the AI feedback once per submission. Send a test to yourself first and wait until it arrives.", "feedback_test": "Send me a test", "feedback_do": "Send to all leaders", "feedback_done": "{sent} sent, {failed} failed", "feedback_count": "{n} sent so far",
     "export": "Export", "export_help": "Downloads teams, projects and scores as a CSV file.", "export_do": "Download CSV"
   },
   "errors": {

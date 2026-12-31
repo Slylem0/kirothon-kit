@@ -59,13 +59,17 @@ Terraform creates the certificate and the DNS records.
 
 ## Feedback emails
 
-SES sends them, and it only sends from an address or domain you have verified:
+SES sends them. Verify a **domain** that you control:
 
 ```bash
-aws sesv2 create-email-identity --region us-east-1 --email-identity hackathon@example.com
+aws sesv2 create-email-identity --region us-east-1 --email-identity example.com
 ```
 
-Click the link you receive. New SES accounts are in a sandbox: they can only write to verified addresses. [Request production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) at least a week before the event. Then set `emails.enabled: true` and `emails.from`, deploy, and use **Send me a test** in the Manage tab.
+The answer has three DKIM tokens. For each one, add a CNAME record to your DNS, from `TOKEN._domainkey.example.com` to `TOKEN.dkim.amazonses.com`. Verification usually takes minutes and can take up to 72 hours.
+
+Do not verify only an address, such as the one from your university or a Gmail account. SES accepts it, but many of those domains tell inboxes to reject emails that did not leave from their own servers (DMARC). In our rehearsal the panel said "sent" and Gmail rejected the email. You can still use that address in `emails.reply_to`.
+
+New SES accounts are in a sandbox: they can only write to verified addresses. [Request production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) at least a week before the event. Then set `emails.enabled: true` and `emails.from`, deploy, and use **Send me a test** in the Manage tab. `deploy` warns you if the domain or the sandbox is not ready. "Sent" means that SES accepted the email, so wait until the test is in your inbox before you write to everyone.
 
 ## Share the state
 
@@ -116,3 +120,4 @@ Download the CSV from the Manage tab, then run `./kirothon destroy`. It deletes 
 | Teams stay in **Queued** and `runs_on` is `computer` | Run `./kirothon evaluate --watch` on your computer |
 | The website shows old content | Reload without cache. `deploy` already clears CloudFront |
 | Feedback emails fail | The SES account is still in the sandbox, or `emails.from` is not verified in that region |
+| Feedback emails say sent and do not arrive | Look in spam, and in the **Bounce** metric of SES in CloudWatch. The usual cause is a verified address without its domain ([Feedback emails](#feedback-emails)) |

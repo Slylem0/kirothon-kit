@@ -125,7 +125,7 @@ evaluator:
   max_per_team: 5 # automatic evaluations per team; admins can always run more
   max_total: 300 # automatic evaluations in the whole event: the ceiling of your AI bill
 
-# Feedback emails to team leaders. Needs a verified identity in Amazon SES.
+# Feedback emails to team leaders. Needs a domain verified in Amazon SES, see docs/deploy.md.
 emails:
   enabled: false
   from: hackathon@example.com

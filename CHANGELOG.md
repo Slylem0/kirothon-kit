@@ -12,4 +12,4 @@ The first public version.
 - **One command** to check, try, deploy and delete an event: `./kirothon`.
 - **Terraform** for the whole infrastructure, in your own AWS account.
 
-Still untested: signing in to the staff panel on AWS, the feedback emails, heavy traffic, and real reviews with the Anthropic API and Kiro CLI.
+Still untested: signing in to the staff panel on AWS, real reviews with the Anthropic API and Kiro CLI, and the default model (we used Sonnet 4.6).

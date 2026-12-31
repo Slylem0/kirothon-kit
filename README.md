@@ -128,7 +128,13 @@ More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.
 
 Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser.
 
-On 31 December 2026 we also rehearsed a whole event in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores, published results and `destroy`, which left nothing behind. The first deploy took 3 and a half minutes, and three reviews at the same time took under 50 seconds. The rehearsal had three teams and called the staff API directly, so **signing in to the staff panel on AWS, the feedback emails and heavy traffic are still untested**. Two of the AI options have not given a real review yet either: **the Anthropic API**, where we only checked that a wrong key is rejected, and **Kiro CLI**. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
+On 31 December 2026 we also rehearsed two whole events in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores and published results. The second one also showed that:
+
+- **It holds traffic**: 3,657 requests in 40 seconds, 400 of them registrations, with no errors.
+- **The AI bill has a ceiling**: with a limit of 4 reviews, the fifth team could submit and its review waited for an admin.
+- **Feedback emails arrive**, if you verify your own domain. With only a university address verified, Gmail rejected them, so `deploy` now warns you.
+
+Still untested: **signing in to the staff panel on AWS** (we called its API directly), **real reviews with the Anthropic API or Kiro CLI**, and the default model, because we used Sonnet 4.6. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).
 
 <a id="contribute"></a>
 <h2><img src="docs/images/titles/contribute-en.png" alt="Contribute" height="36"></h2>

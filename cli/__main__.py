@@ -103,6 +103,8 @@ def deploy(args):
     settings = event["evaluator"]
     if settings["enabled"] and settings["runs_on"] == "aws" and settings["provider"] == "bedrock":
         check_bedrock()
+    if event["emails"]["enabled"]:
+        check_emails(event)
     if name := key_name(event):
         ssm = aws("ssm", region)
         if not ssm.describe_parameters(ParameterFilters=[{"Key": "Name", "Values": [name]}])["Parameters"]:
@@ -120,6 +122,37 @@ def check_bedrock():
     except Exception as error:
         print(f"\nwarning  The AI reviewer cannot use its model yet, and every review will fail:\n{error}", file=sys.stderr)
         print('Get access or choose another model: docs/deploy.md, "Access to the model"', file=sys.stderr)
+
+
+def check_emails(event):
+    """SES accepts emails that the inbox rejects later, and the panel would still say "sent". So this looks before."""
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    sender = event["emails"]["from"]
+    labels = sender.split("@")[-1].split(".")
+    domains = [".".join(labels[n:]) for n in range(len(labels) - 1)]  # a domain also covers its subdomains
+    ses = aws("sesv2", event["deploy"]["region"])
+    problems, verified, signed = [], False, False
+    try:
+        for identity in [sender, *domains]:
+            try:
+                found = ses.get_email_identity(EmailIdentity=identity)
+            except ses.exceptions.NotFoundException:
+                continue
+            verified = verified or found["VerifiedForSendingStatus"]
+            signed = signed or found["VerifiedForSendingStatus"] and found.get("DkimAttributes", {}).get("Status") == "SUCCESS"
+        if not verified:
+            problems.append(f"SES has not verified {sender} or its domain, so no email will leave")
+        elif not signed:
+            problems.append(f"Only the address {sender} is verified, not its domain. Gmail and others can reject these emails")
+        if not ses.get_account()["ProductionAccessEnabled"]:
+            problems.append("SES is in the sandbox, so it only writes to verified addresses")
+    except (BotoCoreError, ClientError) as error:
+        problems.append(f"SES could not be checked: {error}")
+    for problem in problems:
+        print(f"\nwarning  {problem}", file=sys.stderr)
+    print('What to do: docs/deploy.md, "Feedback emails"' if problems else "The feedback emails have a verified domain",
+          file=sys.stderr if problems else sys.stdout)
 
 
 def say_ready(ask):
