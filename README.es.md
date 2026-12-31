@@ -121,10 +121,11 @@ Más detalle, en inglés: [arquitectura](docs/architecture.md), [evaluador](docs
 
 Las pruebas automáticas cubren la API, el evaluador (con un modelo simulado) y la página en un navegador real.
 
-El 31 de diciembre de 2026 también ensayamos dos eventos enteros en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado y resultados publicados. El segundo además mostró que:
+El 31 de diciembre de 2026 también ensayamos dos eventos enteros en una cuenta real de AWS: despliegue, inscripciones, entregas, evaluaciones con IA en Bedrock, notas del jurado y resultados publicados. Esos ensayos y un tercero también mostraron que:
 
 - **Aguanta tráfico**: 3.657 peticiones en 40 segundos, 400 de ellas inscripciones, sin ningún error.
 - **El gasto de IA tiene un tope**: con un límite de 4 evaluaciones, el quinto equipo pudo entregar y su evaluación esperó a un admin.
+- **El equipo organizador entra con el botón** del correo de invitación.
 - **Los correos de retroalimentación llegan**, si verificas tu propio dominio. Con solo una dirección de la universidad verificada, Gmail los rechazó, así que `deploy` ahora te avisa.
 
 Falta probar: **evaluaciones reales con la API de Anthropic o Kiro CLI**, y el modelo que viene por defecto, porque usamos Sonnet 4.6. Haz tu propio ensayo antes de depender de ella y [cuéntanos lo que encuentres](https://github.com/Slylem0/kirothon-kit/issues).

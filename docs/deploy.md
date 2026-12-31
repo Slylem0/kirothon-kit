@@ -29,6 +29,18 @@ Terraform shows the plan and waits for you to type `yes`. The first time takes s
 
 Do not change `deploy.name` or `deploy.region` after the first deploy: Terraform would delete the event and create another one.
 
+## Update to a new version
+
+A deployed event does not update by itself. In your copy of the repo:
+
+```bash
+git pull --rebase --autostash
+./kirothon check
+./kirothon deploy
+```
+
+The first command brings the new code and puts your changes back on top. Read the [changelog](../CHANGELOG.md) before: it says if you need to change something. If you still see the old design, reload the page without the cache (Ctrl + Shift + R).
+
 ## Staff accounts
 
 ```bash

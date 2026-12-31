@@ -131,10 +131,11 @@ More detail: [architecture](docs/architecture.md), [AI reviewer](docs/evaluator.
 
 Automated tests cover the API, the reviewer (with a simulated model) and the website in a real browser.
 
-On 31 December 2026 we also rehearsed two whole events in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores and published results. The second one also showed that:
+On 31 December 2026 we also rehearsed two whole events in a real AWS account: deploy, registration, submissions, AI reviews on Bedrock, jury scores and published results. Those rehearsals and a third one also showed that:
 
 - **It holds traffic**: 3,657 requests in 40 seconds, 400 of them registrations, with no errors.
 - **The AI bill has a ceiling**: with a limit of 4 reviews, the fifth team could submit and its review waited for an admin.
+- **The staff gets in with the button** of the invitation email.
 - **Feedback emails arrive**, if you verify your own domain. With only a university address verified, Gmail rejected them, so `deploy` now warns you.
 
 Still untested: **real reviews with the Anthropic API or Kiro CLI**, and the default model, because we used Sonnet 4.6. Do your own rehearsal before you depend on it, and [report what you find](https://github.com/Slylem0/kirothon-kit/issues).

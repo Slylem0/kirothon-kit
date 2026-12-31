@@ -15,9 +15,9 @@ The first stable version.
 - **Easier invitations.** The email has a button that signs people in without copying the temporary password. Passwords now have only letters and digits, because some email apps copied them cut at the first symbol.
 - **Forgotten passwords** can be changed from the sign-in page.
 
-To update an event from 0.1.0, get the new code and run `./kirothon deploy`. Your `event.yaml` works as it is.
+To update an event from 0.1.0, follow [Update to a new version](docs/deploy.md#update-to-a-new-version). Your `event.yaml` works as it is.
 
-Still untested: signing in with the invitation button on AWS, real reviews with the Anthropic API and Kiro CLI, and the default model (we used Sonnet 4.6).
+Still untested: real reviews with the Anthropic API and Kiro CLI, and the default model (we used Sonnet 4.6).
 
 ## 0.1.0
 
