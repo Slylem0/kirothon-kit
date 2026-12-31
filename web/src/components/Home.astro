@@ -26,6 +26,7 @@ const how = !evaluator.enabled ? t.home.rubric_jury : finalists ? fill(t.home.ru
 <ol class="moments">
   {PHASES.map((phase) => (
     <li data-phase={schedule[phase]}>
+      <span class="stop"></span>
       <span class="state" hidden></span>
       <strong>{t.home.phases[phase]}</strong>
       <time datetime={schedule[phase]}>
@@ -34,6 +35,7 @@ const how = !evaluator.enabled ? t.home.rubric_jury : finalists ? fill(t.home.ru
     </li>
   ))}
 </ol>
+{theme.mascot && <template id="here"><img src={`/${theme.mascot}`} alt="" width="1200" height="1200" /></template>}
 
 <section class="block" id="results" hidden>
   <h2>{t.home.results}</h2>

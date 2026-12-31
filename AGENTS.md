@@ -5,6 +5,16 @@ Kirothon Kit runs a hackathon in the user's own AWS account. Most requests are o
 - **Prepare or change an event** ("our hackathon is on June 12", "change the rubric", "add Portuguese"): edit only `event.yaml`, `locales/` and `web/public/`. Follow `.kiro/skills/setup-event/SKILL.md`.
 - **Change how Kirothon Kit works**: edit the code, following the rules below.
 
+## Start here
+
+Read `event.yaml` first. If `event.name` is still `Kirothon Demo`, the event is not set up yet. Then, even if the user only says hello or "help me with this":
+
+1. Say in two sentences what Kirothon Kit does, and that nothing is created in AWS or costs money until they say yes.
+2. Ask the questions in step 2 of `.kiro/skills/setup-event/SKILL.md`, all in one message, with a suggestion for each one. Skip what they already told you.
+3. Wait for the answers. Do not fill `event.yaml` with guesses.
+
+If the user came to change the code of Kirothon Kit, skip these questions.
+
 Speak with the user in their language and without jargon. Many organizers are not programmers.
 
 ## Ask first

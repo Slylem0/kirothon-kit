@@ -1,6 +1,6 @@
 ---
 name: setup-event
-description: Prepare or change a hackathon in Kirothon Kit. Use when the user wants to set up their event, or change its name, dates, rubric, prizes, colors, languages, emails or AWS settings.
+description: Prepare or change a hackathon in Kirothon Kit. Use when the user wants to set up their event, opens the repo without knowing where to start, or change its name, dates, rubric, prizes, colors, languages, emails or AWS settings.
 ---
 
 # Set up an event
@@ -16,6 +16,7 @@ The user may not be a programmer. Do the work yourself, and explain results in p
    - what they want to reward (this becomes the rubric) and the prizes
    - whether the AI makes the first cut, and how many finalists there are
    - where the AI runs: on AWS (recommended), on their computer, or with an API key they already have. The table in `docs/evaluator.md` compares them
+   - whether they already have an AWS account, and the most they want to spend. They can try everything on their computer without one
    - colors and mascot. The Kiro ghost needs permission from the Kiro team: without it, use `mascot: ""` or their own image
 3. **Edit `event.yaml`.** Keep the comments.
    - Write each date with the UTC offset of that place **on that date**. Daylight saving time can change it.

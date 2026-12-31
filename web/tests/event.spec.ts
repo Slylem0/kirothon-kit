@@ -39,10 +39,12 @@ test("the button changes the theme and the browser remembers it", async ({ page 
   expect(await ground()).not.toBe(light);
 });
 
-test("the light follows the schedule", async ({ page }) => {
+test("the mascot follows the schedule", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-05-15T12:00:00-05:00"));
   await page.goto("/");
   await expect(page.locator(".lit")).toContainText("Submissions close");
+  await expect(page.locator(".moments img")).toHaveCount(1);
+  await expect(page.locator(".lit .stop img")).toBeVisible();
   await expect(page.locator(".past")).toHaveCount(3);
   await expect(page.locator(".button.light")).toHaveText("Submit project");
   await page.clock.setFixedTime(new Date("2028-01-01T00:00:00Z"));

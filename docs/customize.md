@@ -39,7 +39,7 @@ These are in `theme`, in `event.yaml`. Put the image files in `web/public/`.
 
 **The Kiro ghost is not included in the MIT license.** Ask the Kiro team before you use it in your event, or change the mascot. See [`kiro.LICENSE.txt`](../web/public/kiro.LICENSE.txt).
 
-The design has one idea: width means something. The current moment of the schedule is the widest, a criterion is as wide as its weight, and first place is wider than third. The letters use [Anybody](https://github.com/Etcetera-Type-Co/Anybody), a typeface that stretches.
+The design has one idea: width means something. A criterion is as wide as its weight, and first place is wider than third. The letters use [Anybody](https://github.com/Etcetera-Type-Co/Anybody), a typeface that stretches.
 
 ## Add a language
 
